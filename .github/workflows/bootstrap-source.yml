@@ -38,6 +38,10 @@ jobs:
           if git diff --cached --quiet; then
             echo 'No source changes'
           else
+            git fetch origin main
+            git reset --soft origin/main
+            git add -A
+            git reset -q -- .github
             git commit -m 'Add AI刷题机 v2.1.0 source'
-            git push
+            git push origin HEAD:main
           fi
