@@ -1,3 +1,4 @@
+# Build AI刷题机 from source on every push, then publish built site from main.
 name: Build and deploy GitHub Pages
 
 on:
