@@ -1,0 +1,2233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2563eb">
+<title>AI刷题机</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="assets/icon-192.png">
+<style>
+:root{
+  --bg:#eef4fb; --card:#ffffff; --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
+  --primary:#2563eb; --primary-dark:#1d4ed8; --sky:#0ea5e9;
+  --ok:#16a34a; --ok-bg:#f0fdf4; --ok-line:#bbf7d0;
+  --bad:#dc2626; --bad-bg:#fef2f2; --bad-line:#fecaca;
+  --amber:#b45309; --amber-bg:#fffbeb; --amber-line:#fde68a;
+  --shadow:0 10px 30px rgba(15,23,42,.08);
+  --radius:20px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(1100px 500px at 80% -10%,#dbeafe 0%,transparent 60%),radial-gradient(800px 450px at -10% 20%,#e0f2fe 0%,transparent 55%),var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:not-allowed}
+.hidden{display:none!important}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(15,23,42,.06)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1;cursor:pointer}
+.logo{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto;background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;font-weight:800;font-size:18px;box-shadow:0 6px 14px rgba(37,99,235,.32)}
+.brand-title{font-weight:750;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:11px;color:var(--muted);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.icon-btn{border:1px solid var(--line);background:#fff;border-radius:11px;padding:7px 11px;font-size:13px;color:#334155;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.icon-btn:hover{background:#f8fafc}
+.app{max-width:920px;margin:0 auto;padding:14px 14px 116px}
+.view{animation:fadeIn .18s ease}
+@keyframes fadeIn{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:20px 18px 18px;color:#fff;background:linear-gradient(135deg,#172554 0%,#1d4ed8 52%,#0ea5e9 100%);box-shadow:0 18px 40px rgba(37,99,235,.26)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.09);pointer-events:none}
+.hero::before{width:230px;height:230px;right:-70px;top:-110px}
+.hero::after{width:140px;height:140px;right:55px;bottom:-95px}
+.hero-top{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;z-index:1}
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.78;font-weight:700}
+.hero h1{font-size:22px;line-height:1.35;margin:7px 0 5px;font-weight:800;letter-spacing:-.01em}
+.hero-desc{font-size:12.5px;opacity:.82;line-height:1.5}
+.ring{width:72px;height:72px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(#fff var(--p,0%),rgba(255,255,255,.22) 0)}
+.ring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#1e40af}
+.ring span{position:relative;z-index:1;font-size:13px;font-weight:800}
+.hero-stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.hstat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);border-radius:13px;padding:9px 8px;text-align:center;backdrop-filter:blur(4px)}
+.hstat b{display:block;font-size:18px;line-height:1.2;font-weight:800}
+.hstat small{display:block;font-size:10.5px;opacity:.78;margin-top:2px}
+.hero-actions{position:relative;z-index:1;display:flex;gap:10px;margin-top:15px;flex-wrap:wrap}
+.btn{border:0;border-radius:13px;padding:11px 16px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .08s ease,filter .15s ease,background .15s ease}
+.btn:active{transform:scale(.985)}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 8px 18px rgba(37,99,235,.25)}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-primary:disabled{background:#94a3b8;box-shadow:none;filter:none}
+.btn-light{background:#fff;color:#1e3a8a}
+.btn-light:hover{background:#f1f5f9}
+.btn-ghost{background:#eef2f7;color:#334155}
+.btn-ghost:hover{background:#e2e8f0}
+.btn-danger{background:#fee2e2;color:#b91c1c}
+.btn-sm{padding:7px 11px;font-size:12.5px;border-radius:10px}
+.hero .btn{flex:1;min-width:130px}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 4px 10px}
+.section-title h2{font-size:15px;margin:0;font-weight:800}
+.section-title span{font-size:12px;color:var(--muted)}
+.mode-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mode-card{display:flex;align-items:center;gap:11px;text-align:left;width:100%;background:#fff;border:1px solid rgba(15,23,42,.06);border-radius:17px;padding:13px 12px;box-shadow:0 4px 14px rgba(15,23,42,.04)}
+.mode-card:hover{border-color:#bfdbfe;box-shadow:0 8px 22px rgba(37,99,235,.1)}
+.mode-card .count{margin-left:auto;font-size:11px;color:#64748b;background:#f1f5f9;border-radius:999px;padding:3px 7px;white-space:nowrap}
+.mode-ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:15px;flex:0 0 auto}
+.mode-card b{display:block;font-size:14px;line-height:1.3}
+.mode-card small{display:block;font-size:11px;color:var(--muted);line-height:1.45;margin-top:2px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;margin-top:10px}
+.chip{border:1px solid rgba(15,23,42,.1);background:#fff;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;color:#475569;white-space:nowrap}
+.chip.active{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+.tip-card{margin-top:14px;background:#fff;border:1px solid rgba(15,23,42,.06);border-radius:17px;padding:12px 14px;font-size:12.5px;color:#475569;line-height:1.7;box-shadow:0 4px 14px rgba(15,23,42,.04)}
+.tip-card b{color:#1e40af}
+.quiz-head{display:flex;align-items:center;gap:8px;margin:2px 2px 8px;flex-wrap:wrap}
+.q-counter{font-size:14px;font-weight:800;letter-spacing:.01em}
+.q-counter .muted{font-weight:500;color:var(--muted)}
+.q-badges{display:flex;gap:6px;align-items:center;margin-left:auto;flex-wrap:wrap}
+.badge{font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;background:#dbeafe;color:#1d4ed8;white-space:nowrap}
+.badge.ghost{background:#f1f5f9;color:#64748b}
+.fav-btn{border:1px solid var(--line);background:#fff;border-radius:11px;width:34px;height:34px;font-size:18px;line-height:1;display:grid;place-items:center;color:#94a3b8}
+.fav-btn.active{color:#f59e0b;border-color:#fcd34d;background:#fffbeb}
+.progress{height:7px;background:#dbeafe;border-radius:999px;overflow:hidden}
+.progress>i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#2563eb,#0ea5e9);transition:width .25s ease}
+.qcard{margin-top:12px;background:var(--card);border-radius:var(--radius);padding:18px 16px;box-shadow:var(--shadow);border:1px solid rgba(15,23,42,.04)}
+.q-stem{font-size:17.5px;line-height:1.68;font-weight:680;letter-spacing:.004em;white-space:pre-wrap;word-break:break-word}
+.options{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+.option{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:14px;padding:11px 12px;font-size:14.5px;line-height:1.55;color:#1e293b}
+.option .tag{width:27px;height:27px;border-radius:50%;background:#fff;border:1.5px solid #cbd5e1;color:#475569;display:grid;place-items:center;font-size:12.5px;font-weight:800;flex:0 0 auto;margin-top:1px}
+.option .otext{flex:1;min-width:0;word-break:break-word;padding-top:2px}
+.option .omark{font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 6px;margin:3px 0 0 6px;white-space:nowrap;flex:0 0 auto}
+.option.selected{border-color:#2563eb;background:#eff6ff}
+.option.selected .tag{background:#2563eb;border-color:#2563eb;color:#fff}
+.option.correct{border-color:#16a34a;background:var(--ok-bg)}
+.option.correct .tag{background:#16a34a;border-color:#16a34a;color:#fff}
+.option.wrong{border-color:#dc2626;background:var(--bad-bg)}
+.option.wrong .tag{background:#dc2626;border-color:#dc2626;color:#fff}
+.option.dim{opacity:.55}
+.option.locked{cursor:default}
+.judge-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.judge-btn{border:1.5px solid #e2e8f0;background:#f8fafc;border-radius:15px;padding:14px 12px;font-size:15px;font-weight:800}
+.judge-btn.selected{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
+.answer-input,.short-input,.preview-input{width:100%;border:1.5px solid #e2e8f0;border-radius:12px;background:#f8fafc;padding:11px 12px;font-size:14.5px;outline:none;word-break:break-word}
+.short-input{min-height:110px;resize:vertical}
+.fill-inputs{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.fill-label{font-size:12px;color:var(--muted);font-weight:700}
+.result{margin-top:16px;border-radius:16px;padding:13px 13px 12px;border:1px solid var(--line);background:#f8fafc}
+.result.ok{background:var(--ok-bg);border-color:var(--ok-line)}
+.result.bad{background:var(--bad-bg);border-color:var(--bad-line)}
+.result-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.result-title{font-size:15.5px;font-weight:800;display:flex;align-items:center;gap:7px}
+.result.ok .result-title{color:#166534}
+.result.bad .result-title{color:#991b1b}
+.result-sub{font-size:12px;color:#64748b;margin-top:3px}
+.answer-line{font-size:13px;font-weight:700;color:#1e293b;background:rgba(255,255,255,.72);border:1px solid rgba(15,23,42,.06);border-radius:10px;padding:6px 9px;margin-top:10px;line-height:1.55;white-space:pre-wrap}
+.exp-label{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#64748b;margin:13px 0 5px}
+.exp-label::before{content:"";width:4px;height:12px;border-radius:2px;background:#60a5fa}
+.exp-text{font-size:14px;line-height:1.78;color:#334155;white-space:pre-wrap;word-break:break-word}
+.ai-box{margin-top:13px;background:#0f172a;color:#e2e8f0;border-radius:15px;padding:12px 13px;border:1px solid #1e293b}
+.ai-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ai-title{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800;color:#f8fafc}
+.ai-dot{width:8px;height:8px;border-radius:50%;background:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.18)}
+.ai-note{font-size:10.5px;color:#94a3b8}
+.ai-content{font-size:13.5px;line-height:1.8;color:#dbeafe;margin-top:9px;word-break:break-word}
+.ai-content p{margin:0 0 7px}
+.ai-content p:last-child{margin-bottom:0}
+.ai-content strong{color:#93c5fd}
+.ai-content code{background:#1e293b;color:#bae6fd;border-radius:5px;padding:1px 5px;font-size:12px}
+.ai-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ai-btn{border:1px solid rgba(147,197,253,.36);background:rgba(37,99,235,.28);color:#dbeafe;border-radius:10px;padding:7px 11px;font-size:12px;font-weight:700}
+.ai-err{font-size:12px;color:#fca5a5;margin-top:7px;line-height:1.6}
+.ai-loading{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#93c5fd;margin-top:9px}
+.spinner{width:14px;height:14px;border:2px solid rgba(147,197,253,.3);border-top-color:#93c5fd;border-radius:50%;animation:spin .8s linear infinite;flex:0 0 auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+.result-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
+.retry-link{border:0;background:transparent;color:#64748b;font-size:12px;text-decoration:underline;padding:4px 0}
+.quiz-footer{position:fixed;left:0;right:0;bottom:0;z-index:25;background:rgba(255,255,255,.93);border-top:1px solid rgba(15,23,42,.08);backdrop-filter:blur(14px);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.footer-inner{max-width:920px;margin:0 auto;display:flex;align-items:center;gap:9px}
+.footer-inner .btn{flex:1;min-height:46px}
+.footer-inner .btn-ghost{flex:0 0 88px}
+.key-hint{display:none;font-size:11px;color:#94a3b8;text-align:center;margin-top:6px}
+@media (min-width:760px){.key-hint{display:block}}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.48);display:flex;align-items:flex-end;justify-content:center;padding:0;backdrop-filter:blur(3px)}
+.modal-card{background:#fff;width:min(700px,100%);max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom))}
+@media (min-width:640px){.modal{align-items:center;padding:20px}.modal-card{border-radius:22px;padding-bottom:18px}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:-16px;background:#fff;padding:2px 0 10px;z-index:1}
+.modal-title{font-size:17px;font-weight:800}
+.close-btn{border:0;background:#f1f5f9;color:#475569;width:32px;height:32px;border-radius:50%;font-size:18px;line-height:1;display:grid;place-items:center}
+.sheet-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:#64748b;margin:0 0 12px}
+.legend-item{display:flex;align-items:center;gap:5px}
+.legend-dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+.sheet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:7px}
+.sheet-btn{height:39px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;color:#475569;font-size:12.5px;font-weight:700;display:grid;place-items:center;position:relative}
+.sheet-btn.correct{background:#dcfce7;border-color:#86efac;color:#166534}
+.sheet-btn.wrong{background:#fee2e2;border-color:#fca5a5;color:#991b1b}
+.sheet-btn.current{box-shadow:0 0 0 2px #2563eb inset;color:#1d4ed8;border-color:#93c5fd}
+.sheet-btn.fav::after{content:"★";position:absolute;top:1px;right:3px;font-size:8px;color:#f59e0b}
+.setting-block{padding:13px 0;border-bottom:1px solid #f1f5f9}
+.setting-block:last-child{border-bottom:0;padding-bottom:0}
+.setting-label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:750;margin-bottom:6px}
+.setting-help{font-size:11.5px;color:#64748b;line-height:1.65;margin-top:5px}
+.input,select{width:100%;border:1.5px solid #e2e8f0;border-radius:11px;background:#f8fafc;padding:10px 11px;font-size:14px;color:#0f172a;outline:none}
+.input:focus,select:focus{border-color:#93c5fd;background:#fff}
+.input-row{display:flex;gap:8px;align-items:center}
+.input-row .input{flex:1;min-width:0}
+.check-row{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#334155;line-height:1.55;cursor:pointer}
+.check-row input{margin-top:2px;width:17px;height:17px;accent-color:#2563eb;flex:0 0 auto}
+.settings-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.settings-actions .btn{flex:1;min-width:120px;padding:10px 12px;font-size:13px}
+.batch-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.batch-count{font-size:12px;color:#2563eb;font-weight:700}
+.danger-zone{display:flex;gap:8px;flex-wrap:wrap}
+.test-result{font-size:12px;margin-top:7px;line-height:1.6}
+.test-result.ok{color:#15803d}.test-result.bad{color:#b91c1c}.test-result.wait{color:#64748b}
+.preview-list{display:flex;flex-direction:column;gap:10px}
+.preview-row{border:1px solid #e2e8f0;border-radius:14px;padding:11px;background:#f8fafc}
+.preview-row .row-top{display:flex;gap:8px;align-items:center;margin-bottom:7px}
+.preview-row select{width:96px;padding:6px 8px;font-size:12px}
+.preview-row .stem{flex:1;font-size:13.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.preview-row .row-fields{display:grid;gap:7px}
+.preview-row .row-fields .input{padding:8px 10px;font-size:12.5px}
+.preview-del{border:0;background:#fee2e2;color:#b91c1c;border-radius:9px;padding:6px 9px;font-size:12px;font-weight:700}
+.type-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+.type-stat{background:#fff;border:1px solid #e2e8f0;border-radius:13px;padding:10px 11px}
+.type-stat b{display:block;font-size:15px}
+.type-stat small{font-size:11px;color:var(--muted)}
+.exam-score{font-size:42px;font-weight:800;color:#1d4ed8;text-align:center}
+.exam-list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.exam-item{border:1px solid #e2e8f0;border-radius:13px;padding:11px;background:#f8fafc}
+#toast{position:fixed;left:50%;bottom:calc(82px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);background:rgba(15,23,42,.92);color:#fff;border-radius:12px;padding:9px 14px;font-size:13px;z-index:80;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;max-width:86vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.today-card{background:#fff;border:1px solid rgba(15,23,42,.06);border-radius:17px;padding:12px 14px;margin-top:12px;box-shadow:0 4px 14px rgba(15,23,42,.04)}
+.today-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+.today-top b{font-weight:800}
+.today-top span{font-size:12px;color:#2563eb;font-weight:800}
+.today-bar{height:7px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin-top:8px}
+.today-bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#22c55e,#0ea5e9);transition:width .25s ease}
+.today-sub{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+.chapter-filter{display:flex;align-items:center;gap:8px;margin-top:8px;padding:0 2px}
+.chapter-filter span{font-size:12px;color:var(--muted);font-weight:700;flex:0 0 auto}
+.chapter-filter select{flex:1;min-width:0;max-width:240px;width:auto;padding:7px 10px;font-size:12.5px;border-radius:10px}
+.chapter-stats{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.chapter-row{background:#fff;border:1px solid #e2e8f0;border-radius:13px;padding:10px 11px}
+.chapter-row-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;font-weight:750}
+.chapter-row-top small{font-weight:500;font-size:11px;color:var(--muted)}
+.chapter-row-bar{height:5px;border-radius:999px;background:#e2e8f0;margin-top:7px;overflow:hidden}
+.chapter-row-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#2563eb,#0ea5e9)}
+.note-btn{font-size:13px;font-weight:800;color:#64748b}
+.note-btn.active{color:#1d4ed8;border-color:#93c5fd;background:#eff6ff}
+.note-panel{margin-top:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:10px}
+.note-panel textarea{min-height:86px;background:#fff}
+.note-tip{font-size:11px;color:var(--muted);margin-top:6px}
+.q-images{display:flex;flex-direction:column;gap:9px;margin-top:11px}
+.q-images img{max-width:100%;height:auto;border-radius:12px;border:1px solid #e2e8f0;background:#fff}
+.chat-box{margin-top:13px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:15px;padding:11px 12px}
+.chat-title{font-size:13px;font-weight:800;color:#0f172a}
+.chat-list{display:flex;flex-direction:column;gap:8px;margin-top:9px;max-height:320px;overflow:auto}
+.chat-empty{font-size:12px;color:#94a3b8;line-height:1.6}
+.chat-msg{font-size:13px;line-height:1.65;padding:8px 10px;border-radius:12px;word-break:break-word}
+.chat-msg.user{align-self:flex-end;max-width:88%;background:#dbeafe;color:#1e3a8a;white-space:pre-wrap}
+.chat-msg.ai{align-self:flex-start;background:#fff;border:1px solid #e2e8f0;color:#334155}
+.chat-msg.ai p{margin:0 0 5px}.chat-msg.ai p:last-child{margin-bottom:0}
+.chat-msg.ai strong{color:#1d4ed8}
+.chat-msg.wait{color:#64748b;font-style:italic}
+.chat-input-row{display:flex;gap:7px;margin-top:9px}
+.chat-input-row input{flex:1;min-width:0;border:1.5px solid #e2e8f0;border-radius:11px;background:#fff;padding:9px 10px;font-size:13px;outline:none}
+.chat-send{border:0;border-radius:11px;background:#2563eb;color:#fff;font-size:12.5px;font-weight:800;padding:0 13px;white-space:nowrap}
+.chat-send:disabled{background:#94a3b8}
+.diagnose-content{font-size:14px;line-height:1.8;color:#334155}
+.diagnose-content p{margin:0 0 8px}.diagnose-content strong{color:#1d4ed8}
+.diagnose-content ul,.diagnose-content ol{margin:4px 0 8px;padding-left:22px}
+.exam-history{display:flex;flex-direction:column;gap:7px;margin-top:6px}
+.exam-history-item{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:11px;padding:8px 10px;font-size:12px;color:#475569}
+.exam-history-item b{font-size:14px;color:#1d4ed8}
+.exam-history-empty{font-size:12px;color:#94a3b8}
+.badge.chapter{background:#e0f2fe;color:#0369a1}
+.setting-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.setting-grid .setting-block{border-bottom:0;padding:0}
+@media (max-width:600px){.setting-grid{grid-template-columns:1fr}}
+html[data-theme="dark"]{--bg:#0b1220;--card:#111c2e;--ink:#e5edff;--muted:#94a3b8;--line:#26344b;--ok-bg:#0f2e1c;--ok-line:#166534;--bad-bg:#331417;--bad-line:#7f1d1d;--amber-bg:#33280f;--amber-line:#78350f;--shadow:0 10px 30px rgba(0,0,0,.35)}
+html[data-theme="dark"] body{background:radial-gradient(1100px 500px at 80% -10%,#172554 0%,transparent 60%),radial-gradient(800px 450px at -10% 20%,#0c4a6e 0%,transparent 55%),var(--bg)}
+html[data-theme="dark"] .topbar{background:rgba(15,23,42,.88);border-bottom-color:rgba(255,255,255,.08)}
+html[data-theme="dark"] .icon-btn,html[data-theme="dark"] .mode-card,html[data-theme="dark"] .chip,html[data-theme="dark"] .tip-card,html[data-theme="dark"] .fav-btn,html[data-theme="dark"] .type-stat,html[data-theme="dark"] .today-card,html[data-theme="dark"] .chapter-row,html[data-theme="dark"] .exam-history-item{background:#152238;border-color:#26344b;color:#cbd5e1}
+html[data-theme="dark"] .mode-card .count{background:#1e293b;color:#94a3b8}
+html[data-theme="dark"] .progress,html[data-theme="dark"] .today-bar,html[data-theme="dark"] .chapter-row-bar{background:#1e293b}
+html[data-theme="dark"] .qcard{background:var(--card);border-color:#26344b}
+html[data-theme="dark"] .option{background:#152238;border-color:#334155;color:#e2e8f0}
+html[data-theme="dark"] .option .tag{background:#0f172a;border-color:#475569;color:#cbd5e1}
+html[data-theme="dark"] .option.selected{background:#172554;border-color:#3b82f6}
+html[data-theme="dark"] .option.correct{background:#0f2e1c}
+html[data-theme="dark"] .option.wrong{background:#331417}
+html[data-theme="dark"] .judge-btn{background:#152238;border-color:#334155;color:#e2e8f0}
+html[data-theme="dark"] .judge-btn.selected{background:#172554;border-color:#3b82f6;color:#93c5fd}
+html[data-theme="dark"] .answer-input,html[data-theme="dark"] .short-input,html[data-theme="dark"] .preview-input,html[data-theme="dark"] .input,html[data-theme="dark"] select,html[data-theme="dark"] .chat-input-row input{background:#0f1a2e;border-color:#334155;color:#e2e8f0}
+html[data-theme="dark"] .result{background:#152238;border-color:#334155}
+html[data-theme="dark"] .answer-line{background:rgba(15,23,42,.55);color:#e2e8f0;border-color:#334155}
+html[data-theme="dark"] .exp-text{color:#cbd5e1}
+html[data-theme="dark"] .result-sub,html[data-theme="dark"] .setting-help{color:#94a3b8}
+html[data-theme="dark"] .quiz-footer{background:rgba(15,23,42,.93);border-top-color:#26344b}
+html[data-theme="dark"] .modal-card,html[data-theme="dark"] .modal-head{background:#111c2e;color:#e5edff}
+html[data-theme="dark"] .close-btn{background:#1e293b;color:#cbd5e1}
+html[data-theme="dark"] .setting-block{border-bottom-color:#1e293b}
+html[data-theme="dark"] .check-row{color:#cbd5e1}
+html[data-theme="dark"] .sheet-btn{background:#152238;border-color:#334155;color:#cbd5e1}
+html[data-theme="dark"] .preview-row,html[data-theme="dark"] .exam-item{background:#152238;border-color:#334155}
+html[data-theme="dark"] .btn-ghost{background:#1e293b;color:#cbd5e1}
+html[data-theme="dark"] .btn-ghost:hover{background:#334155}
+html[data-theme="dark"] .btn-danger{background:#3b1a1a;color:#fca5a5}
+html[data-theme="dark"] .chat-box{background:#0f1a2e;border-color:#26344b}
+html[data-theme="dark"] .chat-title{color:#e5edff}
+html[data-theme="dark"] .chat-msg.ai{background:#152238;border-color:#334155;color:#cbd5e1}
+html[data-theme="dark"] .chat-msg.user{background:#1e3a8a;color:#dbeafe}
+html[data-theme="dark"] .note-panel{background:#0f1a2e;border-color:#26344b}
+html[data-theme="dark"] .note-panel textarea{background:#152238;color:#e2e8f0}
+html[data-theme="dark"] .badge.ghost{background:#1e293b;color:#94a3b8}
+html[data-theme="dark"] .badge.chapter{background:#0c4a6e;color:#bae6fd}
+html[data-theme="dark"] .tip-card b{color:#93c5fd}
+html[data-theme="dark"] .diagnose-content{color:#cbd5e1}
+html[data-theme="dark"] .diagnose-content strong{color:#93c5fd}
+@media (max-width:600px){
+  .topbar{padding:9px 10px;padding-top:max(9px,env(safe-area-inset-top));gap:8px}
+  .brand{gap:7px}
+  .logo{width:32px;height:32px;border-radius:10px;font-size:16px}
+  .brand-title{font-size:14px}
+  .brand-sub{display:none}
+  .top-actions{gap:6px}
+  .icon-btn{padding:6px 9px;font-size:12px;border-radius:10px}
+  #bank-select{max-width:110px;min-width:0}
+  .app{padding:10px 10px 112px}
+  .hero{border-radius:21px;padding:17px 14px 15px}
+  .hero h1{font-size:19px}
+  .hero-stats{gap:6px}
+  .hstat{padding:8px 4px}
+  .hstat b{font-size:16px}
+  .mode-grid{gap:8px}
+  .mode-card{padding:11px 9px;gap:8px;border-radius:15px}
+  .mode-ico{width:32px;height:32px;border-radius:10px;font-size:13px}
+  .qcard{padding:15px 12px 16px;border-radius:18px}
+  .q-stem{font-size:16px}
+  .option{font-size:14px;padding:10px 10px;border-radius:13px}
+  .modal-card{max-height:90vh}
+}
+.update-banner{max-width:920px;margin:10px auto 0;padding:0 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;font-size:13px;color:#1e3a8a}
+.update-banner span{flex:1;min-width:140px;padding:9px 0}
+.update-banner .btn{padding:7px 11px;font-size:12px}
+.report-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.report-summary .rs-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:13px;padding:10px 9px;text-align:center}
+.report-summary b{display:block;font-size:18px;color:#1d4ed8;line-height:1.3}
+.report-summary small{font-size:10.5px;color:#64748b}
+.report-section{margin-top:14px}
+.report-section h3{font-size:13.5px;margin:0 0 8px;font-weight:800}
+.heatmap-wrap{overflow-x:auto;border:1px solid #e2e8f0;border-radius:13px}
+.heatmap{border-collapse:collapse;width:100%;min-width:560px;font-size:11.5px}
+.heatmap th,.heatmap td{border-bottom:1px solid #e2e8f0;border-right:1px solid #e2e8f0;padding:6px 7px;text-align:center;white-space:nowrap}
+.heatmap th:first-child,.heatmap td:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:1;min-width:96px}
+.heatmap th{background:#f8fafc;color:#475569;font-weight:750}
+.heatmap td.h-good{background:#dcfce7;color:#166534}
+.heatmap td.h-mid{background:#fef9c3;color:#854d0e}
+.heatmap td.h-bad{background:#fee2e2;color:#991b1b}
+.heatmap td.h-none{background:#f8fafc;color:#94a3b8}
+.weak-list{display:flex;flex-direction:column;gap:7px}
+.weak-item{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:8px 10px;font-size:12px;color:#475569}
+.weak-item .weak-main{flex:1;min-width:180px;line-height:1.6}
+.weak-item b{color:#0f172a}
+.weak-item .btn{padding:6px 9px;font-size:11.5px}
+.trend-bars{display:flex;align-items:flex-end;gap:4px;height:88px;padding:8px 10px 0;background:#f8fafc;border:1px solid #e2e8f0;border-radius:13px;overflow-x:auto}
+.trend-col{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:26px;flex:1}
+.trend-bar{width:100%;max-width:22px;background:linear-gradient(180deg,#60a5fa,#2563eb);border-radius:5px 5px 0 0;min-height:3px}
+.trend-col small{font-size:9px;color:#94a3b8;white-space:nowrap}
+.qr-box{text-align:center;background:#fff;border:1px solid #e2e8f0;border-radius:15px;padding:12px;margin:6px 0 10px}
+.qr-box svg{width:min(270px,100%);height:auto;display:block;margin:0 auto}
+.qr-video{width:100%;max-width:360px;border-radius:13px;background:#0f172a;margin-top:8px;display:block}
+.sync-code{min-height:70px;font-size:11px;margin-top:6px;word-break:break-all}
+html[data-theme="dark"] .update-banner{background:#172554;border-color:#1e40af;color:#dbeafe}
+html[data-theme="dark"] .report-summary .rs-card,html[data-theme="dark"] .weak-item,html[data-theme="dark"] .trend-bars,html[data-theme="dark"] .qr-box{background:#152238;border-color:#26344b;color:#cbd5e1}
+html[data-theme="dark"] .heatmap-wrap{border-color:#26344b}
+html[data-theme="dark"] .heatmap th,html[data-theme="dark"] .heatmap td{border-color:#26344b}
+html[data-theme="dark"] .heatmap th:first-child,html[data-theme="dark"] .heatmap td:first-child{background:#111c2e}
+html[data-theme="dark"] .heatmap th{background:#152238;color:#cbd5e1}
+html[data-theme="dark"] .heatmap td.h-none{background:#152238;color:#64748b}
+html[data-theme="dark"] .weak-item b{color:#e5edff}
+@media (max-width:600px){.report-summary{grid-template-columns:repeat(2,1fr)}}
+</style>
+<style>__KATEX_CSS__</style>
+</head>
+<body>
+<header class="topbar">
+  <button id="btn-back" class="icon-btn hidden" type="button" aria-label="返回首页">←</button>
+  <div class="brand" id="brand-home" role="button" tabindex="0">
+    <div class="logo">刷</div>
+    <div style="min-width:0">
+      <div class="brand-title" id="brand-title">AI刷题机</div>
+      <div class="brand-sub" id="brand-sub">导入题库 · 逐题练习 · 即时判分</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <select id="bank-select" class="icon-btn" aria-label="切换题库"></select>
+    <button id="btn-import" class="icon-btn" type="button">导入题库</button>
+    <button id="btn-sheet" class="icon-btn hidden" type="button">答题卡</button>
+    <button id="btn-settings" class="icon-btn" type="button">⚙ 设置</button>
+  </div>
+</header>
+<div id="update-banner" class="update-banner hidden">
+  <span>发现新版本 <b id="update-version"></b>，更新后可获得最新功能。</span>
+  <button id="btn-apply-update" class="btn btn-primary btn-sm" type="button">立即更新</button>
+  <button id="btn-dismiss-update" class="icon-btn" type="button" aria-label="稍后更新">×</button>
+</div>
+
+<main class="app">
+  <section id="view-home" class="view">
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="eyebrow">REVIEW QUIZ · 期末冲刺</div>
+          <h1 id="hero-title">在线题库刷题机</h1>
+          <div class="hero-desc">逐题练习 · 即时判分 · 原解析 + DeepSeek 详细讲解</div>
+        </div>
+        <div class="ring" id="hero-ring"><span id="hero-ring-text">0%</span></div>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><b id="stat-done">0</b><small>已刷题数</small></div>
+        <div class="hstat"><b id="stat-acc">0%</b><small>正确率</small></div>
+        <div class="hstat"><b id="stat-wrong">0</b><small>当前错题</small></div>
+        <div class="hstat"><b id="stat-fav">0</b><small>收藏</small></div>
+      </div>
+      <div class="hero-actions">
+        <button id="btn-continue" class="btn btn-light" type="button">开始刷题</button>
+        <button id="btn-wrong-top" class="btn btn-light" type="button" style="background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.25)">错题重做</button>
+      </div>
+    </div>
+
+    <div class="today-card">
+      <div class="today-top"><b>今日目标</b><span id="today-text">今日 0 / 30 题</span></div>
+      <div class="today-bar"><i id="today-fill"></i></div>
+      <div class="today-sub" id="today-sub">连续学习 0 天 · 今日正确率 —</div>
+    </div>
+
+    <div class="chips" id="type-chips">
+      <button class="chip active" data-type="all" type="button">全部题型</button>
+      <button class="chip" data-type="single" type="button">单选题</button>
+      <button class="chip" data-type="multiple" type="button">多选题</button>
+      <button class="chip" data-type="judge" type="button">判断题</button>
+      <button class="chip" data-type="fill" type="button">填空题</button>
+      <button class="chip" data-type="short" type="button">简答题</button>
+    </div>
+    <div class="chapter-filter"><span>章节</span><select id="chapter-select" aria-label="按章节筛选"><option value="all">全部章节</option></select></div>
+
+    <div class="section-title">
+      <h2>选择练习方式</h2>
+      <span id="home-progress-text">进度 0 / 0</span>
+    </div>
+    <div class="mode-grid">
+      <button class="mode-card" data-mode="sequential" type="button">
+        <span class="mode-ico" style="background:#dbeafe;color:#1d4ed8">顺</span>
+        <span style="min-width:0"><b>顺序练习</b><small>按原题顺序逐题练习</small></span>
+        <span class="count" id="count-unseen">0 未做</span>
+      </button>
+      <button class="mode-card" data-mode="review" type="button">
+        <span class="mode-ico" style="background:#dcfce7;color:#15803d">复</span>
+        <span style="min-width:0"><b>智能复习</b><small>按掌握度安排到期复习</small></span>
+        <span class="count" id="count-due">0 待复习</span>
+      </button>
+      <button class="mode-card" data-mode="sprint" type="button">
+        <span class="mode-ico" style="background:#fef3c7;color:#b45309">冲</span>
+        <span style="min-width:0"><b>考前冲刺</b><small>错题 + 到期复习 + 薄弱章节</small></span>
+        <span class="count" id="count-sprint">0 题</span>
+      </button>
+      <button class="mode-card" data-mode="random" type="button">
+        <span class="mode-ico" style="background:#e0f2fe;color:#0369a1">随</span>
+        <span style="min-width:0"><b>随机练习</b><small>打乱顺序，检验掌握度</small></span>
+        <span class="count" id="count-total">0 题</span>
+      </button>
+      <button class="mode-card" data-mode="wrong" type="button">
+        <span class="mode-ico" style="background:#fee2e2;color:#b91c1c">错</span>
+        <span style="min-width:0"><b>错题重做</b><small>只刷最近答错的题</small></span>
+        <span class="count" id="count-wrong">0 题</span>
+      </button>
+      <button class="mode-card" data-mode="favorites" type="button">
+        <span class="mode-ico" style="background:#fef3c7;color:#b45309">藏</span>
+        <span style="min-width:0"><b>收藏题目</b><small>集中复习标记的题</small></span>
+        <span class="count" id="count-fav">0 题</span>
+      </button>
+      <button class="mode-card" data-mode="unseen" type="button">
+        <span class="mode-ico" style="background:#dcfce7;color:#15803d">新</span>
+        <span style="min-width:0"><b>未做题目</b><small>还没有提交过的题</small></span>
+        <span class="count" id="count-unseen2">0 题</span>
+      </button>
+      <button class="mode-card" data-mode="exam" type="button">
+        <span class="mode-ico" style="background:#ede9fe;color:#6d28d9">考</span>
+        <span style="min-width:0"><b>模拟考试</b><small>自选题量时长，保存成绩</small></span>
+        <span class="count">设置</span>
+      </button>
+      <button class="mode-card" data-mode="diagnose" type="button">
+        <span class="mode-ico" style="background:#e0e7ff;color:#4338ca">诊</span>
+        <span style="min-width:0"><b>AI 学习诊断</b><small>分析薄弱章节，给出计划</small></span>
+        <span class="count">AI</span>
+      </button>
+      <button class="mode-card" data-mode="report" type="button">
+        <span class="mode-ico" style="background:#dcfce7;color:#047857">报</span>
+        <span style="min-width:0"><b>学情报告</b><small>正确率热力图与薄弱章节推荐</small></span>
+        <span class="count">查看</span>
+      </button>
+    </div>
+
+    <div class="type-stats" id="type-stats"></div>
+    <div class="section-title" style="margin-top:16px"><h2>章节掌握</h2><span id="chapter-summary"></span></div>
+    <div class="chapter-stats" id="chapter-stats"></div>
+
+    <div class="tip-card">
+      <b>使用提示：</b>支持导入 Word、Excel、CSV、TXT、JSON 与文本型 PDF；公式会自动渲染，Word 中的公式和图片也可保留。智能复习会按答题结果动态安排下次复习，考前冲刺自动混合错题、到期复习和薄弱章节；学情报告可查看章节 × 题型热力图。数据支持加密备份、WebDAV 与同步二维码，所有记录与 Key 只保存在当前设备本地。
+    </div>
+  </section>
+
+  <section id="view-quiz" class="view hidden">
+    <div class="quiz-head">
+      <div class="q-counter"><span id="q-index">1</span><span class="muted"> / <span id="q-total">0</span></span></div>
+      <div class="q-badges">
+        <span class="badge" id="q-type">题目</span>
+        <span class="badge ghost" id="q-mode">练习</span>
+        <span class="badge ghost" id="q-timer" hidden>00:00</span>
+        <span class="badge chapter hidden" id="q-chapter">章节</span>
+      </div>
+      <button class="fav-btn note-btn" id="btn-note" type="button" title="笔记" aria-label="笔记">记</button>
+      <button class="fav-btn" id="btn-fav" type="button" title="收藏本题" aria-label="收藏本题">☆</button>
+    </div>
+    <div class="progress"><i id="quiz-progress-fill"></i></div>
+    <article class="qcard">
+      <div class="q-stem" id="q-stem"></div>
+      <div class="q-images" id="q-images"></div>
+      <div class="note-panel hidden" id="note-panel">
+        <textarea id="note-input" class="short-input" placeholder="记录解题思路、易错点、记忆口诀……"></textarea>
+        <div class="note-tip">笔记只保存在本机，会随“导出全部数据”一起备份。</div>
+      </div>
+      <div class="options" id="q-options"></div>
+      <div id="result-area"></div>
+    </article>
+  </section>
+</main>
+
+<footer class="quiz-footer hidden" id="quiz-footer">
+  <div class="footer-inner">
+    <button id="btn-prev" class="btn btn-ghost" type="button">上一题</button>
+    <button id="btn-main" class="btn btn-primary" type="button">提交答案</button>
+  </div>
+  <div class="key-hint">电脑快捷键：A/B/C/D 或 1/2/3/4 选择，Enter 提交 / 下一题，←/→ 切题</div>
+</footer>
+
+<div id="sheet-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="答题卡">
+  <div class="modal-card">
+    <div class="modal-head"><div class="modal-title">答题卡</div><button class="close-btn" data-close="sheet-modal" type="button" aria-label="关闭">×</button></div>
+    <div class="sheet-legend">
+      <span class="legend-item"><i class="legend-dot" style="background:#f8fafc;border:1px solid #e2e8f0"></i>未做</span>
+      <span class="legend-item"><i class="legend-dot" style="background:#86efac"></i>答对</span>
+      <span class="legend-item"><i class="legend-dot" style="background:#fca5a5"></i>答错</span>
+      <span class="legend-item"><i class="legend-dot" style="background:#2563eb"></i>当前题</span>
+      <span class="legend-item">★ 收藏</span>
+    </div>
+    <div class="sheet-grid" id="sheet-grid"></div>
+  </div>
+</div>
+
+<div id="import-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="导入题库">
+  <div class="modal-card">
+    <div class="modal-head"><div class="modal-title">导入并校对题库</div><button class="close-btn" data-close="import-modal" type="button" aria-label="关闭">×</button></div>
+    <div class="setting-block">
+      <div class="setting-label"><span>选择文件</span><span class="batch-count" id="import-count"></span></div>
+      <input id="import-file" type="file" class="input" accept=".docx,.xlsx,.csv,.txt,.json,.pdf">
+      <div class="setting-help">支持 .docx / .xlsx / .csv / .txt / .json / 文本型 PDF；扫描版 PDF 需先 OCR。解析后可修改题型、答案和解析，再保存为本地题库。</div>
+    </div>
+    <div class="preview-list" id="preview-list"></div>
+    <div class="settings-actions">
+      <button id="btn-save-bank" class="btn btn-primary" type="button" disabled>保存为题库</button>
+      <button id="btn-export-bank" class="btn btn-ghost" type="button">导出当前题库 JSON</button>
+    </div>
+  </div>
+</div>
+
+<div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="设置">
+  <div class="modal-card">
+    <div class="modal-head"><div class="modal-title">设置</div><button class="close-btn" data-close="settings-modal" type="button" aria-label="关闭">×</button></div>
+    <div class="setting-block">
+      <div class="setting-label"><span>DeepSeek API Key</span><span class="batch-count" id="ai-cache-count">详解 0/0</span></div>
+      <div class="input-row">
+        <input id="input-api-key" class="input" type="password" autocomplete="off" placeholder="sk-..." spellcheck="false">
+        <button id="btn-toggle-key" class="btn btn-ghost btn-sm" type="button">显示</button>
+      </div>
+      <div class="setting-help">Key 只保存在当前浏览器或 App 本地，不会上传到刷题机服务器；生成详解时由浏览器直接请求 DeepSeek 官方接口。</div>
+    </div>
+    <div class="setting-block">
+      <div class="setting-label"><span>模型</span></div>
+      <select id="select-model">
+        <option value="deepseek-chat">deepseek-chat（速度快，推荐）</option>
+        <option value="deepseek-reasoner">deepseek-reasoner（推理更强，速度慢）</option>
+      </select>
+      <label class="check-row" style="margin-top:10px"><input type="checkbox" id="check-auto-ai"><span>提交答案后自动生成 DeepSeek 详细解析（已生成过的题不会重复调用）</span></label>
+      <div class="settings-actions">
+        <button id="btn-save-settings" class="btn btn-primary" type="button">保存设置</button>
+        <button id="btn-test-ai" class="btn btn-ghost" type="button">测试连接</button>
+      </div>
+      <div id="test-result" class="test-result"></div>
+    </div>
+    <div class="setting-block">
+      <div class="setting-label"><span>学习目标与外观</span></div>
+      <div class="setting-grid">
+        <div class="setting-block">
+          <div class="setting-label"><span>每日刷题目标</span></div>
+          <input id="input-daily-goal" class="input" type="number" min="1" max="500" step="1" placeholder="30">
+        </div>
+        <div class="setting-block">
+          <div class="setting-label"><span>主题</span></div>
+          <select id="select-theme">
+            <option value="light">浅色</option>
+            <option value="dark">深色</option>
+            <option value="auto">跟随系统</option>
+          </select>
+        </div>
+      </div>
+      <div class="settings-actions">
+        <button id="btn-save-goal-theme" class="btn btn-ghost btn-sm" type="button">保存目标与主题</button>
+      </div>
+    </div>
+    <div class="setting-block">
+      <div class="setting-label"><span>云同步与加密备份</span><span class="batch-count" id="sync-badge">本地优先</span></div>
+      <div class="setting-help">备份密码用于加密备份和 WebDAV 云端文件；WebDAV 可填坚果云等支持 WebDAV 的地址（例如 https://dav.jianguoyun.com/dav/，使用应用密码）。密码和 WebDAV 配置只保存在本机，不会写入备份。</div>
+      <div class="setting-grid" style="margin-top:9px">
+        <div class="setting-block">
+          <div class="setting-label"><span>备份 / 同步密码</span></div>
+          <input id="input-backup-password" class="input" type="password" autocomplete="new-password" placeholder="至少 4 位，用于 AES 加密">
+        </div>
+        <div class="setting-block">
+          <div class="setting-label"><span>WebDAV 地址</span></div>
+          <input id="input-webdav-url" class="input" autocomplete="off" placeholder="https://dav.jianguoyun.com/dav/">
+        </div>
+        <div class="setting-block">
+          <div class="setting-label"><span>WebDAV 用户名</span></div>
+          <input id="input-webdav-user" class="input" autocomplete="off" placeholder="账号 / 邮箱">
+        </div>
+        <div class="setting-block">
+          <div class="setting-label"><span>WebDAV 应用密码</span></div>
+          <input id="input-webdav-pass" class="input" type="password" autocomplete="new-password" placeholder="第三方应用密码 / 授权码">
+        </div>
+      </div>
+      <div class="settings-actions">
+        <button id="btn-webdav-save" class="btn btn-ghost btn-sm" type="button">保存同步配置</button>
+        <button id="btn-webdav-upload" class="btn btn-primary btn-sm" type="button">加密上传到 WebDAV</button>
+        <button id="btn-webdav-download" class="btn btn-ghost btn-sm" type="button">从 WebDAV 恢复</button>
+      </div>
+      <div class="settings-actions" style="margin-top:6px">
+        <button id="btn-qr-show" class="btn btn-ghost btn-sm" type="button">生成同步二维码</button>
+        <button id="btn-qr-scan" class="btn btn-ghost btn-sm" type="button">扫码 / 粘贴同步码</button>
+      </div>
+      <div id="webdav-status" class="setting-help"></div>
+    </div>
+    <div class="setting-block">
+      <div class="setting-label"><span>批量补充详细解析</span></div>
+      <div class="batch-row">
+        <div class="setting-help" style="margin-top:0;flex:1;min-width:180px">对还没有详解的题逐题调用 DeepSeek，并缓存在本地；题量较多时耗时较长、会消耗 API 额度。</div>
+        <button id="btn-batch-ai" class="btn btn-ghost btn-sm" type="button">补全缺少的详解</button>
+      </div>
+      <div id="batch-status" class="setting-help"></div>
+    </div>
+    <div class="setting-block">
+      <div class="setting-label"><span>数据管理</span></div>
+      <div class="danger-zone">
+        <button id="btn-backup-export" class="btn btn-primary btn-sm" type="button">导出全部数据</button>
+        <button id="btn-backup-encrypted" class="btn btn-primary btn-sm" type="button">导出加密备份</button>
+        <button id="btn-backup-restore" class="btn btn-ghost btn-sm" type="button">恢复备份</button>
+        <input id="backup-file" type="file" class="hidden" accept=".json,.aiquiz,application/json">
+        <button id="btn-export-wrong" class="btn btn-ghost btn-sm" type="button">导出错题 CSV</button>
+        <button id="btn-export-wrong-word" class="btn btn-ghost btn-sm" type="button">导出错题 Word</button>
+        <button id="btn-delete-bank" class="btn btn-danger btn-sm" type="button">删除当前题库</button>
+        <button id="btn-clear-progress" class="btn btn-danger btn-sm" type="button">清空刷题记录</button>
+        <button id="btn-clear-ai" class="btn btn-danger btn-sm" type="button">清空 AI 详解缓存</button>
+      </div>
+      <div class="setting-help">“导出全部数据”会备份导入的题库、刷题进度、错题、收藏、笔记、AI 详解与追问记录、模拟考试成绩和设置，但不会导出 DeepSeek Key、WebDAV 密码或备份密码。“导出加密备份”会用上方备份密码做 AES-GCM 加密；恢复加密备份时需要输入同一密码。建议恢复前先导出一份。</div>
+    </div>
+    <div class="setting-block">
+      <div class="setting-label"><span>关于与更新</span><span class="batch-count" id="app-version">v2.1.0</span></div>
+      <div class="setting-help">AI刷题机 v2.1.0。在线版会检查 GitHub Pages 上的 version.json，发现新版本会在顶部显示更新条。</div>
+      <div class="settings-actions">
+        <button id="btn-check-update" class="btn btn-ghost btn-sm" type="button">检查更新</button>
+      </div>
+      <div id="update-status" class="setting-help"></div>
+    </div>
+  </div>
+</div>
+
+<div id="exam-setup-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="模拟考试设置">
+  <div class="modal-card">
+    <div class="modal-head"><div class="modal-title">模拟考试设置</div><button class="close-btn" data-close="exam-setup-modal" type="button" aria-label="关闭">×</button></div>
+    <div class="setting-block">
+      <div class="setting-label"><span>抽题数量</span><span class="batch-count" id="exam-total-hint"></span></div>
+      <select id="exam-count"></select>
+    </div>
+    <div class="setting-block">
+      <div class="setting-label"><span>考试时间</span></div>
+      <select id="exam-time">
+        <option value="0">不限时</option>
+        <option value="15">15 分钟</option>
+        <option value="30">30 分钟</option>
+        <option value="60">60 分钟</option>
+        <option value="120">120 分钟</option>
+      </select>
+      <div class="setting-help">倒计时结束后会自动交卷并批改；考试中提交的每题仍会显示答案与解析，交卷后显示总分和逐题回顾。</div>
+    </div>
+    <div class="settings-actions">
+      <button id="btn-exam-start" class="btn btn-primary" type="button">开始考试</button>
+    </div>
+    <div class="setting-block" style="margin-top:6px">
+      <div class="setting-label"><span>历史成绩</span></div>
+      <div class="exam-history" id="exam-history"></div>
+    </div>
+  </div>
+</div>
+
+<div id="diagnose-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="AI 学习诊断">
+  <div class="modal-card">
+    <div class="modal-head"><div class="modal-title">AI 学习诊断</div><button class="close-btn" data-close="diagnose-modal" type="button" aria-label="关闭">×</button></div>
+    <div id="diagnose-body"></div>
+  </div>
+</div>
+
+<div id="exam-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="模拟考试结果">
+  <div class="modal-card">
+    <div class="modal-head"><div class="modal-title">模拟考试结果</div><button class="close-btn" data-close="exam-modal" type="button" aria-label="关闭">×</button></div>
+    <div id="exam-result-body"></div>
+  </div>
+</div>
+
+<div id="report-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="学情报告">
+  <div class="modal-card">
+    <div class="modal-head"><div class="modal-title">学情报告</div><button class="close-btn" data-close="report-modal" type="button" aria-label="关闭">×</button></div>
+    <div id="report-body"></div>
+  </div>
+</div>
+
+<div id="qr-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="同步二维码">
+  <div class="modal-card">
+    <div class="modal-head"><div class="modal-title">同步二维码 / 同步码</div><button class="close-btn" data-close="qr-modal" type="button" aria-label="关闭">×</button></div>
+    <div id="qr-body"></div>
+  </div>
+</div>
+
+<input id="hidden-file" type="file" class="hidden">
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>window.QUESTION_BANK = __QUESTION_BANK__;</script>
+<script>__JSZIP__</script>
+<script>__QRCODE_JS__</script>
+<script>__KATEX_JS__</script>
+<script>
+(function () {
+  'use strict';
+
+  const BUILTIN = window.QUESTION_BANK;
+  const APP_NAME = 'AI刷题机';
+  const APP_VERSION = '2.1.0';
+  const LS_BANKS = 'quiz_v2_banks_v1';
+  const LS_DATA = 'quiz_v2_data_v1';
+  const LS_SETTINGS = 'quiz_v2_settings_v1';
+  const DEFAULT_SETTINGS = { apiKey: '', model: 'deepseek-chat', autoAI: true, activeBank: BUILTIN.id || 'builtin', activeType: 'all', dailyGoal: 30, theme: 'light', backupPass: '', webdavUrl: '', webdavUser: '', webdavPass: '' };
+  const TYPE_NAMES = { single: '单选题', multiple: '多选题', judge: '判断题', fill: '填空题', short: '简答题' };
+  const MODE_NAMES = { sequential: '顺序练习', random: '随机练习', wrong: '错题重做', favorites: '收藏题目', unseen: '未做题目', filter: '题型练习', review: '智能复习', sprint: '考前冲刺', exam: '模拟考试' };
+  const REVIEW_INTERVALS = [10 * 60 * 1000, 60 * 60 * 1000, 8 * 3600 * 1000, 24 * 3600 * 1000, 3 * 24 * 3600 * 1000, 7 * 24 * 3600 * 1000, 15 * 24 * 3600 * 1000];
+  const MAX_MASTERY = REVIEW_INTERVALS.length - 1;
+  const SYNC_PREFIX = 'AIQUIZ1:';
+  const W_NS = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+  const M_NS = 'http://schemas.openxmlformats.org/officeDocument/2006/math';
+  const R_NS = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const A_NS = 'http://schemas.openxmlformats.org/drawingml/2006/main';
+
+  let banks = loadBanks();
+  let settings = loadSettings();
+  let activeBankId = banks[settings.activeBank] ? settings.activeBank : Object.keys(banks)[0];
+  let BANK = banks[activeBankId];
+  let QUESTIONS = BANK.questions || [];
+  let QMAP = new Map(QUESTIONS.map(q => [q.id, q]));
+  let ALL_IDS = QUESTIONS.map(q => q.id);
+  let TOTAL = QUESTIONS.length;
+  let data = loadData(activeBankId);
+  let aiDetails = data.aiDetails || {};
+  let state = makeState(data);
+  let importedPreview = null;
+
+  let ui = { view: 'home', selected: [], inputs: [], answer: '', submitted: false, fresh: false, aiLoading: false, aiError: '', batchRunning: false, batchAbort: false, activeType: settings.activeType || 'all', activeChapter: 'all', noteOpen: false, chatLoading: false, similarLoading: false, diagnoseLoading: false, finishingExam: false, qStartedAt: 0, qrStream: null, qrDetectorTimer: null, pendingVersion: '' };
+  let toastTimer = null;
+
+  function makeState(d) {
+    d = d || {};
+    return { progress: d.progress || {}, favorites: d.favorites || {}, notes: d.notes || {}, chats: d.chats || {}, examHistory: Array.isArray(d.examHistory) ? d.examHistory : [], daily: d.daily || {}, diagnosis: d.diagnosis || '', session: d.session || null };
+  }
+
+  function safeGet(key, fallback) { try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; } }
+  function safeSet(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; } }
+  function loadBanks() {
+    const map = { [BUILTIN.id || 'builtin']: BUILTIN };
+    const extra = safeGet(LS_BANKS, null);
+    if (extra && typeof extra === 'object') Object.assign(map, extra);
+    return map;
+  }
+  function loadSettings() { const s = safeGet(LS_SETTINGS, null) || {}; return Object.assign({}, DEFAULT_SETTINGS, s); }
+  function loadData(bankId) { const all = safeGet(LS_DATA, null) || {}; return all[bankId] || {}; }
+  function saveSettings() { safeSet(LS_SETTINGS, settings); }
+  function saveData() {
+    const all = safeGet(LS_DATA, null) || {};
+    all[activeBankId] = { progress: state.progress, favorites: state.favorites, notes: state.notes, chats: state.chats, examHistory: state.examHistory, daily: state.daily, diagnosis: state.diagnosis, aiDetails: aiDetails };
+    if (!safeSet(LS_DATA, all)) toast('保存失败：本地存储空间不足');
+  }
+  function saveBanks() {
+    const extra = {};
+    Object.keys(banks).forEach(id => { if (banks[id] !== BUILTIN) extra[id] = banks[id]; });
+    if (!safeSet(LS_BANKS, extra)) toast('题库保存失败：本地存储空间不足，可减少图片或题库数量');
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+  function shuffle(arr) { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
+  function toast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2400); }
+  function normText(s) { return String(s || '').replace(/\s+/g, '').toLowerCase().replace(/[，。、；：,.;:？?！!()（）\[\]【】"'‘’“”]/g, ''); }
+  function normChoice(s) { return String(s || '').toUpperCase().replace(/[^A-H]/g, '').split('').sort().join(''); }
+  function normJudge(s) { return /^(对|√|正确|T|true|是|Y)$/i.test(String(s || '').trim()) ? '对' : '错'; }
+
+  function isAnswered(id) { const p = state.progress[id]; return !!(p && p.submitted); }
+  function isCorrect(id) { const p = state.progress[id]; return !!(p && p.submitted && p.correct); }
+  function isWrong(id) { const p = state.progress[id]; return !!(p && p.submitted && !p.correct); }
+  function inferChapter(stem) {
+    const s = String(stem || '');
+    if (/变压器/.test(s)) return '变压器';
+    if (/制动/.test(s)) return '制动';
+    if (/调速|变频|变极|VVVF/i.test(s)) return '调速';
+    if (/起动|启动|软起动|自耦|星.?三角|降压/.test(s)) return '起动';
+    if (/直流|电枢|励磁|他励|并励|串励|复励|换向/.test(s)) return '直流电机';
+    if (/异步|三相|定子|转子|转差|同步转速|单相|绕线|笼型|风扇|罩极/.test(s)) return '三相异步电动机';
+    if (/接触器|继电器|保护|选型|铭牌|伺服|步进|控制|发电机|功率|效率|转矩|拖动|负载|工作制|温升|绝缘/.test(s)) return '控制与选型';
+    return '综合';
+  }
+  function chapterOf(q) { return q.chapter || inferChapter(q.stem); }
+  function matchesFilter(id) {
+    const q = QMAP.get(id); if (!q) return false;
+    if (ui.activeType !== 'all' && q.type !== ui.activeType) return false;
+    if (ui.activeChapter !== 'all' && chapterOf(q) !== ui.activeChapter) return false;
+    return true;
+  }
+  function activeIds() { return ALL_IDS.filter(matchesFilter); }
+  function getCurrentSession() {
+    const s = state.session;
+    if (!s || !s.active || !Array.isArray(s.queue) || !s.queue.length) return null;
+    s.queue = s.queue.filter(id => QMAP.has(id));
+    if (!s.queue.length) return null;
+    s.index = Math.max(0, Math.min(s.queue.length - 1, Number(s.index) || 0));
+    return s;
+  }
+  function currentQ() { const s = getCurrentSession(); return s ? QMAP.get(s.queue[s.index]) : null; }
+  function wrongIds() { return ALL_IDS.filter(isWrong); }
+  function favIds() { return ALL_IDS.filter(id => !!state.favorites[id]); }
+  function unseenIds() { return ALL_IDS.filter(id => !isAnswered(id)); }
+  function scheduleNext(prev, correct, now) {
+    prev = prev || {};
+    const prevMastery = prev.mastery == null ? (prev.correct ? 1 : 0) : (Number(prev.mastery) || 0);
+    const prevStreak = Number(prev.streak) || 0;
+    if (!correct) return { mastery: 0, streak: 0, nextReview: now + REVIEW_INTERVALS[0] };
+    const mastery = Math.min(MAX_MASTERY, prevMastery + 1);
+    const streak = prevStreak + 1;
+    let interval = REVIEW_INTERVALS[mastery];
+    if (streak >= 3) interval = Math.round(interval * 1.2);
+    return { mastery, streak, nextReview: now + interval };
+  }
+  function dueIds() {
+    const now = Date.now();
+    return ALL_IDS.filter(id => {
+      if (!matchesFilter(id)) return false;
+      const p = state.progress[id]; if (!p || !p.submitted) return false;
+      const m = p.mastery == null ? (p.correct ? 1 : 0) : (Number(p.mastery) || 0);
+      if (m >= MAX_MASTERY) return false;
+      const nr = p.nextReview == null ? ((p.ts || 0) + (p.correct ? REVIEW_INTERVALS[Math.min(1, MAX_MASTERY)] : REVIEW_INTERVALS[0])) : p.nextReview;
+      return nr <= now;
+    });
+  }
+  function chapterList() {
+    const list = []; QUESTIONS.forEach(q => { const c = chapterOf(q); if (!list.includes(c)) list.push(c); }); return list;
+  }
+  function chapterStat(c) {
+    const ids = QUESTIONS.filter(q => chapterOf(q) === c).map(q => q.id);
+    const total = ids.length, done = ids.filter(isAnswered).length, correct = ids.filter(isCorrect).length, wrong = ids.filter(isWrong).length;
+    const acc = done ? correct / done : 0;
+    return { chapter: c, ids, total, done, correct, wrong, unseen: total - done, acc, coverage: total ? done / total : 0 };
+  }
+  function weakChapters(n) {
+    return chapterList().map(chapterStat).filter(x => x.done > 0).sort((a, b) => a.acc - b.acc || b.wrong - a.wrong || a.coverage - b.coverage).slice(0, n || 5);
+  }
+  function sprintIds() {
+    const wrong = wrongIds().filter(matchesFilter).sort((a, b) => ((state.progress[b] || {}).attempts || 0) - ((state.progress[a] || {}).attempts || 0));
+    const due = dueIds();
+    const weak = weakChapters(3).map(x => x.chapter);
+    const weakIds = ALL_IDS.filter(id => { const q = QMAP.get(id); return q && matchesFilter(id) && weak.includes(chapterOf(q)) && !isCorrect(id); });
+    const out = [], seen = new Set();
+    [wrong, due, weakIds].forEach(arr => arr.forEach(id => { if (!seen.has(id)) { seen.add(id); out.push(id); } }));
+    if (out.length < 30) ALL_IDS.filter(id => matchesFilter(id) && !isCorrect(id) && !seen.has(id)).slice(0, 30 - out.length).forEach(id => { seen.add(id); out.push(id); });
+    return out.slice(0, 60);
+  }
+  function dateKey(d) { const x = d || new Date(); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); }
+  function streakDays() {
+    let n = 0; const cur = new Date();
+    if (!(state.daily[dateKey(cur)] && state.daily[dateKey(cur)].count)) cur.setDate(cur.getDate() - 1);
+    for (let i = 0; i < 3660; i++) {
+      const rec = state.daily[dateKey(cur)];
+      if (!(rec && rec.count)) break;
+      n++; cur.setDate(cur.getDate() - 1);
+    }
+    return n;
+  }
+  function applyTheme() {
+    let t = settings.theme || 'light';
+    if (t === 'auto') t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', t === 'dark' ? '#0b1220' : '#2563eb');
+  }
+  function formatDuration(ms) {
+    const sec = Math.max(0, Math.floor(ms / 1000));
+    const m = Math.floor(sec / 60), s = sec % 60;
+    if (m >= 60) { const h = Math.floor(m / 60); return h + ':' + String(m % 60).padStart(2, '0') + ':' + String(s).padStart(2, '0'); }
+    return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  }
+
+  /* ---------------- Bank / import ---------------- */
+  function refreshBankSelect() {
+    const sel = document.getElementById('bank-select'); if (!sel) return;
+    sel.innerHTML = Object.entries(banks).map(([id, b]) => '<option value="' + esc(id) + '"' + (id === activeBankId ? ' selected' : '') + '>' + esc(b.shortTitle || b.title || '题库') + '</option>').join('');
+    const del = document.getElementById('btn-delete-bank'); if (del) del.disabled = banks[activeBankId] === BUILTIN;
+  }
+  function applyBankMeta() {
+    QUESTIONS = BANK.questions || []; QMAP = new Map(QUESTIONS.map(q => [q.id, q])); ALL_IDS = QUESTIONS.map(q => q.id); TOTAL = QUESTIONS.length;
+    document.getElementById('brand-title').textContent = APP_NAME;
+    document.getElementById('hero-title').textContent = BANK.shortTitle || BANK.title || BANK.course || APP_NAME;
+    document.title = (BANK.shortTitle || BANK.title || '题库') + ' · ' + APP_NAME;
+  }
+  function switchBank(id) {
+    if (!banks[id]) return;
+    activeBankId = id; BANK = banks[id];
+    applyBankMeta();
+    data = loadData(id); aiDetails = data.aiDetails || {}; state = makeState(data);
+    settings.activeBank = id; saveSettings(); saveData();
+    refreshBankSelect();
+    ui.selected = []; ui.inputs = []; ui.answer = ''; ui.submitted = false; ui.activeChapter = 'all'; ui.noteOpen = false; ui.chatLoading = false; ui.similarLoading = false; ui.diagnoseLoading = false;
+    const sel = document.getElementById('chapter-select'); if (sel) sel.value = 'all';
+    showView('home');
+  }
+  function deleteCurrentBank() {
+    if (banks[activeBankId] === BUILTIN) { toast('内置题库不能删除'); return; }
+    if (!window.confirm('确定删除当前导入题库及其刷题记录、收藏和 AI 详解缓存吗？')) return;
+    const all = safeGet(LS_DATA, null) || {}; delete all[activeBankId]; safeSet(LS_DATA, all);
+    delete banks[activeBankId]; saveBanks(); switchBank(BUILTIN.id || Object.keys(banks)[0]); closeModal('settings-modal'); toast('题库已删除');
+  }
+
+  async function readFileAsText(file) { return await file.text(); }
+  async function readFileAsArrayBuffer(file) { return await file.arrayBuffer(); }
+  async function parseUpload(file) {
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    if (ext === 'json') { const raw = JSON.parse((await readFileAsText(file)).replace(/^\ufeff/, '')); return normalizeQuestions(Array.isArray(raw) ? raw : (raw.questions || [])); }
+    if (ext === 'docx') { const doc = await docxToText(await readFileAsArrayBuffer(file)); return normalizeQuestions(parseTextQuestions(doc.text, doc.images)); }
+    if (ext === 'xlsx') { const rows = await xlsxToRows(await readFileAsArrayBuffer(file)); return normalizeQuestions(parseRows(rows)); }
+    if (ext === 'pdf') { return normalizeQuestions(parseTextQuestions(await pdfToText(await readFileAsArrayBuffer(file)))); }
+    if (ext === 'csv') { return normalizeQuestions(parseRows(parseCsv(await readFileAsText(file)))); }
+    return normalizeQuestions(parseTextQuestions(await readFileAsText(file)));
+  }
+  function parseCsv(text) {
+    const rows = []; let row = [], field = '', inQ = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (inQ) {
+        if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else inQ = false; } else field += c;
+      } else if (c === '"') inQ = true;
+      else if (c === ',') { row.push(field); field = ''; }
+      else if (c === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+      else field += c;
+    }
+    row.push(field); rows.push(row); return rows.filter(r => r.some(x => String(x).trim()));
+  }
+  function parseRows(rows) {
+    if (!rows.length) return [];
+    const header = rows[0].map(x => String(x || '').trim());
+    const col = {};
+    ['题号', 'id', '题型', 'type', '题干', 'stem', '选项', 'options', '答案', 'answer', '解析', 'explanation'].forEach((h, i) => { const idx = header.indexOf(h); if (idx >= 0) col[h] = idx; });
+    const idx = { stem: col['题干'] ?? col['stem'] ?? 2, answer: col['答案'] ?? col['answer'] ?? 3, explanation: col['解析'] ?? col['explanation'] ?? 4, options: col['选项'] ?? col['options'] ?? 1, type: col['题型'] ?? col['type'] ?? -1 };
+    const out = [];
+    const headerCols = ['题号','题型','题干','选项','答案','解析','id','type','stem','options','answer','explanation'];
+    const hasHeader = rows.length && rows[0].some(x => headerCols.includes(String(x).trim()));
+    rows.forEach((r, n) => {
+      if (hasHeader && n === 0) return;
+      const stem = String(r[idx.stem] || '').trim();
+      if (!stem) return;
+      const options = parseOptionLines(String(r[idx.options] || ''));
+      const answer = String(r[idx.answer] || '').trim();
+      const explanation = String(r[idx.explanation] || '').trim();
+      const type = idx.type >= 0 ? String(r[idx.type] || '').trim() : '';
+      out.push({ id: n + 1, type, stem, options, answer, answerText: '', explanation });
+    });
+    return out;
+  }
+  function parseOptionLines(text) {
+    return String(text || '').split(/\n+/).map(line => { const m = line.trim().match(/^([A-H])\s*[.、．)]\s*(.*)$/); return m ? { key: m[1], text: m[2].trim() } : null; }).filter(Boolean);
+  }
+  function parseTextQuestions(text, imageMap) {
+    const lines = String(text || '').split(/\r?\n/);
+    const out = []; let cur = null; let section = 'stem';
+    const startRe = /^\s*(\d{1,4})\s*[.、．)]\s*(.*)$/;
+    const optRe = /^\s*([A-H])\s*[.、．)]\s*(.*)$/;
+    const ansRe = /^\s*(?:【\s*(?:答案|正确答案|参考答案)\s*】|(?:答案|正确答案|参考答案)\s*[:：])\s*(.*)$/;
+    const expRe = /^\s*(?:【\s*解析\s*】|解析\s*[:：])\s*(.*)$/;
+    function finish() { if (cur && cur.stem) { if (imageMap && imageMap.length) attachDocxImages(cur, imageMap); out.push(cur); } cur = null; }
+    for (const raw of lines) {
+      const line = raw.trim(); if (!line) continue;
+      const ans = line.match(ansRe), exp = line.match(expRe), opt = line.match(optRe), start = line.match(startRe);
+      if (start && (!cur || cur.answer) && !opt) {
+        finish(); cur = { id: Number(start[1]), type: '', stem: start[2].trim(), options: [], answer: '', answerText: '', explanation: '' }; section = 'stem';
+        continue;
+      }
+      if (!cur) continue;
+      if (opt) { cur.options.push({ key: opt[1], text: opt[2].trim() }); section = 'options'; continue; }
+      if (ans) { section = 'answer'; const parts = ans[1].trim().match(/^([A-H]+)\s*(.*)$/); cur.answer = parts ? parts[1] : ans[1].trim(); cur.answerText = parts ? parts[2].trim() : ''; continue; }
+      if (exp) { section = 'explanation'; cur.explanation = (cur.explanation ? cur.explanation + '\n' : '') + exp[1].trim(); continue; }
+      if (section === 'answer') cur.answerText = (cur.answerText + ' ' + line).trim();
+      else if (section === 'explanation') cur.explanation = (cur.explanation ? cur.explanation + '\n' : '') + line;
+      else cur.stem = (cur.stem + '\n' + line).trim();
+    }
+    finish(); return out;
+  }
+  function attachDocxImages(q, imageMap) {
+    const imgs = []; const seen = new Set();
+    const take = (text) => String(text == null ? '' : text).replace(/⟦IMG:(\d+)⟧/g, (m, i) => {
+      const idx = Number(i);
+      if (imageMap[idx] && !seen.has(idx)) { seen.add(idx); imgs.push(imageMap[idx]); }
+      return '';
+    }).replace(/\n{3,}/g, '\n\n').trim();
+    q.stem = take(q.stem);
+    (q.options || []).forEach(o => { o.text = take(o.text); });
+    q.answerText = take(q.answerText);
+    q.explanation = take(q.explanation);
+    if (imgs.length) q.images = imgs;
+  }
+  function inferType(q) {
+    if (q.options && q.options.length) { const ans = normChoice(q.answer); return ans.length > 1 ? 'multiple' : 'single'; }
+    if (/^(对|错|√|×|正确|错误|T|F|true|false|是|否)$/i.test(String(q.answer).trim())) return 'judge';
+    if (/_{2,}|_{1,}（\s*[）)]|（\s*）/.test(q.stem)) return 'fill';
+    return 'short';
+  }
+  function normalizeQuestions(list) {
+    const out = [];
+    (list || []).forEach((raw, i) => {
+      const q = raw || {};
+      const stem = String(q.stem || q.题干 || '').trim();
+      if (!stem) return;
+      let options = [];
+      if (Array.isArray(q.options) && q.options.length) options = q.options.map((o, idx) => typeof o === 'string' ? { key: String.fromCharCode(65 + idx), text: o } : { key: String(o.key || o.字母 || String.fromCharCode(65 + idx)).toUpperCase(), text: String(o.text || o.内容 || '') }).filter(o => o.text.trim());
+      else options = parseOptionLines(q.选项 || '');
+      let answer = String(q.answer || q.答案 || '').trim();
+      const explanation = String(q.explanation || q.解析 || '').trim();
+      let type = String(q.type || q.题型 || '').trim();
+      if (!type) type = inferType({ stem, options, answer });
+      if (/单选|single/.test(type)) type = 'single'; else if (/多选|multiple/.test(type)) type = 'multiple'; else if (/判断|judge/.test(type)) type = 'judge'; else if (/填空|fill/.test(type)) type = 'fill'; else if (/简答|short/.test(type)) type = 'short';
+      if (type === 'judge') { answer = normJudge(answer); options = [{ key: '对', text: '对（正确）' }, { key: '错', text: '错（错误）' }]; }
+      if ((type === 'single' || type === 'multiple')) answer = normChoice(answer);
+      if (options.length && !answer) return;
+      const images = Array.isArray(q.images) ? q.images.filter(x => typeof x === 'string' && x) : [];
+      const chapter = String(q.chapter || q.章节 || q.knowledge || '').trim() || inferChapter(stem);
+      out.push({ id: Number(q.id) || i + 1, type, stem, options, answer, answerText: String(q.answerText || ''), explanation, note: q.note || '', chapter, images });
+    });
+    return out;
+  }
+  function shrinkImage(dataUrl) {
+    return new Promise(resolve => {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const maxW = 800; const scale = Math.min(1, maxW / img.width);
+          const w = Math.max(1, Math.round(img.width * scale)), h = Math.max(1, Math.round(img.height * scale));
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
+          resolve(c.toDataURL('image/jpeg', 0.8));
+        } catch (e) { resolve(dataUrl); }
+      };
+      img.onerror = () => resolve(dataUrl);
+      img.src = dataUrl;
+    });
+  }
+  function ommlVal(node, name) {
+    if (!node) return '';
+    const child = [...node.children].find(c => c.localName === name);
+    if (!child) return '';
+    return (child.getAttribute('m:val') || child.getAttribute('val') || child.textContent || '').trim();
+  }
+  function ommlLatex(el) {
+    if (!el || el.nodeType !== 1) return '';
+    const name = el.localName;
+    const child = (tag) => { const c = [...el.children].find(x => x.localName === tag); return c ? ommlLatex(c) : ''; };
+    const all = () => [...el.children].map(ommlLatex).join('');
+    const attr = (n, d) => el.getAttribute('m:' + n) || el.getAttribute(n) || d;
+    if (name === 'r') {
+      let raw = [...el.children].filter(c => c.localName === 't').map(t => t.textContent || '').join('');
+      if (!raw) return '';
+      if (/[\u4e00-\u9fff]/.test(raw)) return '\\text{' + raw.replace(/([{}])/g, '\\$1') + '}';
+      const sym = { '×': '\\times ', '÷': '\\div ', '±': '\\pm ', '≈': '\\approx ', '≤': '\\le ', '≥': '\\ge ', '≠': '\\ne ', '∞': '\\infty ', 'π': '\\pi ', 'θ': '\\theta ', 'φ': '\\varphi ', 'Φ': '\\Phi ', 'Ω': '\\Omega ', 'ω': '\\omega ', 'α': '\\alpha ', 'β': '\\beta ', 'η': '\\eta ', '∑': '\\sum ', '∫': '\\int ', '→': '\\to ', '°': '^{\\circ}', '·': '\\cdot ', '√': '\\surd ' };
+      raw = raw.replace(/[×÷±≈≤≥≠∞πθφΦΩωαβη∑∫→°·√]/g, ch => sym[ch] || ch);
+      return raw.replace(/([%#&_{}])/g, '\\$1');
+    }
+    if (name === 't') return el.textContent || '';
+    if (name === 'f') return '\\frac{' + child('num') + '}{' + child('den') + '}';
+    if (name === 'sSup') return '{' + child('e') + '}^{' + child('sup') + '}';
+    if (name === 'sSub') return '{' + child('e') + '}_{' + child('sub') + '}';
+    if (name === 'sSubSup') return '{' + child('e') + '}_{' + child('sub') + '}^{' + child('sup') + '}';
+    if (name === 'sPre') return '{}_{' + child('sub') + '}^{' + child('sup') + '}{' + child('e') + '}';
+    if (name === 'rad') { const deg = child('deg'); const e = child('e'); return deg ? '\\sqrt[' + deg + ']{' + e + '}' : '\\sqrt{' + e + '}'; }
+    if (name === 'd') {
+      const beg = attr('begChr', '('), end = attr('endChr', ')'), sep = attr('sepChr', ',');
+      const parts = [...el.children].filter(c => c.localName === 'e').map(ommlLatex);
+      return '\\left' + (beg || '.') + ' ' + parts.join(sep || ',') + ' \\right' + (end || '.');
+    }
+    if (name === 'nary') {
+      const pr = [...el.children].find(c => c.localName === 'naryPr');
+      const chr = ommlVal(pr, 'chr') || '∑';
+      const op = ({ '∑': '\\sum', '∫': '\\int', '∏': '\\prod', '∮': '\\oint', '⋃': '\\bigcup', '⋂': '\\bigcap' })[chr] || '\\sum';
+      return op + '_{' + child('sub') + '}^{' + child('sup') + '}{' + child('e') + '}';
+    }
+    if (name === 'func') return child('fName') + '{' + child('e') + '}';
+    if (name === 'limLow') return '{' + child('e') + '}_{' + child('lim') + '}';
+    if (name === 'limUpp') return '{' + child('e') + '}^{' + child('lim') + '}';
+    if (name === 'acc') {
+      const pr = [...el.children].find(c => c.localName === 'accPr');
+      const chr = ommlVal(pr, 'chr');
+      const body = child('e');
+      if (chr === '⃗' || chr === '→') return '\\vec{' + body + '}';
+      if (chr === '̂' || chr === '^') return '\\hat{' + body + '}';
+      if (chr === '̃' || chr === '~') return '\\tilde{' + body + '}';
+      if (chr === '̇') return '\\dot{' + body + '}';
+      if (chr === '̈') return '\\ddot{' + body + '}';
+      return '\\overline{' + body + '}';
+    }
+    if (name === 'bar') return '\\overline{' + child('e') + '}';
+    if (name === 'm') {
+      const rows = [...el.children].filter(c => c.localName === 'mr').map(mr => [...mr.children].filter(c => c.localName === 'e').map(ommlLatex).join(' & '));
+      return '\\begin{matrix} ' + rows.join(' \\\\ ') + ' \\end{matrix}';
+    }
+    if (name === 'eqArr') {
+      const rows = [...el.children].filter(c => c.localName === 'e').map(ommlLatex);
+      return '\\begin{aligned} ' + rows.join(' \\\\ ') + ' \\end{aligned}';
+    }
+    if (name === 'oMathPara') {
+      const ms = [...el.children].filter(c => c.localName === 'oMath').map(ommlLatex);
+      return ms.length ? ms.join('\\quad ') : all();
+    }
+    if (name === 'oMath') return all();
+    if (name === 'box' || name === 'groupChr' || name === 'phant' || name === 'borderBox') return child('e') || all();
+    if (name === 'e' || name === 'num' || name === 'den' || name === 'sub' || name === 'sup' || name === 'deg' || name === 'lim' || name === 'fName') return all();
+    return all();
+  }
+  async function docxToText(buf) {
+    const zip = await JSZip.loadAsync(buf);
+    const docFile = zip.file('word/document.xml'); if (!docFile) throw new Error('Word 文档结构异常');
+    const doc = new DOMParser().parseFromString(await docFile.async('string'), 'text/xml');
+    const rels = {};
+    const relFile = zip.file('word/_rels/document.xml.rels');
+    if (relFile) {
+      const rdoc = new DOMParser().parseFromString(await relFile.async('string'), 'text/xml');
+      [...rdoc.getElementsByTagName('Relationship')].forEach(r => { const id = r.getAttribute('Id'), target = r.getAttribute('Target'); if (id && target) rels[id] = target; });
+    }
+    const images = [];
+    async function imageData(rid) {
+      const target = rels[rid]; if (!target) return null;
+      let path = target.startsWith('/') ? target.slice(1) : ('word/' + target);
+      path = path.replace(/\.\.\//g, '');
+      const f = zip.file(path) || zip.file(decodeURI(path)); if (!f) return null;
+      const b64 = await f.async('base64');
+      const ext = path.split('.').pop().toLowerCase();
+      const mime = ext === 'png' ? 'image/png' : ext === 'gif' ? 'image/gif' : ext === 'svg' ? 'image/svg+xml' : ext === 'bmp' ? 'image/bmp' : 'image/jpeg';
+      return await shrinkImage('data:' + mime + ';base64,' + b64);
+    }
+    async function walk(node) {
+      if (node.nodeType === 3) return '';
+      if (node.nodeType !== 1) return '';
+      const ns = node.namespaceURI, name = node.localName;
+      if (ns === M_NS && (name === 'oMath' || name === 'oMathPara')) { const tex = ommlLatex(node); return tex ? ('$$' + tex + '$$') : ''; }
+      if (name === 't' && (ns === W_NS || ns === M_NS)) return node.textContent || '';
+      if (name === 'tab') return '\t';
+      if (name === 'br' || name === 'cr') return '\n';
+      if (name === 'drawing' || name === 'pict') {
+        let rid = '';
+        const blips = [...node.getElementsByTagNameNS(A_NS, 'blip')];
+        if (blips.length) rid = blips[0].getAttributeNS(R_NS, 'embed') || blips[0].getAttribute('r:embed') || '';
+        if (!rid) {
+          const imgs = [...node.getElementsByTagName('*')].filter(x => x.localName === 'imagedata');
+          if (imgs.length) rid = imgs[0].getAttributeNS(R_NS, 'id') || imgs[0].getAttribute('r:id') || '';
+        }
+        if (rid) { const data = await imageData(rid); if (data) { images.push(data); return '⟦IMG:' + (images.length - 1) + '⟧'; } }
+        return '';
+      }
+      let out = '';
+      for (const c of node.childNodes) out += await walk(c);
+      return out;
+    }
+    const lines = [];
+    const paras = [...doc.getElementsByTagNameNS(W_NS, 'p')];
+    for (const p of paras) {
+      const t = (await walk(p)).replace(/[ \t]+/g, ' ').trim();
+      if (t) lines.push(t);
+    }
+    return { text: lines.join('\n'), images };
+  }
+  async function xlsxToRows(buf) {
+    const zip = await JSZip.loadAsync(buf);
+    const ns = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+    let shared = [];
+    if (zip.file('xl/sharedStrings.xml')) { const doc = new DOMParser().parseFromString(await zip.file('xl/sharedStrings.xml').async('string'), 'text/xml'); shared = [...doc.getElementsByTagNameNS(ns, 'si')].map(s => [...s.getElementsByTagNameNS(ns, 't')].map(t => t.textContent).join('')); }
+    const sheetName = Object.keys(zip.files).find(n => /^xl\/worksheets\/sheet\d+\.xml$/.test(n)) || '';
+    const doc = new DOMParser().parseFromString(await zip.file(sheetName).async('string'), 'text/xml');
+    const rows = [];
+    [...doc.getElementsByTagNameNS(ns, 'row')].forEach(row => {
+      const cells = {}; let maxCol = 0;
+      [...row.getElementsByTagNameNS(ns, 'c')].forEach(c => {
+        const ref = c.getAttribute('r') || ''; const col = colToIdx(ref.replace(/\d+$/, '')); let v = c.getElementsByTagNameNS(ns, 'v').item(0)?.textContent || '';
+        if (c.getAttribute('t') === 's') v = shared[Number(v)] || ''; else if (c.getAttribute('t') === 'inlineStr') v = c.getElementsByTagNameNS(ns, 'is').item(0)?.textContent || '';
+        cells[col] = v; maxCol = Math.max(maxCol, col);
+      });
+      rows.push(Array.from({ length: maxCol + 1 }, (_, i) => cells[i] || ''));
+    });
+    return rows;
+  }
+  function colToIdx(col) { let n = 0; for (const ch of col) n = n * 26 + (ch.charCodeAt(0) - 64); return n - 1; }
+  async function loadPdfjs() {
+    if (window.pdfjsLib) return;
+    await new Promise((resolve, reject) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js'; s.onload = resolve; s.onerror = reject; document.head.appendChild(s); });
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+  }
+  async function pdfToText(buf) {
+    await loadPdfjs(); const pdf = await pdfjsLib.getDocument({ data: buf }).promise; let text = '';
+    for (let i = 1; i <= pdf.numPages; i++) { const page = await pdf.getPage(i); const content = await page.getTextContent(); text += content.items.map(x => x.str).join(' ') + '\n'; }
+    return text;
+  }
+
+  async function handleImportFile(ev) {
+    const file = ev.target.files && ev.target.files[0]; if (!file) return;
+    try {
+      const questions = await parseUpload(file);
+      if (!questions.length) { toast('没有解析出题目，请检查排版或先整理成 Excel/TXT'); return; }
+      importedPreview = { title: file.name.replace(/\.[^.]+$/, ''), source: file.name, questions };
+      renderPreview();
+      document.getElementById('import-count').textContent = questions.length + ' 题';
+      toast('解析出 ' + questions.length + ' 题，可校对后保存');
+    } catch (e) { console.error(e); toast('解析失败：' + (e && e.message ? e.message : '文件格式不支持')); }
+  }
+  function renderPreview() {
+    const list = document.getElementById('preview-list'); const saveBtn = document.getElementById('btn-save-bank');
+    if (!importedPreview) { list.innerHTML = ''; saveBtn.disabled = true; return; }
+    saveBtn.disabled = false;
+    list.innerHTML = importedPreview.questions.map((q, i) =>
+      '<div class="preview-row" data-i="' + i + '">' +
+        '<div class="row-top"><select data-field="type">' +
+          Object.keys(TYPE_NAMES).map(t => '<option value="' + t + '"' + (q.type === t ? ' selected' : '') + '>' + TYPE_NAMES[t] + '</option>').join('') +
+        '</select><div class="stem">' + richText(q.stem) + '</div><button class="preview-del" data-del="' + i + '" type="button">删除</button></div>' +
+        '<div class="row-fields"><input class="preview-input" data-field="answer" value="' + esc(q.answer) + '" placeholder="参考答案/选项字母"><input class="preview-input" data-field="explanation" value="' + esc(q.explanation) + '" placeholder="解析（可留空）"></div>' +
+      '</div>').join('');
+    list.querySelectorAll('[data-del]').forEach(btn => { btn.onclick = () => { const i = Number(btn.getAttribute('data-del')); if (!importedPreview) return; importedPreview.questions.splice(i, 1); renderPreview(); const cnt = document.getElementById('import-count'); if (cnt) cnt.textContent = importedPreview.questions.length + ' 题'; }; });
+  }
+  function saveImportedBank() {
+    if (!importedPreview) return;
+    const rows = [...document.querySelectorAll('#preview-list .preview-row')];
+    const questions = [];
+    rows.forEach(row => { const i = Number(row.getAttribute('data-i')); const q = importedPreview.questions[i]; if (!q) return;
+      questions.push({ id: questions.length + 1, type: row.querySelector('[data-field=type]').value, stem: q.stem, options: q.options || [], answer: row.querySelector('[data-field=answer]').value.trim(), answerText: q.answerText || '', explanation: row.querySelector('[data-field=explanation]').value.trim(), note: q.note || '', chapter: q.chapter || inferChapter(q.stem), images: q.images || [] });
+    });
+    if (!questions.length) { toast('题库为空，不能保存'); return; }
+    const id = 'import-' + Date.now();
+    banks[id] = { id, title: importedPreview.title, shortTitle: importedPreview.title, course: importedPreview.title, source: importedPreview.source, createdAt: Date.now(), questions };
+    saveBanks(); switchBank(id); closeModal('import-modal'); toast('已保存题库：' + questions.length + ' 题');
+  }
+
+  /* ---------------- Home ---------------- */
+  function showView(view) {
+    ui.view = view;
+    document.getElementById('view-home').classList.toggle('hidden', view !== 'home');
+    document.getElementById('view-quiz').classList.toggle('hidden', view !== 'quiz');
+    document.getElementById('quiz-footer').classList.toggle('hidden', view !== 'quiz');
+    document.getElementById('btn-back').classList.toggle('hidden', view !== 'quiz');
+    document.getElementById('btn-sheet').classList.toggle('hidden', view !== 'quiz');
+    document.getElementById('bank-select').classList.toggle('hidden', view !== 'home');
+    if (view === 'home') renderHome();
+  }
+  function refreshChapterSelect() {
+    const sel = document.getElementById('chapter-select'); if (!sel) return;
+    const list = []; QUESTIONS.forEach(q => { const c = chapterOf(q); if (!list.includes(c)) list.push(c); });
+    if (ui.activeChapter !== 'all' && !list.includes(ui.activeChapter)) ui.activeChapter = 'all';
+    sel.innerHTML = '<option value="all">全部章节（' + TOTAL + ' 题）</option>' + list.map(c => { const n = QUESTIONS.filter(q => chapterOf(q) === c).length; return '<option value="' + esc(c) + '">' + esc(c) + '（' + n + ' 题）</option>'; }).join('');
+    sel.value = ui.activeChapter;
+  }
+  function renderHome() {
+    const ids = activeIds(); const selTotal = ids.length; const done = ids.filter(isAnswered).length; const correct = ids.filter(isCorrect).length; const wrong = wrongIds().length; const fav = favIds().length;
+    const pct = selTotal ? Math.round((done / selTotal) * 100) : 0;
+    document.getElementById('stat-done').textContent = done;
+    document.getElementById('stat-acc').textContent = done ? Math.round((correct / done) * 100) + '%' : '0%';
+    document.getElementById('stat-wrong').textContent = wrong;
+    document.getElementById('stat-fav').textContent = fav;
+    document.getElementById('hero-ring').style.setProperty('--p', pct + '%');
+    document.getElementById('hero-ring-text').textContent = pct + '%';
+    document.getElementById('home-progress-text').textContent = '进度 ' + done + ' / ' + selTotal;
+    document.getElementById('count-wrong').textContent = wrong + ' 题';
+    document.getElementById('count-fav').textContent = fav + ' 题';
+    document.getElementById('count-total').textContent = selTotal + ' 题';
+    document.getElementById('count-unseen').textContent = (selTotal - done) + ' 未做';
+    document.getElementById('count-unseen2').textContent = (selTotal - done) + ' 题';
+    document.getElementById('count-due').textContent = dueIds().length + ' 待复习';
+    const sprintEl = document.getElementById('count-sprint'); if (sprintEl) sprintEl.textContent = sprintIds().length + ' 题';
+    const tk = dateKey(); const today = state.daily[tk] || { count: 0, correct: 0 }; const goal = Math.max(1, Number(settings.dailyGoal) || 30);
+    document.getElementById('today-text').textContent = '今日 ' + today.count + ' / ' + goal + ' 题';
+    document.getElementById('today-fill').style.width = Math.min(100, Math.round(today.count / goal * 100)) + '%';
+    document.getElementById('today-sub').textContent = '连续学习 ' + streakDays() + ' 天 · 今日正确率 ' + (today.count ? Math.round(today.correct / today.count * 100) + '%' : '—') + ' · 待复习 ' + dueIds().length + ' 题';
+    const s = getCurrentSession(); document.getElementById('btn-continue').textContent = s ? '继续刷题（第 ' + s.queue[s.index] + ' 题）' : '开始刷题';
+    refreshChapterSelect();
+    refreshBankSelect();
+    renderTypeStats();
+  }
+  function renderTypeStats() {
+    const wrap = document.getElementById('type-stats');
+    const types = [...new Set(QUESTIONS.map(q => q.type))];
+    wrap.innerHTML = types.map(t => { const ids = QUESTIONS.filter(q => q.type === t).map(q => q.id); const d = ids.filter(isAnswered).length; const c = ids.filter(isCorrect).length; const acc = d ? Math.round(c / d * 100) + '%' : '—'; return '<div class="type-stat"><b>' + TYPE_NAMES[t] + '</b><small>' + ids.length + ' 题 · 已做 ' + d + ' · 正确率 ' + acc + '</small></div>'; }).join('');
+    const box = document.getElementById('chapter-stats'); const sum = document.getElementById('chapter-summary');
+    if (!box) return;
+    const chapters = []; QUESTIONS.forEach(q => { const c = chapterOf(q); if (!chapters.includes(c)) chapters.push(c); });
+    if (sum) sum.textContent = chapters.length + ' 个章节';
+    box.innerHTML = chapters.map(c => {
+      const ids = QUESTIONS.filter(q => chapterOf(q) === c).map(q => q.id); const d = ids.filter(isAnswered).length; const cor = ids.filter(isCorrect).length; const p = ids.length ? Math.round(d / ids.length * 100) : 0;
+      return '<div class="chapter-row"><div class="chapter-row-top"><span>' + esc(c) + '</span><small>已做 ' + d + '/' + ids.length + ' · 正确率 ' + (d ? Math.round(cor / d * 100) + '%' : '—') + '</small></div><div class="chapter-row-bar"><i style="width:' + p + '%"></i></div></div>';
+    }).join('');
+  }
+  function startMode(mode, opts) {
+    let pool = activeIds();
+    if (mode === 'random' || mode === 'exam') pool = shuffle(pool.slice());
+    if (mode === 'wrong') { pool = wrongIds().filter(matchesFilter); if (!pool.length) { toast('当前筛选条件下没有错题，先去刷题吧'); return; } }
+    if (mode === 'favorites') { pool = favIds().filter(matchesFilter); if (!pool.length) { toast('当前筛选条件下还没有收藏题目'); return; } }
+    if (mode === 'unseen') { pool = unseenIds().filter(matchesFilter); if (!pool.length) { toast('当前筛选下题目已经全部做过了，可以选顺序练习复习'); return; } }
+    if (mode === 'review') { pool = dueIds(); if (!pool.length) { toast('当前没有到期复习题，先去完成一些新题吧'); return; } }
+    if (mode === 'sprint') { pool = sprintIds(); if (!pool.length) { toast('目前没有需要冲刺的题目，先去刷几题吧'); return; } }
+    let queue = pool.slice();
+    if (mode === 'exam') {
+      const n = Math.min(Number(opts && opts.count) || 20, queue.length); queue = queue.slice(0, n);
+      if (!queue.length) { toast('当前筛选条件下没有可抽的题目'); return; }
+    }
+    const minutes = Number(opts && opts.minutes) || 0;
+    state.session = { active: true, mode, queue, index: 0, startedAt: Date.now(), exam: mode === 'exam', timeLimit: mode === 'exam' && minutes > 0 ? minutes * 60000 : 0 };
+    resetUi(); saveData(); showView('quiz'); renderQuiz();
+  }
+  function continueStudy() {
+    const s = getCurrentSession();
+    if (s) { resetUi(); showView('quiz'); renderQuiz(); return; }
+    const pool = activeIds().length ? activeIds() : ALL_IDS.slice(); const first = pool.find(id => !isAnswered(id)) || pool[0]; const queue = pool.slice(); const idx = Math.max(0, queue.indexOf(first));
+    state.session = { active: true, mode: 'sequential', queue, index: idx, startedAt: Date.now(), exam: false, timeLimit: 0 }; resetUi(); saveData(); showView('quiz'); renderQuiz();
+  }
+  function resetUi() { ui.selected = []; ui.inputs = []; ui.answer = ''; ui.submitted = false; ui.fresh = false; ui.aiLoading = false; ui.aiError = ''; ui.noteOpen = false; ui.chatLoading = false; ui.similarLoading = false; ui.finishingExam = false; ui.qStartedAt = Date.now(); }
+
+  /* ---------------- Quiz ---------------- */
+  function syncCurrentFromProgress(q) {
+    if (ui.submitted || ui.fresh) return;
+    const p = state.progress[q.id]; if (p && p.submitted) {
+      ui.submitted = true; ui.selected = p.selected && typeof p.selected === 'object' ? p.selected : (p.selected ? [p.selected] : []); ui.inputs = p.inputs || []; ui.answer = p.answer || '';
+    }
+  }
+  function renderQuiz() {
+    const s = getCurrentSession(); const q = currentQ(); if (!s || !q) { showView('home'); return; }
+    syncCurrentFromProgress(q);
+    document.getElementById('q-index').textContent = s.index + 1;
+    document.getElementById('q-total').textContent = s.queue.length;
+    document.getElementById('q-type').textContent = TYPE_NAMES[q.type] || '题目';
+    document.getElementById('q-mode').textContent = MODE_NAMES[s.mode] || '练习';
+    document.getElementById('q-stem').innerHTML = richText(q.stem);
+    const imgWrap = document.getElementById('q-images'); imgWrap.innerHTML = (q.images || []).map(src => '<img loading="lazy" src="' + esc(src) + '" alt="题目配图">').join('');
+    document.getElementById('q-chapter').textContent = chapterOf(q);
+    document.getElementById('q-chapter').classList.remove('hidden');
+    const notePanel = document.getElementById('note-panel'); notePanel.classList.toggle('hidden', !ui.noteOpen);
+    const noteInput = document.getElementById('note-input'); noteInput.value = state.notes[q.id] || '';
+    document.getElementById('btn-note').classList.toggle('active', !!state.notes[q.id]);
+    document.getElementById('quiz-progress-fill').style.width = (((s.index + 1) / s.queue.length) * 100).toFixed(2) + '%';
+    const fav = !!state.favorites[q.id]; const favBtn = document.getElementById('btn-fav'); favBtn.textContent = fav ? '★' : '☆'; favBtn.classList.toggle('active', fav);
+    document.getElementById('q-timer').hidden = !(s.exam || false);
+    updateTimer();
+    renderOptions(q); renderResult(q); renderFooter(q);
+  }
+  function updateTimer() {
+    const s = getCurrentSession(); const el = document.getElementById('q-timer'); if (!el) return;
+    if (s && s.exam) {
+      if (s.timeLimit > 0) {
+        const remain = Math.max(0, s.timeLimit - (Date.now() - s.startedAt));
+        el.textContent = formatDuration(remain);
+        if (remain <= 0 && !ui.finishingExam) { ui.finishingExam = true; finishExam(); return; }
+      } else el.textContent = formatDuration(Date.now() - s.startedAt);
+    } else el.textContent = '00:00';
+  }
+  function blankCount(stem) { const m = stem.match(/_{2,}/g); return m ? m.length : 1; }
+  function renderOptions(q) {
+    const wrap = document.getElementById('q-options'); const submitted = ui.submitted;
+    if (q.type === 'judge') {
+      wrap.innerHTML = '<div class="judge-grid">[' + ['对', '错'].map(k => { const sel = ui.selected.includes(k); const cls = 'judge-btn' + (sel ? ' selected' : ''); return '<button type="button" class="' + cls + '" data-key="' + k + '">' + k + '</button>'; }).join('') + '</div>';
+      wrap.querySelectorAll('.judge-btn').forEach(b => b.onclick = () => selectOption(b.getAttribute('data-key'))); return;
+    }
+    if (q.type === 'fill') {
+      const n = blankCount(q.stem); if (!ui.inputs.length) ui.inputs = Array(n).fill('');
+      wrap.innerHTML = '<div class="fill-inputs">' + Array.from({ length: n }, (_, i) => '<div><div class="fill-label">第 ' + (i + 1) + ' 空</div><input class="answer-input" data-i="' + i + '" value="' + esc(ui.inputs[i] || '') + '" placeholder="填写答案"></div>').join('') + '</div>';
+      wrap.querySelectorAll('input').forEach(inp => inp.addEventListener('input', () => { ui.inputs[Number(inp.getAttribute('data-i'))] = inp.value; renderFooter(q); })); return;
+    }
+    if (q.type === 'short') {
+      wrap.innerHTML = '<textarea class="short-input" id="short-answer" placeholder="输入你的参考答案，提交后可对照标准答案并自评"></textarea>';
+      const ta = wrap.querySelector('textarea'); ta.value = ui.answer; ta.addEventListener('input', () => { ui.answer = ta.value; renderFooter(q); }); return;
+    }
+    wrap.innerHTML = q.options.map(o => { const correct = !!q.answer && q.answer.includes(o.key); const sel = ui.selected.includes(o.key); const cls = ['option']; let mark = '';
+      if (!submitted) { if (sel) cls.push('selected'); } else { cls.push('locked'); if (correct) { cls.push('correct'); mark = '<span class="omark">正确答案</span>'; } else if (sel) { cls.push('wrong'); mark = '<span class="omark">你的选择</span>'; } else cls.push('dim'); }
+      return '<button type="button" class="' + cls.join(' ') + '" data-key="' + esc(o.key) + '"' + (submitted ? ' disabled' : '') + '><span class="tag">' + esc(o.key) + '</span><span class="otext">' + richText(o.text) + '</span>' + mark + '</button>';
+    }).join('');
+    wrap.querySelectorAll('.option').forEach(b => b.onclick = () => selectOption(b.getAttribute('data-key')));
+  }
+  function selectedAnswerText(q) {
+    if (q.type === 'fill') return (ui.inputs || []).join(' | ');
+    if (q.type === 'short') return ui.answer;
+    return ui.selected.slice().sort().join('');
+  }
+  function renderResult(q) {
+    const area = document.getElementById('result-area'); if (!ui.submitted) { area.innerHTML = ''; return; }
+    const p = state.progress[q.id]; const correct = !!(p && p.correct);
+    const refText = q.type === 'short' ? (q.answer || q.answerText || '暂无') : (q.answer + (q.answerText ? '. ' + q.answerText : ''));
+    const answerLine = (q.type === 'short' ? '参考答案：' : '正确答案：') + richText(refText);
+    let selfEval = '';
+    if (q.type === 'short') selfEval = '<div class="ai-actions"><span class="ai-note" style="margin-right:4px">自评：</span><button type="button" class="ai-btn" data-self="1">答对</button><button type="button" class="ai-btn" data-self="0.5">半对</button><button type="button" class="ai-btn" data-self="0">答错</button></div>';
+    const chatBox = '<div class="chat-box"><div class="chat-title">继续追问 AI</div><div class="chat-list" id="chat-list">' + chatHtml(q) + '</div><div class="chat-input-row"><input id="chat-input" placeholder="继续追问这道题，例如：为什么不是 B？"><button id="chat-send" class="chat-send" type="button">发送</button></div><div class="ai-actions"><button type="button" class="ai-btn" data-action="similar"' + (ui.similarLoading ? ' disabled' : '') + '>' + (ui.similarLoading ? 'AI 正在出同类题…' : 'AI 生成同类题') + '</button></div></div>';
+    area.innerHTML = '<section class="result ' + (correct ? 'ok' : 'bad') + '"><div class="result-head"><div><div class="result-title">' + (correct ? '✓ 回答正确' : '✗ 回答错误') + '</div><div class="result-sub">你的答案：' + richText(selectedAnswerText(q) || '未作答') + '</div></div></div>' +
+      '<div class="answer-line">' + answerLine + '</div><div class="exp-label">原解析</div><div class="exp-text">' + richText(q.explanation || '原题库暂无解析，可使用 DeepSeek 生成详细解析。') + '</div>' +
+      '<div id="ai-box" class="ai-box">' + aiBoxInner(q) + '</div>' + chatBox + '<div class="result-foot"><button type="button" class="retry-link" data-action="retry">重做本题</button><span class="ai-note">AI 详解与追问记录只缓存在本地</span></div>' + selfEval + '</section>';
+    bindChatEvents(q);
+  }
+  function aiBoxInner(q) {
+    const cached = aiDetails[q.id]; const hasKey = !!(settings.apiKey && settings.apiKey.trim());
+    if (ui.aiLoading && !cached) return '<div class="ai-head"><div class="ai-title"><i class="ai-dot"></i>DeepSeek 详细解析</div><span class="ai-note">正在生成…</span></div><div class="ai-loading"><span class="spinner"></span>正在分析题目、公式和易错点，请稍候…</div>';
+    if (cached) return '<div class="ai-head"><div class="ai-title"><i class="ai-dot"></i>DeepSeek 详细解析</div><span class="ai-note">已缓存</span></div><div class="ai-content">' + mdToHtml(cached) + '</div><div class="ai-actions"><button type="button" class="ai-btn" data-action="ai" ' + (ui.aiLoading ? 'disabled' : '') + '>' + (ui.aiLoading ? '重新生成中…' : '重新生成') + '</button></div>';
+    return '<div class="ai-head"><div class="ai-title"><i class="ai-dot"></i>DeepSeek 详细解析</div><span class="ai-note">' + (hasKey ? '按需生成' : '未配置 Key') + '</span></div><div class="ai-content" style="color:#94a3b8">原解析比较简短时，可以让 DeepSeek 补充推导、逐项排除和易错点。</div>' + (ui.aiError ? '<div class="ai-err">' + esc(ui.aiError) + '</div>' : '') + '<div class="ai-actions"><button type="button" class="ai-btn" data-action="ai">' + (hasKey ? (ui.aiError ? '重试生成详细解析' : '生成详细解析') : '先到设置里填写 DeepSeek Key') + '</button></div>';
+  }
+  function updateAiBox(q) { const box = document.getElementById('ai-box'); if (box && q) box.innerHTML = aiBoxInner(q); }
+  function chatHtml(q) {
+    const list = state.chats[q.id] || [];
+    let html = '';
+    if (!list.length) html = '<div class="chat-empty">对解析还有疑问？可以继续问 AI，例如：“为什么不是 B？”“这个公式怎么来的？”</div>';
+    list.forEach(m => { const isUser = m.role === 'user'; html += '<div class="chat-msg ' + (isUser ? 'user' : 'ai') + '">' + (isUser ? esc(m.content) : mdToHtml(m.content)) + '</div>'; });
+    if (ui.chatLoading) html += '<div class="chat-msg ai wait">AI 正在思考…</div>';
+    return html;
+  }
+  function updateChatList(q) {
+    const list = document.getElementById('chat-list'); if (!list || !q) return;
+    list.innerHTML = chatHtml(q); list.scrollTop = list.scrollHeight;
+    const btn = document.getElementById('chat-send'); if (btn) btn.disabled = ui.chatLoading;
+    const input = document.getElementById('chat-input'); if (input) input.disabled = ui.chatLoading;
+  }
+  function chatSystemPrompt(q) {
+    const opts = (q.options || []).map(o => o.key + '. ' + o.text).join('\n');
+    return '你是一名耐心、严谨的课程辅导老师。请围绕下面这道题回答学生的追问，讲解要准确、简洁，必要时给出公式或步骤，不能编造结论。\n\n题目：' + q.stem + '\n' + opts + '\n参考答案：' + q.answer + (q.answerText ? '. ' + q.answerText : '') + '\n原解析：' + (q.explanation || '无') + '\n\n回答用中文，可适度使用 Markdown 和 LaTeX 公式。';
+  }
+  function bindChatEvents(q) {
+    const btn = document.getElementById('chat-send'); if (btn) btn.onclick = () => sendChat(q);
+    const input = document.getElementById('chat-input'); if (input) input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(q); } });
+  }
+  async function sendChat(q) {
+    if (ui.chatLoading || !q) return;
+    const input = document.getElementById('chat-input'); const text = (input ? input.value : '').trim();
+    if (!text) { toast('请输入追问内容'); return; }
+    const key = (settings.apiKey || '').trim();
+    if (!key) { toast('请先在设置里填写 DeepSeek Key'); openSettings(); return; }
+    if (!state.chats[q.id]) state.chats[q.id] = [];
+    state.chats[q.id].push({ role: 'user', content: text, ts: Date.now() });
+    if (input) input.value = '';
+    ui.chatLoading = true; saveData(); updateChatList(q);
+    try {
+      const history = state.chats[q.id].filter(m => !m.error).slice(-10).map(m => ({ role: m.role, content: m.content }));
+      const messages = [{ role: 'system', content: chatSystemPrompt(q) }, ...history];
+      const reply = await requestDeepSeek(messages, settings.model, key, 900, 0.4);
+      state.chats[q.id].push({ role: 'assistant', content: reply, ts: Date.now() });
+    } catch (e) {
+      state.chats[q.id].push({ role: 'assistant', content: '请求失败：' + (e && e.message ? e.message : '请稍后重试'), ts: Date.now(), error: true });
+    }
+    ui.chatLoading = false; saveData();
+    if (currentQ() && currentQ().id === q.id) updateChatList(q);
+  }
+  function extractMath(text) {
+    const store = [];
+    const s = String(text || '').replace(/\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|\$([^\$\n]+?)\$/g, (m, a, b, c, d) => {
+      const tex = String(a || b || c || d || '').trim(); if (!tex) return m;
+      store.push(tex); return '@@MATH' + (store.length - 1) + '@@';
+    });
+    return { s, store };
+  }
+  function restoreMathHtml(html, store) {
+    return String(html).replace(/@@MATH(\d+)@@/g, (m, i) => {
+      const tex = store[Number(i)] || '';
+      try { if (window.katex) return window.katex.renderToString(tex, { throwOnError: false, strict: false }); } catch (e) {}
+      return esc(tex);
+    });
+  }
+  function richText(text) {
+    if (text == null || text === '') return '';
+    const { s, store } = extractMath(text);
+    return restoreMathHtml(esc(s).replace(/\n/g, '<br>'), store);
+  }
+  function mdToHtml(text) {
+    const { s: raw, store } = extractMath(text);
+    let s = esc(raw); s = s.replace(/```[\s\S]*?```/g, m => '<pre style="white-space:pre-wrap;background:#1e293b;border-radius:8px;padding:8px;overflow:auto;margin:6px 0;color:#bae6fd">' + m.replace(/^```\w*\n?/, '').replace(/```$/, '') + '</pre>');
+    s = s.replace(/`([^`\n]+)`/g, '<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+    const lines = s.split(/\n/); let html = '', listType = '';
+    for (const lineRaw of lines) { const line = lineRaw.trim(); if (!line) { if (listType) { html += '</' + listType + '>'; listType = ''; } continue; }
+      const ul = line.match(/^[-*•]\s+(.*)$/), ol = line.match(/^(\d+)[.、)]\s+(.*)$/);
+      if (ul) { if (listType !== 'ul') { if (listType) html += '</' + listType + '>'; html += '<ul>'; listType = 'ul'; } html += '<li>' + ul[1] + '</li>'; }
+      else if (ol) { if (listType !== 'ol') { if (listType) html += '</' + listType + '>'; html += '<ol>'; listType = 'ol'; } html += '<li>' + ol[2] + '</li>'; }
+      else { if (listType) { html += '</' + listType + '>'; listType = ''; } const h = line.match(/^#{1,4}\s+(.*)$/); html += h ? '<p><strong>' + h[1] + '</strong></p>' : '<p>' + line + '</p>'; }
+    }
+    if (listType) html += '</' + listType + '>'; return restoreMathHtml(html || '<p></p>', store);
+  }
+  function renderFooter(q) {
+    const s = getCurrentSession(); const prev = document.getElementById('btn-prev'); const main = document.getElementById('btn-main'); prev.disabled = !s || s.index <= 0;
+    let ready = false;
+    if (q.type === 'short') ready = ui.answer.trim().length > 0; else if (q.type === 'fill') ready = ui.inputs.some(x => String(x).trim()); else ready = ui.selected.length > 0;
+    if (!ui.submitted) { main.textContent = '提交答案'; main.disabled = !ready; } else { const last = s && s.index >= s.queue.length - 1; main.textContent = last ? (s.mode === 'exam' ? '交卷并批改' : '完成本轮') : '下一题'; main.disabled = false; }
+  }
+  function selectOption(key) {
+    if (ui.submitted) return; const q = currentQ(); if (!q) return;
+    if (q.type === 'multiple') { const idx = ui.selected.indexOf(key); if (idx >= 0) ui.selected.splice(idx, 1); else ui.selected.push(key); } else ui.selected = [key];
+    renderOptions(q); renderFooter(q);
+  }
+  function evaluateAnswer(q) {
+    if (q.type === 'single' || q.type === 'multiple' || q.type === 'judge') { const a = q.answer; const b = q.type === 'judge' ? ui.selected[0] : normChoice(ui.selected.join('')); return q.type === 'judge' ? a === b : normChoice(a) === b; }
+    if (q.type === 'fill') { const refs = String(q.answer || '').split(/[|;；]/).map(normText); const vals = ui.inputs.map(normText); return refs.length === vals.length && refs.every((r, i) => vals[i] === r); }
+    return true;
+  }
+  function recordDaily(correct, elapsedMs) {
+    const k = dateKey(); const d = state.daily[k] || { count: 0, correct: 0, timeMs: 0 };
+    d.count++; if (correct) d.correct++; if (elapsedMs) d.timeMs = (d.timeMs || 0) + elapsedMs; state.daily[k] = d;
+  }
+  function submitAnswer() {
+    const q = currentQ(); if (!q || ui.submitted) return;
+    const correct = evaluateAnswer(q); const prev = state.progress[q.id] || {}; const now = Date.now();
+    const elapsedMs = ui.qStartedAt ? Math.max(1000, Math.min(10 * 60 * 1000, now - ui.qStartedAt)) : 0;
+    const sched = q.type === 'short' ? { mastery: 0, streak: 0, nextReview: now + REVIEW_INTERVALS[0] } : scheduleNext(prev, correct, now);
+    state.progress[q.id] = { selected: q.type === 'single' || q.type === 'judge' ? ui.selected[0] : ui.selected.slice(), inputs: ui.inputs.slice(), answer: ui.answer, submitted: true, correct, score: q.type === 'short' ? 1 : (correct ? 1 : 0), attempts: (prev.attempts || 0) + 1, mastery: sched.mastery, streak: sched.streak || 0, nextReview: sched.nextReview, totalMs: (prev.totalMs || 0) + elapsedMs, lastMs: elapsedMs, ts: now };
+    if (q.type !== 'short') recordDaily(correct, elapsedMs);
+    ui.submitted = true; ui.fresh = false; ui.aiError = ''; ui.qStartedAt = 0; saveData(); renderQuiz();
+    if (settings.autoAI && settings.apiKey && !aiDetails[q.id]) generateAiDetail(q, false);
+    const s = getCurrentSession(); if (s) updateSheetIfOpen();
+  }
+  function selfEval(score) {
+    const q = currentQ(); if (!q) return; const p = state.progress[q.id]; if (!p) return;
+    p.score = Number(score); p.correct = Number(score) >= 1;
+    const sched = scheduleNext(p, p.correct, Date.now());
+    p.mastery = sched.mastery; p.streak = sched.streak; p.nextReview = sched.nextReview;
+    if (!p.dailyCounted) { recordDaily(p.correct, p.lastMs || 0); p.dailyCounted = true; }
+    saveData(); renderQuiz(); updateSheetIfOpen();
+  }
+  function goNext() {
+    const s = getCurrentSession(); if (!s) return;
+    if (s.index >= s.queue.length - 1) { if (s.mode === 'exam') return finishExam(); toast('本轮已完成，共 ' + s.queue.length + ' 题'); state.session = { active: false, mode: s.mode, queue: [], index: 0 }; saveData(); showView('home'); return; }
+    s.index += 1; saveData(); resetUi(); renderQuiz(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function goPrev() { const s = getCurrentSession(); if (!s || s.index <= 0) return; s.index -= 1; saveData(); resetUi(); renderQuiz(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function retryCurrent() { const q = currentQ(); if (!q) return; ui.fresh = true; ui.submitted = false; ui.selected = []; ui.inputs = []; ui.answer = ''; ui.aiLoading = false; ui.aiError = ''; ui.qStartedAt = Date.now(); renderQuiz(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function toggleFavorite() { const q = currentQ(); if (!q) return; if (state.favorites[q.id]) delete state.favorites[q.id]; else state.favorites[q.id] = true; saveData(); renderQuiz(); }
+  function toggleNote() {
+    ui.noteOpen = !ui.noteOpen;
+    const panel = document.getElementById('note-panel'); if (!panel) return;
+    panel.classList.toggle('hidden', !ui.noteOpen);
+    if (ui.noteOpen) { const q = currentQ(); const inp = document.getElementById('note-input'); if (q && inp) inp.value = state.notes[q.id] || ''; setTimeout(() => inp && inp.focus(), 40); }
+  }
+  function finishExam() {
+    const s = getCurrentSession(); if (!s || !s.exam) { ui.finishingExam = false; return; }
+    const rows = s.queue.map(id => QMAP.get(id)).filter(Boolean);
+    const correct = rows.filter(q => state.progress[q.id] && state.progress[q.id].correct).length;
+    const score = rows.length ? Math.round(correct / rows.length * 100) : 0;
+    const elapsedSec = Math.max(0, Math.round((Date.now() - s.startedAt) / 1000));
+    const elapsed = formatDuration(elapsedSec * 1000);
+    const rec = { ts: Date.now(), score, correct, total: rows.length, elapsed, minutes: s.timeLimit ? Math.round(s.timeLimit / 60000) : 0 };
+    state.examHistory = (state.examHistory || []).concat([rec]).slice(-20);
+    const listHtml = rows.map(q => {
+      const p = state.progress[q.id] || {}; const ok = p.correct;
+      let your = q.type === 'fill' ? (p.inputs || []).join(' | ') : q.type === 'short' ? (p.answer || '') : (Array.isArray(p.selected) ? p.selected.join('') : (p.selected || ''));
+      const ref = q.type === 'short' ? (q.answer || q.answerText || '暂无') : (q.answer + (q.answerText ? '. ' + q.answerText : ''));
+      return '<div class="exam-item"><div class="result-title" style="font-size:13.5px;color:' + (ok ? '#166534' : '#991b1b') + '">' + q.id + '. ' + richText(q.stem) + '</div><div class="result-sub">你的答案：' + richText(your || '未作答') + '</div><div class="answer-line">正确答案：' + richText(ref) + '</div></div>';
+    }).join('');
+    document.getElementById('exam-result-body').innerHTML = '<div class="exam-score">' + score + ' 分</div><div class="result-sub" style="text-align:center;margin-top:6px">答对 ' + correct + ' / ' + rows.length + ' 题 · 用时 ' + elapsed + '</div><div class="exam-list">' + listHtml + '</div>';
+    document.getElementById('exam-modal').classList.remove('hidden');
+    state.session.active = false; ui.finishingExam = false; saveData();
+  }
+  function openExamSetup() {
+    const max = activeIds().length; if (!max) { toast('当前筛选条件下没有题目'); return; }
+    const sel = document.getElementById('exam-count');
+    const opts = [...new Set([10, 20, 50, 100, max].filter(n => n > 0 && n <= max))].sort((a, b) => a - b);
+    sel.innerHTML = opts.map(n => '<option value="' + n + '"' + (n === Math.min(20, max) ? ' selected' : '') + '>' + n + ' 题' + (n === max ? '（全部）' : '') + '</option>').join('');
+    if (sel.value !== String(Math.min(20, max))) sel.value = String(opts.includes(20) ? 20 : (opts[opts.length - 1] || max));
+    document.getElementById('exam-total-hint').textContent = '当前可抽 ' + max + ' 题';
+    const his = (state.examHistory || []).slice(-6).reverse();
+    document.getElementById('exam-history').innerHTML = his.length ? his.map(h => '<div class="exam-history-item"><span>' + new Date(h.ts).toLocaleString() + ' · ' + h.total + ' 题' + (h.limit ? '' : '') + '</span><b>' + h.score + ' 分</b></div>').join('') : '<div class="exam-history-empty">还没有考试记录，完成一次模拟考试后会保存在这里。</div>';
+    document.getElementById('exam-setup-modal').classList.remove('hidden');
+  }
+
+  /* ---------------- Answer sheet ---------------- */
+  function openSheet() { updateSheetIfOpen(true); document.getElementById('sheet-modal').classList.remove('hidden'); }
+  function stopQrCamera() {
+    if (ui.qrStream) { try { ui.qrStream.getTracks().forEach(t => t.stop()); } catch (e) {} ui.qrStream = null; }
+    const v = document.getElementById('qr-video'); if (v) v.srcObject = null;
+  }
+  function closeModal(id) { document.getElementById(id).classList.add('hidden'); if (id === 'qr-modal') stopQrCamera(); }
+  function updateSheetIfOpen(force) {
+    const modal = document.getElementById('sheet-modal'); if (!force && modal.classList.contains('hidden')) return; const s = getCurrentSession(); const curId = s ? s.queue[s.index] : null; const ids = s ? s.queue : ALL_IDS;
+    document.getElementById('sheet-grid').innerHTML = ids.map(id => { const p = state.progress[id]; const cls = ['sheet-btn']; if (p && p.submitted) cls.push(p.correct ? 'correct' : 'wrong'); if (id === curId) cls.push('current'); if (state.favorites[id]) cls.push('fav'); return '<button type="button" class="' + cls.join(' ') + '" data-id="' + id + '">' + id + '</button>'; }).join('');
+    document.querySelectorAll('.sheet-btn').forEach(b => b.onclick = () => jumpToQuestion(Number(b.getAttribute('data-id'))));
+  }
+  function jumpToQuestion(id) { const s = getCurrentSession(); if (!s) return; const idx = s.queue.indexOf(id); if (idx < 0) { toast('当前练习列表里没有第 ' + id + ' 题'); return; } s.index = idx; saveData(); resetUi(); closeModal('sheet-modal'); renderQuiz(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+  /* ---------------- 学情报告 ---------------- */
+  function formatSec(sec) {
+    if (!sec) return '—';
+    if (sec >= 60) return Math.floor(sec / 60) + ' 分 ' + (sec % 60) + ' 秒';
+    return sec + ' 秒';
+  }
+  function reportHeatmapHtml() {
+    const types = [...new Set(QUESTIONS.map(q => q.type))];
+    const rows = chapterList().map(c => {
+      const st = chapterStat(c);
+      const cells = types.map(t => {
+        const ids = st.ids.filter(id => QMAP.get(id).type === t);
+        if (!ids.length) return '<td class="h-none">—</td>';
+        const d = ids.filter(isAnswered).length, cor = ids.filter(isCorrect).length;
+        if (!d) return '<td class="h-none">·</td>';
+        const acc = Math.round(cor / d * 100);
+        const cls = acc >= 80 ? 'h-good' : acc >= 60 ? 'h-mid' : 'h-bad';
+        return '<td class="' + cls + '">' + acc + '%<br><small>' + d + '/' + ids.length + '</small></td>';
+      }).join('');
+      return '<tr><td>' + esc(c) + '</td>' + cells + '</tr>';
+    }).join('');
+    return '<div class="heatmap-wrap"><table class="heatmap"><thead><tr><th>章节</th>' + types.map(t => '<th>' + (TYPE_NAMES[t] || '其他') + '</th>').join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+  }
+  function reportTrendHtml() {
+    const days = [];
+    for (let i = 13; i >= 0; i--) {
+      const d = new Date(); d.setDate(d.getDate() - i);
+      const rec = state.daily[dateKey(d)] || {};
+      days.push({ label: (d.getMonth() + 1) + '/' + d.getDate(), count: rec.count || 0, correct: rec.correct || 0 });
+    }
+    const max = Math.max(1, ...days.map(d => d.count));
+    return '<div class="trend-bars">' + days.map(d => '<div class="trend-col" title="' + d.label + '：' + d.count + ' 题' + (d.count ? '，正确率 ' + Math.round(d.correct / d.count * 100) + '%' : '') + '"><div class="trend-bar" style="height:' + Math.max(3, Math.round(d.count / max * 60)) + 'px"></div><small>' + d.label + '</small></div>').join('') + '</div>';
+  }
+  function renderReport() {
+    const done = ALL_IDS.filter(isAnswered).length, correct = ALL_IDS.filter(isCorrect).length, wrong = wrongIds().length;
+    const acc = done ? Math.round(correct / done * 100) : 0;
+    const totalMs = ALL_IDS.reduce((sum, id) => sum + ((state.progress[id] || {}).totalMs || 0), 0);
+    const avgSec = done ? Math.round(totalMs / done / 1000) : 0;
+    const weak = weakChapters(5);
+    const weakHtml = weak.length ? weak.map((x, i) =>
+      '<div class="weak-item"><span class="weak-main"><b>' + (i + 1) + '. ' + esc(x.chapter) + '</b> · 正确率 ' + Math.round(x.acc * 100) + '%（已做 ' + x.done + '/' + x.total + '） · 错题 ' + x.wrong + ' 题 · 未做 ' + x.unseen + ' 题</span><button type="button" class="btn btn-ghost btn-sm" data-weak="' + esc(x.chapter) + '">冲刺本章</button></div>'
+    ).join('') : '<div class="setting-help">还没有足够的答题记录。先做几题，系统会按章节正确率和完成度推荐薄弱章节。</div>';
+    const rec = weak.length
+      ? '优先复习「' + weak[0].chapter + '」：当前正确率 ' + Math.round(weak[0].acc * 100) + '%，错题 ' + weak[0].wrong + ' 题，建议先用“冲刺本章”把错题和未做题过一遍。'
+      : '先完成一些题目，系统会自动分析你的薄弱章节。';
+    const sprintCount = sprintIds().length;
+    document.getElementById('report-body').innerHTML =
+      '<div class="report-summary">' +
+        '<div class="rs-card"><b>' + acc + '%</b><small>总正确率</small></div>' +
+        '<div class="rs-card"><b>' + done + '/' + TOTAL + '</b><small>已做题数</small></div>' +
+        '<div class="rs-card"><b>' + wrong + '</b><small>当前错题</small></div>' +
+        '<div class="rs-card"><b>' + formatSec(avgSec) + '</b><small>平均每题用时</small></div>' +
+      '</div>' +
+      '<div class="tip-card" style="margin-top:0"><b>学习建议：</b>' + esc(rec) + '</div>' +
+      '<div class="report-section"><h3>章节 × 题型正确率热力图</h3>' + reportHeatmapHtml() + '<div class="setting-help">绿色 ≥80%，黄色 60%–79%，红色 &lt;60%；「·」表示该题型还没做，「—」表示该章节没有这种题型。</div></div>' +
+      '<div class="report-section"><h3>薄弱章节推荐</h3><div class="weak-list">' + weakHtml + '</div></div>' +
+      '<div class="report-section"><h3>最近 14 天刷题量</h3>' + reportTrendHtml() + '<div class="setting-help">柱状图显示每天提交的题目数量，鼠标悬停或长按可看当天正确率。</div></div>' +
+      '<div class="settings-actions"><button id="btn-report-sprint" class="btn btn-primary btn-sm" type="button">开始考前冲刺（' + sprintCount + ' 题）</button><button id="btn-report-close" class="btn btn-ghost btn-sm" type="button">关闭</button></div>';
+    document.getElementById('btn-report-close').onclick = () => closeModal('report-modal');
+    document.getElementById('btn-report-sprint').onclick = () => { closeModal('report-modal'); startMode('sprint'); };
+    document.querySelectorAll('#report-body [data-weak]').forEach(btn => {
+      btn.onclick = () => {
+        const c = btn.getAttribute('data-weak'); ui.activeChapter = c;
+        const sel = document.getElementById('chapter-select'); if (sel) sel.value = c;
+        closeModal('report-modal'); startMode('sprint');
+      };
+    });
+  }
+  function openReport() { document.getElementById('report-modal').classList.remove('hidden'); renderReport(); }
+
+  /* ---------------- DeepSeek ---------------- */
+  function buildAiMessages(q) {
+    const options = (q.options || []).map(o => o.key + '. ' + o.text).join('\n');
+    const system = '你是中国高校课程老师。讲解必须准确、紧扣题目，不能编造公式或结论。只输出解析正文，不要寒暄，不要输出 JSON。';
+    const user = '题目：' + q.stem + '\n' + options + '\n参考答案：' + q.answer + (q.answerText ? '. ' + q.answerText : '') + '\n原解析：' + (q.explanation || '无') + '\n\n请补充详细解析：说明依据、逐项排除、公式步骤和易错点。用简洁中文 Markdown 输出，小标题加粗，500 字以内。';
+    return [{ role: 'system', content: system }, { role: 'user', content: user }];
+  }
+  function deepSeekHttpError(status, detail) {
+    if (status === 401) return new Error('DeepSeek Key 无效（401）');
+    if (status === 402) return new Error('DeepSeek 账户余额不足（402）');
+    if (status === 429) return new Error('请求太频繁（429），请稍后再试');
+    return new Error('DeepSeek 请求失败（' + status + '）' + (detail ? '：' + detail.slice(0, 80) : ''));
+  }
+  function extractDeepSeekText(bodyText) {
+    let data; try { data = JSON.parse(bodyText); } catch (e) { throw new Error('DeepSeek 返回解析失败'); }
+    const text = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+    if (!text) throw new Error('DeepSeek 返回内容为空');
+    return String(text).trim();
+  }
+  async function requestDeepSeek(messages, model, apiKey, maxTokens, temperature) {
+    const modelName = model || 'deepseek-chat'; const payload = { model: modelName, messages, max_tokens: maxTokens || 900, stream: false };
+    if (modelName === 'deepseek-reasoner') payload.max_tokens = Math.max(maxTokens || 900, 2048); else payload.temperature = typeof temperature === 'number' ? temperature : 0.25;
+    const url = 'https://api.deepseek.com/chat/completions';
+    if (window.AndroidHttp && typeof window.AndroidHttp.postJson === 'function') {
+      let raw;
+      try { raw = window.AndroidHttp.postJson(url, JSON.stringify(payload), apiKey); } catch (e) { throw new Error('网络请求失败，请检查网络后重试'); }
+      let r; try { r = JSON.parse(raw); } catch (e) { throw new Error('DeepSeek 返回解析失败'); }
+      const status = Number(r && r.status) || 0;
+      if (!status) throw new Error('网络请求失败，请检查网络后重试' + (r && r.error ? '：' + String(r.error).slice(0, 60) : ''));
+      const bodyText = (r && r.body) || '';
+      if (status < 200 || status >= 300) { let detail = ''; try { const j = JSON.parse(bodyText); detail = j && j.error && j.error.message || ''; } catch (e) {} throw deepSeekHttpError(status, detail); }
+      return extractDeepSeekText(bodyText);
+    }
+    const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 90000);
+    try {
+      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey }, body: JSON.stringify(payload), signal: controller.signal });
+      if (!res.ok) { let detail = ''; try { const j = await res.json(); detail = j && j.error && j.error.message || ''; } catch (e) {} throw deepSeekHttpError(res.status, detail); }
+      const data = await res.json(); const text = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content; if (!text) throw new Error('DeepSeek 返回内容为空'); return String(text).trim();
+    } catch (e) { if (e && e.name === 'AbortError') throw new Error('请求超时，请重试'); if (e && /Failed to fetch|NetworkError|Load failed/i.test(e.message || '')) throw new Error('网络请求失败，请检查网络后重试'); throw e; } finally { clearTimeout(timer); }
+  }
+  async function generateAiDetail(q, force) {
+    if (!q) return; if (aiDetails[q.id] && !force) return; const key = (settings.apiKey || '').trim(); if (!key) { toast('请先在设置里填写 DeepSeek Key'); openSettings(); return; } if (ui.aiLoading) return;
+    ui.aiLoading = true; ui.aiError = ''; updateAiBox(q);
+    try { aiDetails[q.id] = await requestDeepSeek(buildAiMessages(q), settings.model, key, 900); saveData(); } catch (e) { ui.aiError = e && e.message ? e.message : '生成失败，请重试'; } finally { ui.aiLoading = false; const cur = currentQ(); if (cur && cur.id === q.id) updateAiBox(q); updateAiCount(); }
+  }
+  function extractJsonArray(text) {
+    let s = String(text || '').replace(/```(?:json)?/gi, '').replace(/```/g, '').trim();
+    const a = s.indexOf('['), b = s.lastIndexOf(']'); if (a < 0 || b <= a) return null;
+    try { const arr = JSON.parse(s.slice(a, b + 1)); return Array.isArray(arr) ? arr : null; } catch (e) { return null; }
+  }
+  async function generateSimilar(q) {
+    if (!q || ui.similarLoading) return;
+    const key = (settings.apiKey || '').trim();
+    if (!key) { toast('请先在设置里填写 DeepSeek Key'); openSettings(); return; }
+    ui.similarLoading = true; const btns = [...document.querySelectorAll('[data-action="similar"]')]; btns.forEach(b => { b.disabled = true; b.textContent = 'AI 正在出同类题…'; });
+    try {
+      const opts = (q.options || []).map(o => o.key + '. ' + o.text).join('\n');
+      const user = '请根据下面这道题，生成 3 道考查同一知识点但数字、情境或问法不同的新题。\n\n例题：\n' + q.stem + '\n' + opts + '\n答案：' + q.answer + '\n解析：' + (q.explanation || '无') + '\n\n要求：1) 全部为单选题，每题 4 个选项；2) 只有一个正确答案；3) 不照抄原题；4) 只输出 JSON 数组，不要 markdown 代码块和多余解释。数组元素格式：{"type":"single","stem":"题干","options":[{"key":"A","text":"..."},{"key":"B","text":"..."},{"key":"C","text":"..."},{"key":"D","text":"..."}],"answer":"B","explanation":"解析"}';
+      const text = await requestDeepSeek([{ role: 'system', content: '你是严谨的课程命题老师，题目必须符合课程知识，答案准确。只输出 JSON。' }, { role: 'user', content: user }], settings.model, key, 1800, 0.7);
+      const arr = extractJsonArray(text); if (!arr || !arr.length) throw new Error('AI 返回的题目格式无法解析');
+      const qs = normalizeQuestions(arr); if (!qs.length) throw new Error('没有解析出有效题目');
+      importedPreview = { title: 'AI同类题·第' + q.id + '题', source: 'DeepSeek 同类题（基于第 ' + q.id + ' 题）', questions: qs };
+      renderPreview();
+      document.getElementById('import-count').textContent = qs.length + ' 题';
+      document.getElementById('import-modal').classList.remove('hidden');
+      toast('已生成 ' + qs.length + ' 道同类题，校对后可保存为题库');
+    } catch (e) { toast('生成同类题失败：' + (e && e.message ? e.message : '请稍后重试')); }
+    ui.similarLoading = false;
+    if (ui.submitted && currentQ() && currentQ().id === q.id) renderResult(q);
+  }
+  function buildDiagnoseStats() {
+    const ids = ALL_IDS; const done = ids.filter(isAnswered).length; const correct = ids.filter(isCorrect).length; const wrong = wrongIds().length;
+    const types = [...new Set(QUESTIONS.map(q => q.type))].map(t => { const tids = QUESTIONS.filter(q => q.type === t); const d = tids.filter(q => isAnswered(q.id)).length; const c = tids.filter(q => isCorrect(q.id)).length; return TYPE_NAMES[t] + '：' + tids.length + ' 题，已做 ' + d + '，正确率 ' + (d ? Math.round(c / d * 100) + '%' : '暂无') + '，错题 ' + tids.filter(q => isWrong(q.id)).length + ' 题'; }).join('\n');
+    const chapters = []; QUESTIONS.forEach(q => { const c = chapterOf(q); if (!chapters.includes(c)) chapters.push(c); });
+    const chapText = chapters.map(c => { const cids = QUESTIONS.filter(q => chapterOf(q) === c).map(q => q.id); const d = cids.filter(isAnswered).length; const cor = cids.filter(isCorrect).length; const w = cids.filter(isWrong).length; return c + '：共 ' + cids.length + ' 题，已做 ' + d + '，错误率 ' + (d ? Math.round(w / d * 100) + '%' : '暂无') + '，正确率 ' + (d ? Math.round(cor / d * 100) + '%' : '暂无') + '，错题 ' + w + ' 题'; }).join('\n');
+    const recent = wrongIds().slice(-15).map(id => { const q = QMAP.get(id), p = state.progress[id] || {}; const your = Array.isArray(p.selected) ? p.selected.join('') : (p.selected || p.inputs || p.answer || '未作答'); return id + '. ' + q.stem.replace(/\s+/g, ' ').slice(0, 80) + '（你的答案：' + your + '，正确答案：' + q.answer + '）'; }).join('\n');
+    return '题库：《' + (BANK.shortTitle || BANK.title || '未命名') + '》，共 ' + TOTAL + ' 题。\n已做 ' + done + ' 题，正确 ' + correct + ' 题，正确率 ' + (done ? Math.round(correct / done * 100) + '%' : '暂无') + '；当前错题 ' + wrong + ' 题，待复习 ' + dueIds().length + ' 题，连续学习 ' + streakDays() + ' 天。\n\n按题型：\n' + (types || '暂无') + '\n\n按章节：\n' + (chapText || '暂无') + '\n\n最近错题：\n' + (recent || '暂无错题记录');
+  }
+  function bindDiagnoseButtons() {
+    const r = document.getElementById('btn-rediagnose'); if (r) r.onclick = () => runDiagnose();
+    const s = document.getElementById('btn-open-settings-from-diag'); if (s) s.onclick = () => { closeModal('diagnose-modal'); openSettings(); };
+  }
+  async function runDiagnose() {
+    if (ui.diagnoseLoading) return;
+    const key = (settings.apiKey || '').trim(); const body = document.getElementById('diagnose-body');
+    if (!key) { body.innerHTML = '<div class="setting-help">请先在设置里填写 DeepSeek API Key，再使用 AI 学习诊断。</div><div class="settings-actions"><button id="btn-open-settings-from-diag" class="btn btn-primary btn-sm" type="button">去设置</button></div>'; bindDiagnoseButtons(); return; }
+    ui.diagnoseLoading = true; body.innerHTML = '<div class="ai-loading"><span class="spinner"></span>正在分析错题和章节掌握情况，请稍候…</div>';
+    try {
+      const messages = [{ role: 'system', content: '你是一名学习规划老师。根据学生的刷题数据做诊断，不要编造数据。用中文 Markdown 输出：1. 总体判断；2. 薄弱章节与易错点；3. 未来 3 天可执行的复习计划（含每日题量）；4. 考试策略。600 字以内。' }, { role: 'user', content: buildDiagnoseStats() }];
+      const text = await requestDeepSeek(messages, settings.model, key, 1400, 0.3);
+      state.diagnosis = text; saveData();
+      body.innerHTML = '<div class="diagnose-content">' + mdToHtml(text) + '</div><div class="settings-actions"><button id="btn-rediagnose" class="btn btn-ghost btn-sm" type="button">重新诊断</button></div>';
+    } catch (e) {
+      body.innerHTML = '<div class="ai-err">诊断失败：' + esc(e && e.message ? e.message : '请稍后重试') + '</div><div class="settings-actions"><button id="btn-rediagnose" class="btn btn-ghost btn-sm" type="button">重试</button></div>';
+    }
+    ui.diagnoseLoading = false; bindDiagnoseButtons();
+  }
+  function openDiagnose() {
+    const body = document.getElementById('diagnose-body'); const key = (settings.apiKey || '').trim();
+    document.getElementById('diagnose-modal').classList.remove('hidden');
+    if (!key) {
+      body.innerHTML = '<div class="setting-help">请先在设置里填写 DeepSeek API Key，再使用 AI 学习诊断。</div><div class="settings-actions"><button id="btn-open-settings-from-diag" class="btn btn-primary btn-sm" type="button">去设置</button></div>';
+      bindDiagnoseButtons(); return;
+    }
+    if (state.diagnosis) {
+      body.innerHTML = '<div class="diagnose-content">' + mdToHtml(state.diagnosis) + '</div><div class="settings-actions"><button id="btn-rediagnose" class="btn btn-ghost btn-sm" type="button">重新诊断</button></div>';
+      bindDiagnoseButtons();
+    } else runDiagnose();
+  }
+  async function testDeepSeek() {
+    const key = document.getElementById('input-api-key').value.trim(); const model = document.getElementById('select-model').value; const el = document.getElementById('test-result');
+    if (!key) { el.className = 'test-result bad'; el.textContent = '请先填写 DeepSeek API Key'; return; }
+    el.className = 'test-result wait'; el.textContent = '正在连接 DeepSeek…';
+    try { const text = await requestDeepSeek([{ role: 'user', content: '只回复：连接成功' }], model, key, 12); el.className = 'test-result ok'; el.textContent = '连接成功：' + text.slice(0, 30); } catch (e) { el.className = 'test-result bad'; el.textContent = e && e.message ? e.message : '连接失败'; }
+  }
+  function updateAiCount() { const n = Object.keys(aiDetails).filter(id => QMAP.has(Number(id)) && aiDetails[id]).length; const el = document.getElementById('ai-cache-count'); if (el) el.textContent = '详解 ' + n + '/' + TOTAL; }
+  async function batchGenerateAi() {
+    if (ui.batchRunning) { ui.batchAbort = true; document.getElementById('batch-status').textContent = '正在停止…'; return; }
+    saveSettingsFromUI(true); const key = (settings.apiKey || '').trim(); if (!key) { setBatchStatus('请先填写并保存 DeepSeek Key'); return; }
+    const missing = ALL_IDS.filter(id => !aiDetails[id]); if (!missing.length) { setBatchStatus('全部 ' + TOTAL + ' 道题都已有详细解析'); return; }
+    if (!window.confirm('将为 ' + missing.length + ' 道缺少详解的题逐题调用 DeepSeek，可能耗时较长并消耗 API 额度。确定继续吗？')) return;
+    ui.batchRunning = true; ui.batchAbort = false; const btn = document.getElementById('btn-batch-ai'); btn.textContent = '停止生成'; btn.classList.add('btn-danger'); btn.classList.remove('btn-ghost'); let ok = 0, fail = 0, lastError = '';
+    try {
+      for (let i = 0; i < missing.length; i++) { if (ui.batchAbort) break; const q = QMAP.get(missing[i]); setBatchStatus('正在生成 ' + (i + 1) + ' / ' + missing.length + '（第 ' + q.id + ' 题）…'); try { aiDetails[q.id] = await requestDeepSeek(buildAiMessages(q), settings.model, key, 900); saveData(); ok++; updateAiCount(); if (currentQ() && currentQ().id === q.id) updateAiBox(q); } catch (e) { fail++; lastError = e && e.message ? e.message : '未知错误'; if (/401|402|Key 无效|余额不足/.test(lastError)) break; } await new Promise(r => setTimeout(r, 350)); }
+      setBatchStatus('批量生成结束：成功 ' + ok + ' 题，失败 ' + fail + ' 题' + (lastError ? '（最近错误：' + lastError + '）' : '') + (ui.batchAbort ? '，已手动停止' : ''));
+    } finally { ui.batchRunning = false; ui.batchAbort = false; btn.textContent = '补全缺少的详解'; btn.classList.remove('btn-danger'); btn.classList.add('btn-ghost'); }
+  }
+  function setBatchStatus(text) { const el = document.getElementById('batch-status'); if (el) el.textContent = text; }
+
+  /* ---------------- Settings / export ---------------- */
+  function openSettings() {
+    document.getElementById('input-api-key').value = settings.apiKey || '';
+    document.getElementById('select-model').value = settings.model || 'deepseek-chat';
+    document.getElementById('check-auto-ai').checked = settings.autoAI !== false;
+    document.getElementById('input-daily-goal').value = settings.dailyGoal || 30;
+    document.getElementById('select-theme').value = settings.theme || 'light';
+    document.getElementById('input-backup-password').value = settings.backupPass || '';
+    document.getElementById('input-webdav-url').value = settings.webdavUrl || '';
+    document.getElementById('input-webdav-user').value = settings.webdavUser || '';
+    document.getElementById('input-webdav-pass').value = settings.webdavPass || '';
+    document.getElementById('test-result').textContent = '';
+    document.getElementById('test-result').className = 'test-result';
+    document.getElementById('webdav-status').textContent = '';
+    document.getElementById('update-status').textContent = '';
+    const verEl = document.getElementById('app-version'); if (verEl) verEl.textContent = 'v' + APP_VERSION;
+    updateAiCount(); setBatchStatus('');
+    document.getElementById('settings-modal').classList.remove('hidden');
+  }
+  function saveSettingsFromUI(silent) {
+    settings.apiKey = document.getElementById('input-api-key').value.trim();
+    settings.model = document.getElementById('select-model').value || 'deepseek-chat';
+    settings.autoAI = document.getElementById('check-auto-ai').checked;
+    const gEl = document.getElementById('input-daily-goal'); if (gEl) settings.dailyGoal = Math.max(1, Math.min(500, parseInt(gEl.value, 10) || settings.dailyGoal || 30));
+    const tEl = document.getElementById('select-theme'); if (tEl) settings.theme = tEl.value || 'light';
+    saveSettings(); applyTheme(); if (!silent) toast('设置已保存');
+  }
+  function saveGoalTheme() {
+    const g = Math.max(1, Math.min(500, parseInt(document.getElementById('input-daily-goal').value, 10) || 30));
+    settings.dailyGoal = g; settings.theme = document.getElementById('select-theme').value || 'light';
+    document.getElementById('input-daily-goal').value = g; saveSettings(); applyTheme(); toast('学习目标与主题已保存');
+    if (ui.view === 'home') renderHome();
+  }
+  function clearProgress() {
+    if (!window.confirm('确定清空全部刷题记录、错题、收藏、笔记、AI 追问、模拟考试成绩和今日进度吗？此操作不可恢复。')) return;
+    state.progress = {}; state.favorites = {}; state.notes = {}; state.chats = {}; state.examHistory = []; state.daily = {}; state.diagnosis = ''; state.session = null;
+    saveData(); closeModal('settings-modal'); if (ui.view === 'quiz') showView('home'); else renderHome(); toast('刷题记录已清空');
+  }
+  function clearAiCache() { if (!window.confirm('确定清空所有已生成的 DeepSeek 详细解析缓存吗？')) return; aiDetails = {}; saveData(); updateAiCount(); if (ui.view === 'quiz') renderQuiz(); toast('AI 详解缓存已清空'); }
+  function downloadBlob(name, mime, text) {
+    const isJson = /json/i.test(mime || '');
+    const payload = (isJson ? '' : '\ufeff') + text;
+    if (window.AndroidDownloader && typeof window.AndroidDownloader.beginSave === 'function') {
+      try {
+        window.AndroidDownloader.beginSave(name, mime || 'application/octet-stream');
+        const chunkSize = 120000; let i = 0;
+        while (i < payload.length) {
+          let end = Math.min(payload.length, i + chunkSize);
+          const code = payload.charCodeAt(end - 1);
+          if (code >= 0xD800 && code <= 0xDBFF && end < payload.length) end++;
+          window.AndroidDownloader.writeChunk(payload.slice(i, end)); i = end;
+        }
+        const resultMsg = window.AndroidDownloader.finishSave();
+        toast(resultMsg ? String(resultMsg) : ('已保存到下载目录：' + name));
+      } catch (e) { toast('保存失败：' + (e && e.message ? e.message : '请重试')); }
+      return;
+    }
+    const blob = new Blob([payload], { type: (mime || 'text/plain') + (/charset/i.test(mime || '') ? '' : ';charset=utf-8') });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 120); toast('已开始下载：' + name);
+  }
+  function exportWrong() {
+    const rows = wrongIds().map(id => { const q = QMAP.get(id); const p = state.progress[id] || {}; const your = Array.isArray(p.selected) ? p.selected.join('') : (p.selected || p.inputs || p.answer || ''); return [q.id, TYPE_NAMES[q.type], q.stem, your, q.answer, q.explanation].map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(','); });
+    if (!rows.length) { toast('当前没有错题'); return; }
+    downloadBlob(BANK.shortTitle + '-错题.csv', 'text/csv;charset=utf-8', ['题号,题型,题干,你的答案,正确答案,解析', ...rows].join('\n'));
+  }
+  function exportWrongWord() {
+    const ids = wrongIds(); if (!ids.length) { toast('当前没有错题'); return; }
+    const html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>错题本</title><style>@page{size:A4;margin:2cm} body{font-family:"Microsoft YaHei","SimSun",Arial,sans-serif;font-size:11pt;line-height:1.75;color:#111} h1{font-size:18pt;color:#1d4ed8} .meta{color:#64748b;font-size:9.5pt;margin-bottom:16pt} .q{margin:0 0 14pt;padding:9pt 11pt;border:1pt solid #cbd5e1;border-radius:6pt;page-break-inside:avoid} .stem{font-weight:bold;white-space:pre-wrap} .opt{margin-left:12pt;white-space:pre-wrap} .ans{color:#1d4ed8;font-weight:bold;margin-top:5pt} .exp{color:#334155;margin-top:3pt;white-space:pre-wrap} .your{color:#b91c1c;font-size:9.5pt} img{max-width:420pt;height:auto}</style></head><body><h1>' + esc((BANK.shortTitle || '题库') + ' · 错题本') + '</h1><div class="meta">导出时间：' + esc(new Date().toLocaleString()) + ' · 共 ' + ids.length + ' 题</div>' + ids.map((id, idx) => {
+      const q = QMAP.get(id), p = state.progress[id] || {};
+      const your = Array.isArray(p.selected) ? p.selected.join('') : (p.selected || p.inputs || p.answer || '');
+      const opts = (q.options || []).map(o => '<div class="opt">' + esc(o.key + '. ' + o.text) + '</div>').join('');
+      const imgs = (q.images || []).map(src => '<div><img src="' + src + '"></div>').join('');
+      const ref = q.type === 'short' ? (q.answer || q.answerText || '暂无') : (q.answer + (q.answerText ? '. ' + q.answerText : ''));
+      return '<div class="q"><div class="stem">' + (idx + 1) + '. ' + esc(q.stem) + '</div>' + opts + imgs + '<div class="your">你的答案：' + esc(your || '未作答') + '</div><div class="ans">正确答案：' + esc(ref || '暂无') + '</div><div class="exp">解析：' + esc(q.explanation || '暂无') + '</div></div>';
+    }).join('') + '</body></html>';
+    downloadBlob('AI刷题机-错题本-' + dateKey() + '.doc', 'application/msword', html);
+  }
+  function bytesToB64(bytes) {
+    let s = ''; const chunk = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunk) s += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    return btoa(s);
+  }
+  function b64ToBytes(str) { const s = atob(str); const out = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i); return out; }
+  function bytesToB64Url(bytes) { return bytesToB64(bytes).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, ''); }
+  function b64UrlToBytes(str) { let s = String(str).replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return b64ToBytes(s); }
+  async function gzipBytes(bytes) { const out = await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer(); return new Uint8Array(out); }
+  async function gunzipBytes(bytes) { const out = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); return new Uint8Array(out); }
+  async function deriveBackupKey(password, salt, iterations) {
+    if (!window.crypto || !crypto.subtle) throw new Error('当前环境不支持加密，请通过 HTTPS 或安卓 App 使用');
+    const baseKey = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: iterations || 250000, hash: 'SHA-256' }, baseKey, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+  async function encryptJson(obj, password) {
+    if (!password || password.length < 4) throw new Error('备份密码至少 4 位');
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const key = await deriveBackupKey(password, salt, 250000);
+    let bytes = new TextEncoder().encode(JSON.stringify(obj));
+    let compressed = false;
+    if (typeof CompressionStream !== 'undefined') { try { bytes = await gzipBytes(bytes); compressed = true; } catch (e) {} }
+    const cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, bytes);
+    return { app: APP_NAME, backupVersion: 3, encrypted: true, alg: 'AES-GCM', kdf: 'PBKDF2-SHA256', iterations: 250000, salt: bytesToB64(salt), iv: bytesToB64(iv), compressed, data: bytesToB64(new Uint8Array(cipher)), exportedAt: Date.now(), appVersion: APP_VERSION };
+  }
+  async function decryptEnvelope(env, password) {
+    if (!env || !env.encrypted || !env.data) throw new Error('不是有效的加密备份');
+    if (!password) throw new Error('请输入备份密码');
+    const key = await deriveBackupKey(password, b64ToBytes(env.salt || ''), Number(env.iterations) || 250000);
+    let bytes;
+    try { bytes = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(env.iv || '') }, key, b64ToBytes(env.data))); }
+    catch (e) { throw new Error('备份密码错误或文件已损坏'); }
+    if (env.compressed) {
+      if (typeof DecompressionStream === 'undefined') throw new Error('当前浏览器不支持解压加密备份，请升级浏览器或使用安卓 App');
+      bytes = await gunzipBytes(bytes);
+    }
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+  function buildBackupPayload() {
+    const extra = {}; Object.keys(banks).forEach(id => { if (banks[id] !== BUILTIN) extra[id] = banks[id]; });
+    return { app: APP_NAME, backupVersion: 2, appVersion: APP_VERSION, exportedAt: Date.now(), settings: { model: settings.model, autoAI: settings.autoAI, activeBank: activeBankId, activeType: ui.activeType, dailyGoal: settings.dailyGoal, theme: settings.theme }, banks: extra, data: safeGet(LS_DATA, null) || {} };
+  }
+  function exportBackup() {
+    downloadBlob('AI刷题机-全量备份-' + dateKey() + '.json', 'application/json', JSON.stringify(buildBackupPayload()));
+  }
+  function getBackupPasswordInput() { const el = document.getElementById('input-backup-password'); return ((el && el.value) || settings.backupPass || '').trim(); }
+  async function exportEncryptedBackup() {
+    const pw = getBackupPasswordInput();
+    if (!pw || pw.length < 4) { toast('请先在“云同步与加密备份”里填写至少 4 位备份密码'); return; }
+    try {
+      settings.backupPass = pw; saveSettings();
+      const env = await encryptJson(buildBackupPayload(), pw);
+      downloadBlob('AI刷题机-加密备份-' + dateKey() + '.aiquiz', 'application/json', JSON.stringify(env));
+    } catch (e) { toast('加密失败：' + (e && e.message ? e.message : '请升级浏览器或使用安卓 App')); }
+  }
+  async function applyBackupPayload(raw) {
+    if (!raw || typeof raw !== 'object' || (!raw.data && !raw.banks)) throw new Error('不是有效的 AI刷题机 备份文件');
+    if (!window.confirm('确定恢复备份吗？将覆盖当前题库、进度、错题、笔记和设置（DeepSeek Key、WebDAV 配置与备份密码会保留）。')) return false;
+    const curKey = settings.apiKey || '', curDav = { webdavUrl: settings.webdavUrl || '', webdavUser: settings.webdavUser || '', webdavPass: settings.webdavPass || '', backupPass: settings.backupPass || '' };
+    const incomingBanks = (raw.banks && typeof raw.banks === 'object') ? raw.banks : {};
+    const cleaned = {}; Object.keys(incomingBanks).forEach(id => { if (id !== (BUILTIN.id || 'builtin')) cleaned[id] = incomingBanks[id]; });
+    if (!safeSet(LS_BANKS, cleaned)) throw new Error('题库数据过大，保存失败');
+    if (raw.data && typeof raw.data === 'object') { if (!safeSet(LS_DATA, raw.data)) throw new Error('记录数据过大，保存失败'); }
+    if (raw.settings && typeof raw.settings === 'object') { const st = Object.assign({}, settings, raw.settings, curDav); st.apiKey = curKey; safeSet(LS_SETTINGS, st); }
+    toast('备份已恢复，正在重新载入…'); setTimeout(() => location.reload(), 500); return true;
+  }
+  async function restoreBackupFile(ev) {
+    const file = ev.target.files && ev.target.files[0]; if (!file) return;
+    try {
+      let raw = JSON.parse((await readFileAsText(file)).replace(/^\ufeff/, ''));
+      if (raw && raw.encrypted) {
+        const pw = getBackupPasswordInput();
+        raw = await decryptEnvelope(raw, pw);
+        settings.backupPass = pw; saveSettings();
+      }
+      await applyBackupPayload(raw);
+      ev.target.value = '';
+    } catch (e) { toast('恢复失败：' + (e && e.message ? e.message : '文件格式错误')); ev.target.value = ''; }
+  }
+  function saveSyncSettings(silent) {
+    const pwEl = document.getElementById('input-backup-password');
+    settings.backupPass = pwEl ? pwEl.value.trim() : (settings.backupPass || '');
+    settings.webdavUrl = (document.getElementById('input-webdav-url').value || '').trim();
+    settings.webdavUser = (document.getElementById('input-webdav-user').value || '').trim();
+    settings.webdavPass = (document.getElementById('input-webdav-pass').value || '').trim();
+    saveSettings();
+    if (!silent) toast('同步配置已保存');
+    return settings;
+  }
+  function setWebdavStatus(text) { const el = document.getElementById('webdav-status'); if (el) el.textContent = text; }
+  function webdavFileUrl() {
+    const base = (settings.webdavUrl || '').trim(); if (!base) return '';
+    if (/\.json(\?.*)?$/i.test(base)) return base;
+    return base.replace(/\/+$/g, '') + '/aiquiz-backup.json';
+  }
+  async function webdavFetch(method, url, user, pass, body, contentType) {
+    const headers = { 'Authorization': 'Basic ' + bytesToB64(new TextEncoder().encode((user || '') + ':' + (pass || ''))) };
+    if (contentType) headers['Content-Type'] = contentType;
+    if (window.AndroidHttp && typeof window.AndroidHttp.request === 'function') {
+      let raw;
+      try { raw = window.AndroidHttp.request(method, url, JSON.stringify(headers), body == null ? '' : body); }
+      catch (e) { throw new Error('WebDAV 网络请求失败'); }
+      let r; try { r = JSON.parse(raw); } catch (e) { throw new Error('WebDAV 返回异常'); }
+      const status = Number(r && r.status) || 0;
+      if (!status) throw new Error('WebDAV 网络请求失败' + (r && r.error ? '：' + String(r.error).slice(0, 60) : ''));
+      if (status === 401 || status === 403) throw new Error('WebDAV 认证失败（' + status + '），请检查用户名和应用密码');
+      if (status < 200 || status >= 300) throw new Error('WebDAV 请求失败（' + status + '）');
+      return (r && r.body) || '';
+    }
+    let res;
+    try { res = await fetch(url, { method, headers, body: body == null ? undefined : body }); }
+    catch (e) { throw new Error('WebDAV 请求失败，可能是网络或浏览器跨域（CORS）限制；可改用加密备份文件或安卓 App'); }
+    if (res.status === 401 || res.status === 403) throw new Error('WebDAV 认证失败（' + res.status + '），请检查用户名和应用密码');
+    if (!res.ok) throw new Error('WebDAV 请求失败（' + res.status + '）');
+    return await res.text();
+  }
+  async function webdavUpload() {
+    saveSyncSettings(true);
+    const url = webdavFileUrl();
+    if (!url) { toast('请先填写 WebDAV 地址'); setWebdavStatus('请先填写 WebDAV 地址'); return; }
+    if (!settings.backupPass || settings.backupPass.length < 4) { toast('请先填写至少 4 位备份密码'); setWebdavStatus('云端备份需要先用备份密码加密'); return; }
+    setWebdavStatus('正在加密并上传到 WebDAV…');
+    try {
+      const env = await encryptJson(buildBackupPayload(), settings.backupPass);
+      await webdavFetch('PUT', url, settings.webdavUser, settings.webdavPass, JSON.stringify(env), 'application/json; charset=utf-8');
+      setWebdavStatus('上传成功：' + url); toast('已加密上传到 WebDAV');
+    } catch (e) { const msg = e && e.message ? e.message : '上传失败'; setWebdavStatus('上传失败：' + msg); toast('上传失败：' + msg); }
+  }
+  async function webdavDownload() {
+    saveSyncSettings(true);
+    const url = webdavFileUrl();
+    if (!url) { toast('请先填写 WebDAV 地址'); setWebdavStatus('请先填写 WebDAV 地址'); return; }
+    setWebdavStatus('正在从 WebDAV 读取备份…');
+    try {
+      const text = await webdavFetch('GET', url, settings.webdavUser, settings.webdavPass);
+      let raw = JSON.parse(text);
+      if (raw && raw.encrypted) {
+        if (!settings.backupPass) throw new Error('云端是加密备份，请先填写备份密码');
+        raw = await decryptEnvelope(raw, settings.backupPass);
+      }
+      const ok = await applyBackupPayload(raw);
+      if (ok) setWebdavStatus('恢复成功，正在重新载入…');
+      else setWebdavStatus('已取消恢复');
+    } catch (e) { const msg = e && e.message ? e.message : '恢复失败'; setWebdavStatus('恢复失败：' + msg); toast('恢复失败：' + msg); }
+  }
+  function buildSyncPayload() {
+    const all = safeGet(LS_DATA, null) || {}; const lite = {};
+    Object.keys(all).forEach(bankId => {
+      const d = all[bankId] || {};
+      lite[bankId] = { progress: d.progress || {}, favorites: d.favorites || {}, notes: d.notes || {}, daily: d.daily || {}, examHistory: Array.isArray(d.examHistory) ? d.examHistory.slice(-20) : [] };
+    });
+    return { app: APP_NAME, syncVersion: 1, createdAt: Date.now(), settings: { model: settings.model, autoAI: settings.autoAI, dailyGoal: settings.dailyGoal, theme: settings.theme }, data: lite };
+  }
+  async function encodeSyncPayload() {
+    if (typeof CompressionStream === 'undefined') throw new Error('当前浏览器不支持压缩同步码，请改用加密备份或 WebDAV');
+    const bytes = new TextEncoder().encode(JSON.stringify(buildSyncPayload()));
+    return SYNC_PREFIX + bytesToB64Url(await gzipBytes(bytes));
+  }
+  async function decodeSyncCode(code) {
+    let s = String(code || '').trim();
+    if (!s.startsWith(SYNC_PREFIX)) throw new Error('同步码格式不正确，应以 ' + SYNC_PREFIX + ' 开头');
+    s = s.slice(SYNC_PREFIX.length);
+    if (typeof DecompressionStream === 'undefined') throw new Error('当前浏览器不支持解压同步码，请升级浏览器或使用安卓 App');
+    const obj = JSON.parse(new TextDecoder().decode(await gunzipBytes(b64UrlToBytes(s))));
+    if (!obj || obj.app !== APP_NAME || !obj.data) throw new Error('同步码内容无效或已损坏');
+    return obj;
+  }
+  function mergeSyncPayload(incoming) {
+    const all = safeGet(LS_DATA, null) || {};
+    Object.keys(incoming.data || {}).forEach(bankId => {
+      const inc = incoming.data[bankId] || {}, cur = all[bankId] || {};
+      const progress = Object.assign({}, cur.progress || {});
+      Object.keys(inc.progress || {}).forEach(id => { const a = progress[id], b = inc.progress[id]; if (!a) progress[id] = b; else if ((Number(b.ts) || 0) >= (Number(a.ts) || 0)) progress[id] = b; });
+      const favorites = Object.assign({}, cur.favorites || {}); Object.keys(inc.favorites || {}).forEach(id => { if (inc.favorites[id]) favorites[id] = true; });
+      const notes = Object.assign({}, cur.notes || {}); Object.keys(inc.notes || {}).forEach(id => { const a = String(notes[id] || ''), b = String(inc.notes[id] || ''); if (b && b.length >= a.length) notes[id] = b; });
+      const daily = Object.assign({}, cur.daily || {}); Object.keys(inc.daily || {}).forEach(k => { const a = daily[k] || {}, b = inc.daily[k] || {}; daily[k] = { count: Math.max(a.count || 0, b.count || 0), correct: Math.max(a.correct || 0, b.correct || 0), timeMs: Math.max(a.timeMs || 0, b.timeMs || 0) }; });
+      const eh = [], seen = new Set();
+      [...(cur.examHistory || []), ...(inc.examHistory || [])].forEach(h => { const key = (h.ts || 0) + '|' + (h.score || 0) + '|' + (h.total || 0); if (!seen.has(key)) { seen.add(key); eh.push(h); } });
+      eh.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+      all[bankId] = Object.assign({}, cur, { progress, favorites, notes, daily, examHistory: eh.slice(-30) });
+    });
+    if (!safeSet(LS_DATA, all)) throw new Error('本地存储空间不足，同步失败');
+    const incSet = incoming.settings || {}; const st = Object.assign({}, settings);
+    ['model', 'autoAI', 'dailyGoal', 'theme'].forEach(k => { if (incSet[k] !== undefined) st[k] = incSet[k]; });
+    settings = st; saveSettings(); applyTheme();
+  }
+  async function renderQrShow() {
+    const body = document.getElementById('qr-body'); body.innerHTML = '<div class="ai-loading"><span class="spinner"></span>正在压缩并生成同步二维码…</div>';
+    try {
+      const code = await encodeSyncPayload();
+      if (typeof window.qrcode !== 'function') throw new Error('二维码组件未加载');
+      if (code.length > 3200) throw new Error('同步数据较大，单个二维码装不下，请改用加密备份文件或 WebDAV 同步');
+      const qr = window.qrcode(0, 'L'); qr.addData(code); qr.make();
+      body.innerHTML = '<div class="qr-box" id="qr-box">' + qr.createSvgTag(4, 4) + '</div><div class="setting-help">用另一台设备打开「扫码 / 粘贴同步码」扫描；也可以复制下方同步码发给另一台设备粘贴。同步码包含刷题进度、错题、收藏、笔记、每日统计和考试记录，不包含 DeepSeek Key、题库和 AI 缓存。</div><textarea id="qr-code-text" class="short-input sync-code" readonly>' + esc(code) + '</textarea>';
+    } catch (e) {
+      body.innerHTML = '<div class="ai-err">' + esc(e && e.message ? e.message : '生成失败') + '</div><div class="setting-help">可以改用“导出加密备份”或 WebDAV 同步。</div>';
+    }
+  }
+  function openQrShow() { document.getElementById('qr-modal').classList.remove('hidden'); renderQrShow(); }
+  function openQrScan() {
+    document.getElementById('qr-modal').classList.remove('hidden');
+    document.getElementById('qr-body').innerHTML =
+      '<div class="setting-block"><div class="setting-label"><span>方式一：摄像头扫码</span></div><button id="btn-qr-camera" class="btn btn-primary btn-sm" type="button">开始扫码</button><div class="setting-help">需要 HTTPS 和摄像头权限；部分浏览器不支持内置扫码时请用下方方式二。</div><video id="qr-video" class="qr-video hidden" playsinline muted></video></div>' +
+      '<div class="setting-block"><div class="setting-label"><span>方式二：粘贴同步码</span></div><textarea id="qr-paste" class="short-input" placeholder="粘贴以 AIQUIZ1: 开头的同步码"></textarea><div class="settings-actions"><button id="btn-qr-apply" class="btn btn-primary btn-sm" type="button">应用同步码</button></div></div><div id="qr-status" class="setting-help"></div>';
+    const camBtn = document.getElementById('btn-qr-camera'); if (camBtn) camBtn.onclick = startQrCamera;
+    const applyBtn = document.getElementById('btn-qr-apply'); if (applyBtn) applyBtn.onclick = () => applySyncCode(document.getElementById('qr-paste').value);
+  }
+  async function startQrCamera() {
+    const status = document.getElementById('qr-status'); if (!status) return;
+    if (!('BarcodeDetector' in window)) { status.textContent = '当前浏览器不支持内置扫码，请使用下方粘贴同步码。'; return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { status.textContent = '当前环境无法调用摄像头，请使用下方粘贴同步码。'; return; }
+    try {
+      stopQrCamera();
+      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } } });
+      ui.qrStream = stream;
+      const video = document.getElementById('qr-video'); video.classList.remove('hidden'); video.srcObject = stream; await video.play();
+      status.textContent = '请将二维码对准摄像头…';
+      const detector = new BarcodeDetector({ formats: ['qr_code'] });
+      const scan = async () => {
+        if (!ui.qrStream) return;
+        try { const codes = await detector.detect(video); if (codes && codes.length) { const val = codes[0].rawValue; stopQrCamera(); const ta = document.getElementById('qr-paste'); if (ta) ta.value = val; await applySyncCode(val); return; } } catch (e) {}
+        if (ui.qrStream) setTimeout(scan, 350);
+      };
+      scan();
+    } catch (e) { status.textContent = '无法打开摄像头：' + (e && e.message ? e.message : '请检查权限或使用 HTTPS'); }
+  }
+  async function applySyncCode(code) {
+    const status = document.getElementById('qr-status');
+    try {
+      const incoming = await decodeSyncCode(code);
+      if (!window.confirm('将把同步码里的刷题进度合并到本机（同一题取较新记录，收藏取并集，笔记取较完整内容）。继续吗？')) return;
+      mergeSyncPayload(incoming);
+      if (status) status.textContent = '同步成功，正在刷新…'; toast('同步完成，正在刷新…');
+      setTimeout(() => { closeModal('qr-modal'); location.reload(); }, 500);
+    } catch (e) { const msg = e && e.message ? e.message : '同步失败'; if (status) status.textContent = msg; toast('同步失败：' + msg); }
+  }
+  function exportBank() { downloadBlob((BANK.shortTitle || '题库') + '.json', 'application/json', JSON.stringify(BANK, null, 2)); }
+  async function toggleKeyVisibility() { const input = document.getElementById('input-api-key'); const btn = document.getElementById('btn-toggle-key'); if (input.type === 'password') { input.type = 'text'; btn.textContent = '隐藏'; } else { input.type = 'password'; btn.textContent = '显示'; } }
+
+  /* ---------------- 更新检查 ---------------- */
+  function compareVersions(a, b) {
+    const pa = String(a || '').replace(/^v/i, '').split('.').map(x => parseInt(x, 10) || 0);
+    const pb = String(b || '').replace(/^v/i, '').split('.').map(x => parseInt(x, 10) || 0);
+    for (let i = 0; i < Math.max(pa.length, pb.length); i++) { const d = (pa[i] || 0) - (pb[i] || 0); if (d) return d; }
+    return 0;
+  }
+  function showUpdateBanner(version) {
+    ui.pendingVersion = version || '';
+    const v = document.getElementById('update-version'); if (v) v.textContent = 'v' + version;
+    const bar = document.getElementById('update-banner'); if (bar) bar.classList.remove('hidden');
+  }
+  async function checkForUpdate(silent) {
+    const status = document.getElementById('update-status');
+    try {
+      const res = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const info = await res.json();
+      const remote = String(info.version || '').trim();
+      if (!remote) throw new Error('版本信息为空');
+      if (compareVersions(remote, APP_VERSION) > 0) {
+        showUpdateBanner(remote);
+        if (status) status.textContent = '发现新版本 v' + remote + '，点击顶部“立即更新”即可升级。';
+        if (!silent) toast('发现新版本 v' + remote);
+      } else {
+        if (status) status.textContent = '当前已是最新版本 v' + APP_VERSION;
+        if (!silent) toast('已是最新版本 v' + APP_VERSION);
+      }
+    } catch (e) {
+      if (status) status.textContent = '暂时无法检查更新（离线或直接打开本地文件时仍可正常使用）。';
+      if (!silent) toast('检查更新失败，请检查网络');
+    }
+  }
+  async function applyRemoteUpdate() {
+    try {
+      if (window.caches) { const keys = await caches.keys(); await Promise.all(keys.map(k => caches.delete(k))); }
+      if ('serviceWorker' in navigator) { const regs = await navigator.serviceWorker.getRegistrations(); for (const r of regs) await r.unregister(); }
+    } catch (e) {}
+    const url = new URL(location.href); url.searchParams.set('v', ui.pendingVersion || String(Date.now())); location.href = url.toString();
+  }
+
+  /* ---------------- Events ---------------- */
+  function bindEvents() {
+    document.getElementById('brand-home').addEventListener('click', () => showView('home'));
+    document.getElementById('btn-back').addEventListener('click', () => showView('home'));
+    document.getElementById('btn-continue').addEventListener('click', continueStudy);
+    document.getElementById('btn-wrong-top').addEventListener('click', () => startMode('wrong'));
+    document.querySelectorAll('.mode-card').forEach(el => el.addEventListener('click', () => { const m = el.getAttribute('data-mode'); if (m === 'exam') openExamSetup(); else if (m === 'diagnose') openDiagnose(); else if (m === 'report') openReport(); else startMode(m); }));
+    document.querySelectorAll('.chip').forEach(el => el.addEventListener('click', () => { ui.activeType = el.getAttribute('data-type'); settings.activeType = ui.activeType; saveSettings(); document.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === el)); renderHome(); }));
+    document.getElementById('chapter-select').addEventListener('change', e => { ui.activeChapter = e.target.value; renderHome(); });
+    document.getElementById('btn-prev').addEventListener('click', goPrev);
+    document.getElementById('btn-main').addEventListener('click', () => { if (ui.submitted) goNext(); else submitAnswer(); });
+    document.getElementById('btn-fav').addEventListener('click', toggleFavorite);
+    document.getElementById('btn-note').addEventListener('click', toggleNote);
+    document.getElementById('note-input').addEventListener('input', e => { const q = currentQ(); if (!q) return; const v = e.target.value; if (v.trim()) state.notes[q.id] = v; else delete state.notes[q.id]; document.getElementById('btn-note').classList.toggle('active', !!state.notes[q.id]); saveData(); });
+    document.getElementById('btn-sheet').addEventListener('click', openSheet);
+    document.getElementById('btn-settings').addEventListener('click', openSettings);
+    document.getElementById('btn-import').addEventListener('click', () => document.getElementById('import-modal').classList.remove('hidden'));
+    document.getElementById('bank-select').addEventListener('change', e => switchBank(e.target.value));
+    document.getElementById('btn-delete-bank').addEventListener('click', deleteCurrentBank);
+    document.getElementById('import-file').addEventListener('change', handleImportFile);
+    document.getElementById('btn-save-bank').addEventListener('click', saveImportedBank);
+    document.getElementById('btn-export-bank').addEventListener('click', exportBank);
+    document.getElementById('btn-exam-start').addEventListener('click', () => { const count = Number(document.getElementById('exam-count').value) || 20; const minutes = Number(document.getElementById('exam-time').value) || 0; closeModal('exam-setup-modal'); startMode('exam', { count, minutes }); });
+    document.getElementById('result-area').addEventListener('click', e => {
+      const t = e.target.closest('[data-action],[data-self]'); if (!t) return; const q = currentQ(); if (!q) return;
+      const action = t.getAttribute('data-action');
+      if (action === 'retry') retryCurrent(); else if (action === 'ai') generateAiDetail(q, true); else if (action === 'similar') generateSimilar(q); else if (t.getAttribute('data-self')) selfEval(t.getAttribute('data-self'));
+    });
+    document.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', () => { const id = btn.getAttribute('data-close'); closeModal(id); if (id === 'exam-modal' && !getCurrentSession()) showView('home'); }));
+    document.querySelectorAll('.modal').forEach(modal => modal.addEventListener('click', e => { if (e.target === modal) { if (modal.id === 'qr-modal') stopQrCamera(); modal.classList.add('hidden'); if (modal.id === 'exam-modal' && !getCurrentSession()) showView('home'); } }));
+    document.getElementById('btn-backup-encrypted').addEventListener('click', exportEncryptedBackup);
+    document.getElementById('btn-webdav-save').addEventListener('click', () => saveSyncSettings(false));
+    document.getElementById('btn-webdav-upload').addEventListener('click', webdavUpload);
+    document.getElementById('btn-webdav-download').addEventListener('click', webdavDownload);
+    document.getElementById('btn-qr-show').addEventListener('click', openQrShow);
+    document.getElementById('btn-qr-scan').addEventListener('click', openQrScan);
+    document.getElementById('btn-check-update').addEventListener('click', () => checkForUpdate(false));
+    document.getElementById('btn-apply-update').addEventListener('click', applyRemoteUpdate);
+    document.getElementById('btn-dismiss-update').addEventListener('click', () => document.getElementById('update-banner').classList.add('hidden'));
+    document.getElementById('btn-save-settings').addEventListener('click', () => saveSettingsFromUI(false));
+    document.getElementById('btn-save-goal-theme').addEventListener('click', saveGoalTheme);
+    document.getElementById('btn-test-ai').addEventListener('click', testDeepSeek);
+    document.getElementById('btn-toggle-key').addEventListener('click', toggleKeyVisibility);
+    document.getElementById('btn-batch-ai').addEventListener('click', batchGenerateAi);
+    document.getElementById('btn-clear-progress').addEventListener('click', clearProgress);
+    document.getElementById('btn-clear-ai').addEventListener('click', clearAiCache);
+    document.getElementById('btn-export-wrong').addEventListener('click', exportWrong);
+    document.getElementById('btn-export-wrong-word').addEventListener('click', exportWrongWord);
+    document.getElementById('btn-backup-export').addEventListener('click', exportBackup);
+    document.getElementById('btn-backup-restore').addEventListener('click', () => document.getElementById('backup-file').click());
+    document.getElementById('backup-file').addEventListener('change', restoreBackupFile);
+    document.getElementById('select-model').addEventListener('change', () => saveSettingsFromUI(true));
+    document.getElementById('check-auto-ai').addEventListener('change', () => saveSettingsFromUI(true));
+    document.getElementById('input-api-key').addEventListener('change', () => saveSettingsFromUI(true));
+    document.addEventListener('keydown', onKeydown);
+    let touchStart = null; const quizView = document.getElementById('view-quiz');
+    quizView.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) { touchStart = null; return; }
+      const tgt = e.target; if (tgt && tgt.closest && tgt.closest('input,textarea,select')) { touchStart = null; return; }
+      const t = e.touches[0]; touchStart = { x: t.clientX, y: t.clientY };
+    }, { passive: true });
+    quizView.addEventListener('touchend', e => {
+      if (!touchStart) return; const t = e.changedTouches[0]; const dx = t.clientX - touchStart.x, dy = t.clientY - touchStart.y; touchStart = null;
+      if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) { if (dx < 0) { if (ui.submitted) goNext(); } else goPrev(); }
+    }, { passive: true });
+  }
+  function anyModalOpen() { return [...document.querySelectorAll('.modal')].some(m => !m.classList.contains('hidden')); }
+  function onKeydown(e) {
+    if (ui.view !== 'quiz' || anyModalOpen()) { if (e.key === 'Escape') { stopQrCamera(); document.querySelectorAll('.modal').forEach(m => m.classList.add('hidden')); } return; }
+    const tag = (e.target && e.target.tagName || '').toLowerCase(); if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+    const q = currentQ(); if (!q) return; const key = e.key.toUpperCase(); let optionKey = null;
+    if (/^[A-D]$/.test(key)) optionKey = key; if (/^[1-4]$/.test(key)) optionKey = String.fromCharCode(64 + Number(key));
+    if (optionKey && !ui.submitted && q.options.some(o => o.key === optionKey)) { e.preventDefault(); selectOption(optionKey); return; }
+    if (e.key === 'Enter') { e.preventDefault(); if (ui.submitted) goNext(); else submitAnswer(); } else if (e.key === 'ArrowLeft') { e.preventDefault(); goPrev(); } else if (e.key === 'ArrowRight' && ui.submitted) { e.preventDefault(); goNext(); }
+  }
+
+  function init() {
+    if (!TOTAL) { document.body.innerHTML = '<div style="padding:40px;text-align:center">题库为空，请重新生成 index.html。</div>'; return; }
+    applyTheme();
+    if (window.matchMedia) { const mq = window.matchMedia('(prefers-color-scheme: dark)'); if (mq.addEventListener) mq.addEventListener('change', () => { if ((settings.theme || 'light') === 'auto') applyTheme(); }); }
+    document.getElementById('brand-title').textContent = APP_NAME;
+    document.getElementById('hero-title').textContent = BANK.shortTitle || BANK.title || BANK.course || APP_NAME;
+    document.title = (BANK.shortTitle || BANK.title || '题库') + ' · ' + APP_NAME;
+    const chip = document.querySelector('.chip[data-type="' + ui.activeType + '"]'); if (chip) chip.classList.add('active');
+    bindEvents(); showView('home');
+    const s = getCurrentSession(); if (s) { resetUi(); showView('quiz'); renderQuiz(); }
+    setInterval(updateTimer, 1000);
+    if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname !== 'appassets.androidplatform.net') navigator.serviceWorker.register('./sw.js').catch(() => {});
+    if (location.protocol === 'https:' || /^http:\/\/(localhost|127\.0\.0\.1)/.test(location.href)) setTimeout(() => checkForUpdate(true), 1200);
+  }
+  init();
+})();
+</script>
+</body>
+</html>

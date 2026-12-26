@@ -1,7 +1,7 @@
 {
   "name": "AI刷题机",
   "short_name": "AI刷题机",
-  "description": "通用题库刷题机：支持导入题库、逐题练习、即时判分、错题收藏、模拟考试和 DeepSeek 详细解析。",
+  "description": "通用题库刷题机：支持导入题库、逐题练习、动态复习、考前冲刺、学情报告、模拟考试、加密备份和 DeepSeek 详细解析。",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

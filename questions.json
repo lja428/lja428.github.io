@@ -1,0 +1,10410 @@
+{
+ "id": "motor-drag-400",
+ "title": "《电机拖动及应用》期末总复习 400 题",
+ "shortTitle": "电机拖动 400 题",
+ "course": "电机拖动及应用",
+ "source": "电机拖动及应用期末总复习400题（含答案解析）校对版.docx",
+ "count": 400,
+ "questions": [
+  {
+   "id": 1,
+   "type": "single",
+   "stem": "直流电动机在电动运行时，主要的能量转换关系是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "机械能转换为电能"
+    },
+    {
+     "key": "B",
+     "text": "电能全部转换为热能"
+    },
+    {
+     "key": "C",
+     "text": "电能转换为机械能"
+    },
+    {
+     "key": "D",
+     "text": "机械能转换为磁能"
+    }
+   ],
+   "answer": "C",
+   "answerText": "电能转换为机械能",
+   "explanation": "电动机工作时的目的是拖动机械负载，主要能量转换关系是电能转换为机械能。"
+  },
+  {
+   "id": 2,
+   "type": "single",
+   "stem": "直流电机定子的主要作用是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "输出机械转矩"
+    },
+    {
+     "key": "B",
+     "text": "建立主磁场并构成磁路"
+    },
+    {
+     "key": "C",
+     "text": "将交流变为直流"
+    },
+    {
+     "key": "D",
+     "text": "储存机械能"
+    }
+   ],
+   "answer": "B",
+   "answerText": "建立主磁场并构成磁路",
+   "explanation": "直流电机定子主要由主磁极、换向极、机座等组成，用来建立主磁场并构成磁路。"
+  },
+  {
+   "id": 3,
+   "type": "single",
+   "stem": "直流电动机的电枢绕组通常安装在（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "定子轭上"
+    },
+    {
+     "key": "B",
+     "text": "端盖上"
+    },
+    {
+     "key": "C",
+     "text": "电刷架上"
+    },
+    {
+     "key": "D",
+     "text": "转子上"
+    }
+   ],
+   "answer": "D",
+   "answerText": "转子上",
+   "explanation": "电枢绕组安装在转子上，随转子旋转，并通过换向器与电刷接通外电路。"
+  },
+  {
+   "id": 4,
+   "type": "single",
+   "stem": "直流电机主磁极的主要作用是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "改善换向"
+    },
+    {
+     "key": "B",
+     "text": "产生主磁场"
+    },
+    {
+     "key": "C",
+     "text": "支撑轴承"
+    },
+    {
+     "key": "D",
+     "text": "冷却绕组"
+    }
+   ],
+   "answer": "B",
+   "answerText": "产生主磁场",
+   "explanation": "主磁极上的励磁绕组通电后产生主磁场，是直流电机建立气隙磁场的主要部件。"
+  },
+  {
+   "id": 5,
+   "type": "single",
+   "stem": "直流电机的励磁绕组通常套装在（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "电枢铁芯上"
+    },
+    {
+     "key": "B",
+     "text": "换向器上"
+    },
+    {
+     "key": "C",
+     "text": "转轴上"
+    },
+    {
+     "key": "D",
+     "text": "主磁极铁芯上"
+    }
+   ],
+   "answer": "D",
+   "answerText": "主磁极铁芯上",
+   "explanation": "励磁绕组套装在主磁极铁芯上，通电后使主磁极产生所需的主磁通。"
+  },
+  {
+   "id": 6,
+   "type": "single",
+   "stem": "直流电机的电枢铁芯通常采用硅钢片叠压而成，主要目的是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "增大电枢电阻"
+    },
+    {
+     "key": "B",
+     "text": "提高机械转速"
+    },
+    {
+     "key": "C",
+     "text": "减小涡流损耗"
+    },
+    {
+     "key": "D",
+     "text": "增强电刷压力"
+    }
+   ],
+   "answer": "C",
+   "answerText": "减小涡流损耗",
+   "explanation": "硅钢片叠压后片间绝缘，可增大涡流回路电阻，从而减小涡流损耗。"
+  },
+  {
+   "id": 7,
+   "type": "single",
+   "stem": "直流电机机座的主要作用是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "产生电磁转矩"
+    },
+    {
+     "key": "B",
+     "text": "切换电枢电流"
+    },
+    {
+     "key": "C",
+     "text": "测量转速"
+    },
+    {
+     "key": "D",
+     "text": "构成磁路并起机械支撑作用"
+    }
+   ],
+   "answer": "D",
+   "answerText": "构成磁路并起机械支撑作用",
+   "explanation": "机座既起机械支撑作用，又是主磁路的一部分，构成磁轭。"
+  },
+  {
+   "id": 8,
+   "type": "single",
+   "stem": "直流电机换向器与电枢绕组的连接关系是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "换向片与电枢绕组相应端点连接"
+    },
+    {
+     "key": "B",
+     "text": "换向器与励磁绕组完全绝缘且不相连"
+    },
+    {
+     "key": "C",
+     "text": "换向片只与机座连接"
+    },
+    {
+     "key": "D",
+     "text": "换向器只与轴承连接"
+    }
+   ],
+   "answer": "A",
+   "answerText": "换向片与电枢绕组相应端点连接",
+   "explanation": "换向器的换向片按一定规律与电枢绕组的首、末端连接，将绕组电流引出。"
+  },
+  {
+   "id": 9,
+   "type": "single",
+   "stem": "直流电机电刷组件在正常运行时（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "基本静止并与旋转的换向器滑动接触"
+    },
+    {
+     "key": "B",
+     "text": "随电枢绕组高速旋转"
+    },
+    {
+     "key": "C",
+     "text": "与转轴刚性连接"
+    },
+    {
+     "key": "D",
+     "text": "只在起动时接触换向器"
+    }
+   ],
+   "answer": "A",
+   "answerText": "基本静止并与旋转的换向器滑动接触",
+   "explanation": "电刷固定在刷架上基本不动，依靠弹簧压力与旋转的换向器保持滑动接触。"
+  },
+  {
+   "id": 10,
+   "type": "single",
+   "stem": "直流电机换向器在正常运行时（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "随电枢一起旋转"
+    },
+    {
+     "key": "B",
+     "text": "固定不动"
+    },
+    {
+     "key": "C",
+     "text": "只在制动时旋转"
+    },
+    {
+     "key": "D",
+     "text": "与定子磁场同步旋转"
+    }
+   ],
+   "answer": "A",
+   "answerText": "随电枢一起旋转",
+   "explanation": "换向器装在转轴上，与电枢一起旋转，故而正常运行时随电枢转动。"
+  },
+  {
+   "id": 11,
+   "type": "single",
+   "stem": "直流电动机中，换向器与电刷配合的主要作用是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "提高电源频率"
+    },
+    {
+     "key": "B",
+     "text": "改变主磁极数"
+    },
+    {
+     "key": "C",
+     "text": "减小电枢铁耗"
+    },
+    {
+     "key": "D",
+     "text": "实现电枢内部交流电流与外部直流电流之间的转换"
+    }
+   ],
+   "answer": "D",
+   "answerText": "实现电枢内部交流电流与外部直流电流之间的转换",
+   "explanation": "换向器与电刷配合，完成电枢内部交流与外部直流之间的换向。"
+  },
+  {
+   "id": 12,
+   "type": "single",
+   "stem": "直流电动机能够连续单向旋转，主要是因为换向器能够（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "不断改变电源电压方向"
+    },
+    {
+     "key": "B",
+     "text": "使主磁通方向不断反向"
+    },
+    {
+     "key": "C",
+     "text": "适时改变线圈中的电流方向，使转矩方向保持不变"
+    },
+    {
+     "key": "D",
+     "text": "使电枢电阻周期性变为零"
+    }
+   ],
+   "answer": "C",
+   "answerText": "适时改变线圈中的电流方向，使转矩方向保持不变",
+   "explanation": "换向器在导体经过中性线时适时改变线圈电流方向，使电磁转矩方向保持不变。"
+  },
+  {
+   "id": 13,
+   "type": "single",
+   "stem": "直流电动机电枢线圈内部的电流在旋转一周过程中通常（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "始终与交流电源同频"
+    },
+    {
+     "key": "B",
+     "text": "始终为零"
+    },
+    {
+     "key": "C",
+     "text": "方向会发生变化"
+    },
+    {
+     "key": "D",
+     "text": "只在停车时才变化"
+    }
+   ],
+   "answer": "C",
+   "answerText": "方向会发生变化",
+   "explanation": "电枢线圈在旋转过程中经过不同磁极，换向器使线圈电流方向周期性改变。"
+  },
+  {
+   "id": 14,
+   "type": "single",
+   "stem": "判断直流电动机中载流导体受力方向，通常采用（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "右手螺旋定则"
+    },
+    {
+     "key": "B",
+     "text": "右手定则"
+    },
+    {
+     "key": "C",
+     "text": "左手定则"
+    },
+    {
+     "key": "D",
+     "text": "楞次定律"
+    }
+   ],
+   "answer": "C",
+   "answerText": "左手定则",
+   "explanation": "判断载流导体在磁场中的受力方向用左手定则。"
+  },
+  {
+   "id": 15,
+   "type": "single",
+   "stem": "直流电动机产生电磁转矩的必要条件是电枢导体（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "只处于磁场中而无电流"
+    },
+    {
+     "key": "B",
+     "text": "处于磁场中且有电流通过"
+    },
+    {
+     "key": "C",
+     "text": "只有电流而无磁场"
+    },
+    {
+     "key": "D",
+     "text": "与转轴完全绝缘"
+    }
+   ],
+   "answer": "B",
+   "answerText": "处于磁场中且有电流通过",
+   "explanation": "电磁转矩T=CTΦIa，导体必须同时处于磁场中并有电流通过才能产生转矩。"
+  },
+  {
+   "id": 16,
+   "type": "single",
+   "stem": "直流电动机在电动状态下，电磁转矩方向与转子转速方向（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "相反"
+    },
+    {
+     "key": "B",
+     "text": "始终垂直"
+    },
+    {
+     "key": "C",
+     "text": "没有确定关系"
+    },
+    {
+     "key": "D",
+     "text": "相同"
+    }
+   ],
+   "answer": "D",
+   "answerText": "相同",
+   "explanation": "电动状态下电磁转矩是驱动转矩，其方向与转子旋转方向相同。"
+  },
+  {
+   "id": 17,
+   "type": "single",
+   "stem": "直流发电机运行时，主要的能量转换关系是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "电能转换为机械能"
+    },
+    {
+     "key": "B",
+     "text": "机械能转换为电能"
+    },
+    {
+     "key": "C",
+     "text": "电能转换为热能"
+    },
+    {
+     "key": "D",
+     "text": "磁能转换为机械能"
+    }
+   ],
+   "answer": "B",
+   "answerText": "机械能转换为电能",
+   "explanation": "直流发电机以机械能为输入、电能为输出，主要能量转换是机械能转换为电能。"
+  },
+  {
+   "id": 18,
+   "type": "single",
+   "stem": "直流电机具有可逆性，是指同一台直流电机（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "只能正转不能反转"
+    },
+    {
+     "key": "B",
+     "text": "只能起动不能制动"
+    },
+    {
+     "key": "C",
+     "text": "既可作电动机运行，也可作发电机运行"
+    },
+    {
+     "key": "D",
+     "text": "只能空载运行"
+    }
+   ],
+   "answer": "C",
+   "answerText": "既可作电动机运行，也可作发电机运行",
+   "explanation": "同一台直流电机既能作电动机运行，也能作发电机运行，这一性质称为可逆性。"
+  },
+  {
+   "id": 19,
+   "type": "single",
+   "stem": "他励直流电动机的励磁绕组由（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "电枢绕组直接短路供电"
+    },
+    {
+     "key": "B",
+     "text": "交流三相电源供电"
+    },
+    {
+     "key": "C",
+     "text": "换向极绕组供电"
+    },
+    {
+     "key": "D",
+     "text": "独立直流电源供电"
+    }
+   ],
+   "answer": "D",
+   "answerText": "独立直流电源供电",
+   "explanation": "他励直流电动机的励磁绕组由独立的直流电源供电，与电枢回路分开。"
+  },
+  {
+   "id": 20,
+   "type": "single",
+   "stem": "并励直流电动机的励磁绕组与电枢绕组之间通常采用（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "串联连接"
+    },
+    {
+     "key": "B",
+     "text": "交叉连接"
+    },
+    {
+     "key": "C",
+     "text": "完全无电气连接"
+    },
+    {
+     "key": "D",
+     "text": "并联连接"
+    }
+   ],
+   "answer": "D",
+   "answerText": "并联连接",
+   "explanation": "并励直流电动机的励磁绕组与电枢绕组并联，二者承受同一电源电压。"
+  },
+  {
+   "id": 21,
+   "type": "single",
+   "stem": "串励直流电动机的励磁绕组与电枢绕组之间采用（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "并联连接"
+    },
+    {
+     "key": "B",
+     "text": "星形连接"
+    },
+    {
+     "key": "C",
+     "text": "串联连接"
+    },
+    {
+     "key": "D",
+     "text": "三角形连接"
+    }
+   ],
+   "answer": "C",
+   "answerText": "串联连接",
+   "explanation": "串励直流电动机的励磁绕组与电枢绕组串联，励磁电流等于电枢电流。"
+  },
+  {
+   "id": 22,
+   "type": "single",
+   "stem": "复励直流电动机的特点是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "只有两个电枢绕组"
+    },
+    {
+     "key": "B",
+     "text": "同时具有并励和串励励磁绕组"
+    },
+    {
+     "key": "C",
+     "text": "没有励磁绕组"
+    },
+    {
+     "key": "D",
+     "text": "只能由交流电源供电"
+    }
+   ],
+   "answer": "B",
+   "answerText": "同时具有并励和串励励磁绕组",
+   "explanation": "复励直流电动机同时装有并励绕组和串励绕组，具有两种励磁共同作用。"
+  },
+  {
+   "id": 23,
+   "type": "single",
+   "stem": "直流电动机铭牌上的额定功率PN通常指（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "额定运行时转轴输出的机械功率"
+    },
+    {
+     "key": "B",
+     "text": "定子输入的无功功率"
+    },
+    {
+     "key": "C",
+     "text": "电枢绕组的铜耗"
+    },
+    {
+     "key": "D",
+     "text": "电源容量的一半"
+    }
+   ],
+   "answer": "A",
+   "answerText": "额定运行时转轴输出的机械功率",
+   "explanation": "直流电动机铭牌上的额定功率PN指额定运行时转轴上输出的机械功率。"
+  },
+  {
+   "id": 24,
+   "type": "single",
+   "stem": "直流电动机铭牌上的额定转速nN是指（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "额定电压、额定励磁和额定负载等规定条件下的转速"
+    },
+    {
+     "key": "B",
+     "text": "任意负载下的最高转速"
+    },
+    {
+     "key": "C",
+     "text": "起动瞬间的转速"
+    },
+    {
+     "key": "D",
+     "text": "理想空载转速的两倍"
+    }
+   ],
+   "answer": "A",
+   "answerText": "额定电压、额定励磁和额定负载等规定条件下的转速",
+   "explanation": "额定转速是在额定电压、额定励磁和额定负载等规定条件下规定的转速。"
+  },
+  {
+   "id": 25,
+   "type": "single",
+   "stem": "直流电动机在电动运行时，电枢反电动势的方向与电枢电流方向（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "相反"
+    },
+    {
+     "key": "B",
+     "text": "相同"
+    },
+    {
+     "key": "C",
+     "text": "始终垂直"
+    },
+    {
+     "key": "D",
+     "text": "完全无关"
+    }
+   ],
+   "answer": "A",
+   "answerText": "相反",
+   "explanation": "电动机中反电动势起阻碍电枢电流变化的作用，其方向与电枢电流方向相反。"
+  },
+  {
+   "id": 26,
+   "type": "single",
+   "stem": "直流电动机起动瞬间，由于转速为零，其反电动势（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "为零"
+    },
+    {
+     "key": "B",
+     "text": "等于额定值的两倍"
+    },
+    {
+     "key": "C",
+     "text": "等于电源频率"
+    },
+    {
+     "key": "D",
+     "text": "小于零且绝对值最大"
+    }
+   ],
+   "answer": "A",
+   "answerText": "为零",
+   "explanation": "反电动势Ea=CeΦn，起动瞬间n=0，因此反电动势为零。"
+  },
+  {
+   "id": 27,
+   "type": "single",
+   "stem": "在其他条件不变时，减弱直流电动机励磁磁通，通常会使转速（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "降低"
+    },
+    {
+     "key": "B",
+     "text": "升高"
+    },
+    {
+     "key": "C",
+     "text": "立即降为零"
+    },
+    {
+     "key": "D",
+     "text": "与磁通完全无关"
+    }
+   ],
+   "answer": "B",
+   "answerText": "升高",
+   "explanation": "由n=(U-IaRa)/(CeΦ)可知，磁通Φ减小时转速n会升高。"
+  },
+  {
+   "id": 28,
+   "type": "single",
+   "stem": "串励直流电动机不允许空载或轻载运行，主要是因为此时（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "电枢电流必然为零"
+    },
+    {
+     "key": "B",
+     "text": "转速可能急剧升高而造成危险"
+    },
+    {
+     "key": "C",
+     "text": "励磁磁通过大导致堵转"
+    },
+    {
+     "key": "D",
+     "text": "换向器自动断开"
+    }
+   ],
+   "answer": "B",
+   "answerText": "转速可能急剧升高而造成危险",
+   "explanation": "串励电机磁通随电枢电流减小而减小，空载或轻载时转速会急剧升高，易发生飞车。"
+  },
+  {
+   "id": 29,
+   "type": "single",
+   "stem": "直流电机换向极的主要作用是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "产生额定输出转矩"
+    },
+    {
+     "key": "B",
+     "text": "提高电源电压"
+    },
+    {
+     "key": "C",
+     "text": "支撑电枢铁芯"
+    },
+    {
+     "key": "D",
+     "text": "改善换向并减小火花"
+    }
+   ],
+   "answer": "D",
+   "answerText": "改善换向并减小火花",
+   "explanation": "换向极绕组产生的磁场可抵消电枢反应的某些影响，改善换向并减小火花。"
+  },
+  {
+   "id": 30,
+   "type": "single",
+   "stem": "直流电机补偿绕组的主要作用是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "替代全部主磁极"
+    },
+    {
+     "key": "B",
+     "text": "测量电枢电流"
+    },
+    {
+     "key": "C",
+     "text": "补偿电枢反应的影响"
+    },
+    {
+     "key": "D",
+     "text": "提高轴承寿命"
+    }
+   ],
+   "answer": "C",
+   "answerText": "补偿电枢反应的影响",
+   "explanation": "补偿绕组嵌在极靴表面，用来补偿电枢反应对主磁场的影响。"
+  },
+  {
+   "id": 31,
+   "type": "single",
+   "stem": "直流电机电刷位置明显偏离几何中性线时，最可能出现（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "励磁电流必然为零"
+    },
+    {
+     "key": "B",
+     "text": "换向火花增大"
+    },
+    {
+     "key": "C",
+     "text": "电源频率升高"
+    },
+    {
+     "key": "D",
+     "text": "电枢电阻消失"
+    }
+   ],
+   "answer": "B",
+   "answerText": "换向火花增大",
+   "explanation": "电刷偏离几何中性线会使被短路线圈换向条件变差，导致换向火花增大。"
+  },
+  {
+   "id": 32,
+   "type": "single",
+   "stem": "直流电机端盖和轴承的主要作用是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "建立旋转磁场"
+    },
+    {
+     "key": "B",
+     "text": "支撑转子并保证正常转动"
+    },
+    {
+     "key": "C",
+     "text": "实现变压"
+    },
+    {
+     "key": "D",
+     "text": "调节励磁方向"
+    }
+   ],
+   "answer": "B",
+   "answerText": "支撑转子并保证正常转动",
+   "explanation": "端盖和轴承主要用来支撑转子，保证转子在定子内正常旋转。"
+  },
+  {
+   "id": 33,
+   "type": "single",
+   "stem": "直流电机换向极绕组通常与电枢绕组（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "并联"
+    },
+    {
+     "key": "B",
+     "text": "串联"
+    },
+    {
+     "key": "C",
+     "text": "完全断开"
+    },
+    {
+     "key": "D",
+     "text": "接三相交流电源"
+    }
+   ],
+   "answer": "B",
+   "answerText": "串联",
+   "explanation": "换向极绕组与电枢绕组串联，使换向极磁场能随电枢电流变化起补偿作用。"
+  },
+  {
+   "id": 34,
+   "type": "single",
+   "stem": "直流电动机主磁通的路径通常经过主磁极、气隙、电枢和（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "电刷弹簧"
+    },
+    {
+     "key": "B",
+     "text": "机座磁轭"
+    },
+    {
+     "key": "C",
+     "text": "冷却风扇"
+    },
+    {
+     "key": "D",
+     "text": "接线盒绝缘板"
+    }
+   ],
+   "answer": "B",
+   "answerText": "机座磁轭",
+   "explanation": "主磁通路径通常为主磁极、气隙、电枢、机座磁轭，再回到主磁极。"
+  },
+  {
+   "id": 35,
+   "type": "single",
+   "stem": "直流电机采用较小而均匀的气隙，主要是为了（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "增大电枢铜耗"
+    },
+    {
+     "key": "B",
+     "text": "减小磁路磁阻并获得合理磁场"
+    },
+    {
+     "key": "C",
+     "text": "使换向器停止旋转"
+    },
+    {
+     "key": "D",
+     "text": "提高电刷温度"
+    }
+   ],
+   "answer": "B",
+   "answerText": "减小磁路磁阻并获得合理磁场",
+   "explanation": "气隙小可减小磁路磁阻，从而用较小的励磁电流获得所需的合理磁场。"
+  },
+  {
+   "id": 36,
+   "type": "single",
+   "stem": "直流电动机额定电枢电流IaN是指（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "起动瞬间允许的最大电流"
+    },
+    {
+     "key": "B",
+     "text": "励磁绕组的空载电流"
+    },
+    {
+     "key": "C",
+     "text": "额定运行时电枢回路的规定电流"
+    },
+    {
+     "key": "D",
+     "text": "电刷中的漏电流"
+    }
+   ],
+   "answer": "C",
+   "answerText": "额定运行时电枢回路的规定电流",
+   "explanation": "额定电枢电流IaN是电动机额定运行时电枢回路中规定的电流值。"
+  },
+  {
+   "id": 37,
+   "type": "single",
+   "stem": "直流电机运行中，换向器表面与电刷之间应保持（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "完全绝缘"
+    },
+    {
+     "key": "B",
+     "text": "固定焊接连接"
+    },
+    {
+     "key": "C",
+     "text": "充满绝缘油"
+    },
+    {
+     "key": "D",
+     "text": "良好的滑动电接触"
+    }
+   ],
+   "answer": "D",
+   "answerText": "良好的滑动电接触",
+   "explanation": "电刷与换向器之间必须保持良好滑动电接触，才能正常传导电流。"
+  },
+  {
+   "id": 38,
+   "type": "single",
+   "stem": "直流电机风扇和通风结构的主要作用是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "改变磁极对数"
+    },
+    {
+     "key": "B",
+     "text": "加强冷却、限制温升"
+    },
+    {
+     "key": "C",
+     "text": "实现电气隔离"
+    },
+    {
+     "key": "D",
+     "text": "改变电源相序"
+    }
+   ],
+   "answer": "B",
+   "answerText": "加强冷却、限制温升",
+   "explanation": "风扇和通风结构加强电机冷却，使各部分温升不超过允许值。"
+  },
+  {
+   "id": 39,
+   "type": "single",
+   "stem": "检修直流电机电刷和换向器前，首先应（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "直接用手旋转电枢"
+    },
+    {
+     "key": "B",
+     "text": "切断电源并确认无残余危险"
+    },
+    {
+     "key": "C",
+     "text": "增大励磁电流"
+    },
+    {
+     "key": "D",
+     "text": "短接电枢绕组带电检查"
+    }
+   ],
+   "answer": "B",
+   "answerText": "切断电源并确认无残余危险",
+   "explanation": "检修前必须切断电源并验电，确认无残余电压和其他危险后方可工作。"
+  },
+  {
+   "id": 40,
+   "type": "single",
+   "stem": "直流电动机中，电枢反应主要是指（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "主磁场对机座重量的影响"
+    },
+    {
+     "key": "B",
+     "text": "轴承对转速的机械作用"
+    },
+    {
+     "key": "C",
+     "text": "风扇对温升的影响"
+    },
+    {
+     "key": "D",
+     "text": "电枢电流产生的磁场对主磁场的影响"
+    }
+   ],
+   "answer": "D",
+   "answerText": "电枢电流产生的磁场对主磁场的影响",
+   "explanation": "电枢反应是电枢电流产生的磁动势对主磁场产生的影响。"
+  },
+  {
+   "id": 41,
+   "type": "single",
+   "stem": "直流电动机反电动势的基本表达式是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "Ea=CTΦIa"
+    },
+    {
+     "key": "B",
+     "text": "Ea=CeΦn"
+    },
+    {
+     "key": "C",
+     "text": "Ea=UIa"
+    },
+    {
+     "key": "D",
+     "text": "Ea=Ia²Ra"
+    }
+   ],
+   "answer": "B",
+   "answerText": "Ea=CeΦn",
+   "explanation": "直流电动机反电动势的基本表达式为Ea=CeΦn。"
+  },
+  {
+   "id": 42,
+   "type": "single",
+   "stem": "直流电动机电磁转矩的基本表达式是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "T=CTΦIa"
+    },
+    {
+     "key": "B",
+     "text": "T=CeΦn"
+    },
+    {
+     "key": "C",
+     "text": "T=UIa"
+    },
+    {
+     "key": "D",
+     "text": "T=Ia²Ra"
+    }
+   ],
+   "answer": "A",
+   "answerText": "T=CTΦIa",
+   "explanation": "直流电动机电磁转矩的基本表达式为T=CTΦIa。"
+  },
+  {
+   "id": 43,
+   "type": "single",
+   "stem": "他励直流电动机稳态电枢电压平衡方程为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "U=Ea−IaRa"
+    },
+    {
+     "key": "B",
+     "text": "Ea=U+IaRa"
+    },
+    {
+     "key": "C",
+     "text": "U=IaRa−Ea"
+    },
+    {
+     "key": "D",
+     "text": "U=Ea+IaRa"
+    }
+   ],
+   "answer": "D",
+   "answerText": "U=Ea+IaRa",
+   "explanation": "他励直流电动机稳态时电枢电压平衡方程为U=Ea+IaRa。"
+  },
+  {
+   "id": 44,
+   "type": "single",
+   "stem": "直流电动机的电磁功率Pem等于（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "EaIa"
+    },
+    {
+     "key": "B",
+     "text": "UIa"
+    },
+    {
+     "key": "C",
+     "text": "Ia²Ra"
+    },
+    {
+     "key": "D",
+     "text": "U²/Ra"
+    }
+   ],
+   "answer": "A",
+   "answerText": "EaIa",
+   "explanation": "电磁功率是电枢感应电动势与电枢电流的乘积，即Pem=EaIa。"
+  },
+  {
+   "id": 45,
+   "type": "single",
+   "stem": "在磁通保持不变时，直流电动机的电磁转矩与电枢电流（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "成反比"
+    },
+    {
+     "key": "B",
+     "text": "平方成正比"
+    },
+    {
+     "key": "C",
+     "text": "成正比"
+    },
+    {
+     "key": "D",
+     "text": "完全无关"
+    }
+   ],
+   "answer": "C",
+   "answerText": "成正比",
+   "explanation": "由T=CTΦIa可知，磁通不变时电磁转矩与电枢电流成正比。"
+  },
+  {
+   "id": 46,
+   "type": "single",
+   "stem": "在电枢电流保持不变时，直流电动机的电磁转矩与磁通（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "成正比"
+    },
+    {
+     "key": "B",
+     "text": "成反比"
+    },
+    {
+     "key": "C",
+     "text": "平方成反比"
+    },
+    {
+     "key": "D",
+     "text": "完全无关"
+    }
+   ],
+   "answer": "A",
+   "answerText": "成正比",
+   "explanation": "由T=CTΦIa可知，电枢电流不变时电磁转矩与磁通成正比。"
+  },
+  {
+   "id": 47,
+   "type": "single",
+   "stem": "在磁通保持不变时，直流电动机的反电动势与转速（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "成反比"
+    },
+    {
+     "key": "B",
+     "text": "成正比"
+    },
+    {
+     "key": "C",
+     "text": "平方成正比"
+    },
+    {
+     "key": "D",
+     "text": "完全无关"
+    }
+   ],
+   "answer": "B",
+   "answerText": "成正比",
+   "explanation": "由Ea=CeΦn可知，磁通不变时反电动势与转速成正比。"
+  },
+  {
+   "id": 48,
+   "type": "single",
+   "stem": "他励直流电动机理想空载转速主要由电枢电压和（ ）决定。",
+   "options": [
+    {
+     "key": "A",
+     "text": "磁通"
+    },
+    {
+     "key": "B",
+     "text": "电刷压力"
+    },
+    {
+     "key": "C",
+     "text": "换向片数"
+    },
+    {
+     "key": "D",
+     "text": "机座质量"
+    }
+   ],
+   "answer": "A",
+   "answerText": "磁通",
+   "explanation": "理想空载时n0≈U/(CeΦ)，因此主要取决于电枢电压U和磁通Φ。"
+  },
+  {
+   "id": 49,
+   "type": "single",
+   "stem": "他励直流电动机在电枢电压和磁通不变时，负载增大导致电枢电流增大，其转速通常（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "急剧上升"
+    },
+    {
+     "key": "B",
+     "text": "始终不变"
+    },
+    {
+     "key": "C",
+     "text": "略有下降"
+    },
+    {
+     "key": "D",
+     "text": "先降为零再反转"
+    }
+   ],
+   "answer": "C",
+   "answerText": "略有下降",
+   "explanation": "负载增大使Ia增大，IaRa增大，而U、Φ不变，所以转速略有下降。"
+  },
+  {
+   "id": 50,
+   "type": "single",
+   "stem": "他励直流电动机的机械特性通常较硬，是指负载变化时（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "转速变化很大"
+    },
+    {
+     "key": "B",
+     "text": "转矩始终为零"
+    },
+    {
+     "key": "C",
+     "text": "转速变化较小"
+    },
+    {
+     "key": "D",
+     "text": "电流始终不变"
+    }
+   ],
+   "answer": "C",
+   "answerText": "转速变化较小",
+   "explanation": "机械特性硬是指负载变化时转速变化较小，运行速度较稳定。"
+  },
+  {
+   "id": 51,
+   "type": "single",
+   "stem": "串励直流电动机的机械特性通常较软，表现为负载增大时（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "转速明显上升"
+    },
+    {
+     "key": "B",
+     "text": "转速严格恒定"
+    },
+    {
+     "key": "C",
+     "text": "转速明显下降"
+    },
+    {
+     "key": "D",
+     "text": "转矩不再变化"
+    }
+   ],
+   "answer": "C",
+   "answerText": "转速明显下降",
+   "explanation": "串励直流电动机机械特性较软，负载增大时转速明显下降。"
+  },
+  {
+   "id": 52,
+   "type": "single",
+   "stem": "他励直流电动机电枢回路串入电阻后，在相同负载下其机械特性通常（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "变软"
+    },
+    {
+     "key": "B",
+     "text": "变硬"
+    },
+    {
+     "key": "C",
+     "text": "完全不变"
+    },
+    {
+     "key": "D",
+     "text": "成为水平直线"
+    }
+   ],
+   "answer": "A",
+   "answerText": "变软",
+   "explanation": "电枢回路串入电阻使机械特性斜率增大，特性变软。"
+  },
+  {
+   "id": 53,
+   "type": "single",
+   "stem": "他励直流电动机输入电功率的电枢回路部分可表示为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "EaIa"
+    },
+    {
+     "key": "B",
+     "text": "Ia²Ra"
+    },
+    {
+     "key": "C",
+     "text": "UIa"
+    },
+    {
+     "key": "D",
+     "text": "Ea²Ra"
+    }
+   ],
+   "answer": "C",
+   "answerText": "UIa",
+   "explanation": "输入电枢回路部分的电功率为UIa。"
+  },
+  {
+   "id": 54,
+   "type": "single",
+   "stem": "直流电动机电枢铜耗可表示为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "EaIa"
+    },
+    {
+     "key": "B",
+     "text": "UIa"
+    },
+    {
+     "key": "C",
+     "text": "CeΦn"
+    },
+    {
+     "key": "D",
+     "text": "Ia²Ra"
+    }
+   ],
+   "answer": "D",
+   "answerText": "Ia²Ra",
+   "explanation": "电枢回路铜耗等于电枢电流平方与电枢电阻的乘积，即Ia²Ra。"
+  },
+  {
+   "id": 55,
+   "type": "single",
+   "stem": "直流电动机稳态运行时，电枢输入功率等于电磁功率与（ ）之和。",
+   "options": [
+    {
+     "key": "A",
+     "text": "机械输出功率"
+    },
+    {
+     "key": "B",
+     "text": "励磁电阻"
+    },
+    {
+     "key": "C",
+     "text": "电枢铜耗"
+    },
+    {
+     "key": "D",
+     "text": "轴承功率"
+    }
+   ],
+   "answer": "C",
+   "answerText": "电枢铜耗",
+   "explanation": "UIa=EaIa+Ia²Ra，即电枢输入功率等于电磁功率与电枢铜耗之和。"
+  },
+  {
+   "id": 56,
+   "type": "single",
+   "stem": "直流电动机电磁功率与机械角速度之比对应的是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "电枢电阻"
+    },
+    {
+     "key": "B",
+     "text": "励磁电流"
+    },
+    {
+     "key": "C",
+     "text": "电磁转矩"
+    },
+    {
+     "key": "D",
+     "text": "电源频率"
+    }
+   ],
+   "answer": "C",
+   "answerText": "电磁转矩",
+   "explanation": "电磁功率Pem与机械角速度Ω之比等于电磁转矩T，即T=Pem/Ω。"
+  },
+  {
+   "id": 57,
+   "type": "single",
+   "stem": "计算直流电动机额定输出转矩时，额定功率应采用（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "以kVA为单位的视在功率"
+    },
+    {
+     "key": "B",
+     "text": "励磁绕组铜耗"
+    },
+    {
+     "key": "C",
+     "text": "电枢回路总电阻"
+    },
+    {
+     "key": "D",
+     "text": "以W为单位的轴输出机械功率"
+    }
+   ],
+   "answer": "D",
+   "answerText": "以W为单位的轴输出机械功率",
+   "explanation": "计算额定输出转矩时，额定功率应取以W为单位的轴输出机械功率。"
+  },
+  {
+   "id": 58,
+   "type": "single",
+   "stem": "公式T=9.55P/n中，若P以W为单位、n以r/min为单位，则转矩T的单位为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "kW"
+    },
+    {
+     "key": "B",
+     "text": "V·A"
+    },
+    {
+     "key": "C",
+     "text": "N·m"
+    },
+    {
+     "key": "D",
+     "text": "r/min"
+    }
+   ],
+   "answer": "C",
+   "answerText": "N·m",
+   "explanation": "公式T=9.55P/n中，P用W、n用r/min时，转矩T的单位为N·m。"
+  },
+  {
+   "id": 59,
+   "type": "single",
+   "stem": "他励直流电动机带恒转矩负载且磁通不变时，稳态电枢电流主要由（）决定。",
+   "options": [
+    {
+     "key": "A",
+     "text": "电刷数量"
+    },
+    {
+     "key": "B",
+     "text": "换向片厚度"
+    },
+    {
+     "key": "C",
+     "text": "负载转矩"
+    },
+    {
+     "key": "D",
+     "text": "机座体积"
+    }
+   ],
+   "answer": "C",
+   "answerText": "负载转矩",
+   "explanation": "磁通不变时T=CTΦIa，稳态电枢电流由负载转矩决定。"
+  },
+  {
+   "id": 60,
+   "type": "single",
+   "stem": "直流电动机在电动状态下，反电动势增大通常意味着在其他条件不变时（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "电枢电阻增大"
+    },
+    {
+     "key": "B",
+     "text": "转速升高"
+    },
+    {
+     "key": "C",
+     "text": "励磁绕组断开"
+    },
+    {
+     "key": "D",
+     "text": "电磁转矩必为零"
+    }
+   ],
+   "answer": "B",
+   "answerText": "转速升高",
+   "explanation": "Ea=CeΦn，其他条件不变时反电动势增大说明转速升高。"
+  },
+  {
+   "id": 61,
+   "type": "single",
+   "stem": "他励直流电动机U=110V、Ia=20A、Ra=0.5Ω，其反电动势Ea为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "120 V"
+    },
+    {
+     "key": "B",
+     "text": "10 V"
+    },
+    {
+     "key": "C",
+     "text": "110 V"
+    },
+    {
+     "key": "D",
+     "text": "100 V"
+    }
+   ],
+   "answer": "D",
+   "answerText": "100 V",
+   "explanation": "Ea=U-IaRa=110-20×0.5=100V。"
+  },
+  {
+   "id": 62,
+   "type": "single",
+   "stem": "他励直流电动机U=220V、Ia=40A、Ra=0.25Ω，其反电动势Ea为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "210 V"
+    },
+    {
+     "key": "B",
+     "text": "230 V"
+    },
+    {
+     "key": "C",
+     "text": "10 V"
+    },
+    {
+     "key": "D",
+     "text": "220 V"
+    }
+   ],
+   "answer": "A",
+   "answerText": "210 V",
+   "explanation": "Ea=U-IaRa=220-40×0.25=210V。"
+  },
+  {
+   "id": 63,
+   "type": "single",
+   "stem": "他励直流电动机U=120V、Ia=25A、Ra=0.4Ω，其反电动势Ea为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "130 V"
+    },
+    {
+     "key": "B",
+     "text": "10 V"
+    },
+    {
+     "key": "C",
+     "text": "110 V"
+    },
+    {
+     "key": "D",
+     "text": "120 V"
+    }
+   ],
+   "answer": "C",
+   "answerText": "110 V",
+   "explanation": "Ea=U-IaRa=120-25×0.4=110V。"
+  },
+  {
+   "id": 64,
+   "type": "single",
+   "stem": "他励直流电动机U=110V、Ia=30A、Ra=0.2Ω，其反电动势Ea为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "116 V"
+    },
+    {
+     "key": "B",
+     "text": "6 V"
+    },
+    {
+     "key": "C",
+     "text": "104 V"
+    },
+    {
+     "key": "D",
+     "text": "114 V"
+    }
+   ],
+   "answer": "C",
+   "answerText": "104 V",
+   "explanation": "Ea=U-IaRa=110-30×0.2=104V。"
+  },
+  {
+   "id": 65,
+   "type": "single",
+   "stem": "他励直流电动机U=220V、Ia=20A、Ra=0.5Ω，其反电动势Ea为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "230 V"
+    },
+    {
+     "key": "B",
+     "text": "10 V"
+    },
+    {
+     "key": "C",
+     "text": "220 V"
+    },
+    {
+     "key": "D",
+     "text": "210 V"
+    }
+   ],
+   "answer": "D",
+   "answerText": "210 V",
+   "explanation": "Ea=U-IaRa=220-20×0.5=210V。"
+  },
+  {
+   "id": 66,
+   "type": "single",
+   "stem": "直流电动机反电动势Ea=100V、转速n=1000r/min，则CeΦ为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "100000 V·min/r"
+    },
+    {
+     "key": "B",
+     "text": "0.2 V·min/r"
+    },
+    {
+     "key": "C",
+     "text": "0.1 V·min/r"
+    },
+    {
+     "key": "D",
+     "text": "0.05 V·min/r"
+    }
+   ],
+   "answer": "C",
+   "answerText": "0.1 V·min/r",
+   "explanation": "CeΦ=Ea/n=100/1000=0.1V·min/r。"
+  },
+  {
+   "id": 67,
+   "type": "single",
+   "stem": "直流电动机反电动势Ea=200V、转速n=1000r/min，则CeΦ为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "200000 V·min/r"
+    },
+    {
+     "key": "B",
+     "text": "0.4 V·min/r"
+    },
+    {
+     "key": "C",
+     "text": "0.2 V·min/r"
+    },
+    {
+     "key": "D",
+     "text": "0.1 V·min/r"
+    }
+   ],
+   "answer": "C",
+   "answerText": "0.2 V·min/r",
+   "explanation": "CeΦ=Ea/n=200/1000=0.2V·min/r。"
+  },
+  {
+   "id": 68,
+   "type": "single",
+   "stem": "直流电动机反电动势Ea=150V、转速n=1500r/min，则CeΦ为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "225000 V·min/r"
+    },
+    {
+     "key": "B",
+     "text": "0.2 V·min/r"
+    },
+    {
+     "key": "C",
+     "text": "0.05 V·min/r"
+    },
+    {
+     "key": "D",
+     "text": "0.1 V·min/r"
+    }
+   ],
+   "answer": "D",
+   "answerText": "0.1 V·min/r",
+   "explanation": "CeΦ=Ea/n=150/1500=0.1V·min/r。"
+  },
+  {
+   "id": 69,
+   "type": "single",
+   "stem": "直流电动机反电动势Ea=120V、转速n=1200r/min，则CeΦ为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.1 V·min/r"
+    },
+    {
+     "key": "B",
+     "text": "144000 V·min/r"
+    },
+    {
+     "key": "C",
+     "text": "0.2 V·min/r"
+    },
+    {
+     "key": "D",
+     "text": "0.05 V·min/r"
+    }
+   ],
+   "answer": "A",
+   "answerText": "0.1 V·min/r",
+   "explanation": "CeΦ=Ea/n=120/1200=0.1V·min/r。"
+  },
+  {
+   "id": 70,
+   "type": "single",
+   "stem": "直流电动机反电动势Ea=180V、转速n=1500r/min，则CeΦ为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "270000 V·min/r"
+    },
+    {
+     "key": "B",
+     "text": "0.12 V·min/r"
+    },
+    {
+     "key": "C",
+     "text": "0.24 V·min/r"
+    },
+    {
+     "key": "D",
+     "text": "0.06 V·min/r"
+    }
+   ],
+   "answer": "B",
+   "answerText": "0.12 V·min/r",
+   "explanation": "CeΦ=Ea/n=180/1500=0.12V·min/r。"
+  },
+  {
+   "id": 71,
+   "type": "single",
+   "stem": "直流电动机电磁功率Pem=2000W、转速n=1000r/min，其电磁转矩约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "2 N·m"
+    },
+    {
+     "key": "B",
+     "text": "19.1 N·m"
+    },
+    {
+     "key": "C",
+     "text": "38.2 N·m"
+    },
+    {
+     "key": "D",
+     "text": "9.55 N·m"
+    }
+   ],
+   "answer": "B",
+   "answerText": "19.1 N·m",
+   "explanation": "T=9.55Pem/n=9.55×2000/1000=19.1N·m。"
+  },
+  {
+   "id": 72,
+   "type": "single",
+   "stem": "直流电动机电磁功率Pem=955W、转速n=1000r/min，其电磁转矩约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.955 N·m"
+    },
+    {
+     "key": "B",
+     "text": "18.2405 N·m"
+    },
+    {
+     "key": "C",
+     "text": "4.56013 N·m"
+    },
+    {
+     "key": "D",
+     "text": "9.12025 N·m"
+    }
+   ],
+   "answer": "D",
+   "answerText": "9.12025 N·m",
+   "explanation": "T=9.55Pem/n=9.55×955/1000=9.12025N·m。"
+  },
+  {
+   "id": 73,
+   "type": "single",
+   "stem": "直流电动机电磁功率Pem=1910W、转速n=1000r/min，其电磁转矩约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "1.91 N·m"
+    },
+    {
+     "key": "B",
+     "text": "36.481 N·m"
+    },
+    {
+     "key": "C",
+     "text": "18.2405 N·m"
+    },
+    {
+     "key": "D",
+     "text": "9.12025 N·m"
+    }
+   ],
+   "answer": "C",
+   "answerText": "18.2405 N·m",
+   "explanation": "T=9.55Pem/n=9.55×1910/1000=18.2405N·m。"
+  },
+  {
+   "id": 74,
+   "type": "single",
+   "stem": "直流电动机电磁功率Pem=2865W、转速n=1500r/min，其电磁转矩约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "18.2405 N·m"
+    },
+    {
+     "key": "B",
+     "text": "1.91 N·m"
+    },
+    {
+     "key": "C",
+     "text": "36.481 N·m"
+    },
+    {
+     "key": "D",
+     "text": "9.12025 N·m"
+    }
+   ],
+   "answer": "A",
+   "answerText": "18.2405 N·m",
+   "explanation": "T=9.55Pem/n=9.55×2865/1500=18.2405N·m。"
+  },
+  {
+   "id": 75,
+   "type": "single",
+   "stem": "直流电动机电磁功率Pem=4775W、转速n=1000r/min，其电磁转矩约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "4.775 N·m"
+    },
+    {
+     "key": "B",
+     "text": "91.2025 N·m"
+    },
+    {
+     "key": "C",
+     "text": "22.80063 N·m"
+    },
+    {
+     "key": "D",
+     "text": "45.60125 N·m"
+    }
+   ],
+   "answer": "D",
+   "answerText": "45.60125 N·m",
+   "explanation": "T=9.55Pem/n=9.55×4775/1000=45.60125N·m。"
+  },
+  {
+   "id": 76,
+   "type": "single",
+   "stem": "直流电动机Ea=100V、Ia=20A，其电磁功率Pem为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "120 W"
+    },
+    {
+     "key": "B",
+     "text": "1000 W"
+    },
+    {
+     "key": "C",
+     "text": "2000 W"
+    },
+    {
+     "key": "D",
+     "text": "4000 W"
+    }
+   ],
+   "answer": "C",
+   "answerText": "2000 W",
+   "explanation": "Pem=EaIa=100×20=2000W。"
+  },
+  {
+   "id": 77,
+   "type": "single",
+   "stem": "直流电动机Ea=200V、Ia=10A，其电磁功率Pem为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "2000 W"
+    },
+    {
+     "key": "B",
+     "text": "210 W"
+    },
+    {
+     "key": "C",
+     "text": "1000 W"
+    },
+    {
+     "key": "D",
+     "text": "4000 W"
+    }
+   ],
+   "answer": "A",
+   "answerText": "2000 W",
+   "explanation": "Pem=EaIa=200×10=2000W。"
+  },
+  {
+   "id": 78,
+   "type": "single",
+   "stem": "直流电动机Ea=150V、Ia=30A，其电磁功率Pem为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "180 W"
+    },
+    {
+     "key": "B",
+     "text": "4500 W"
+    },
+    {
+     "key": "C",
+     "text": "2250 W"
+    },
+    {
+     "key": "D",
+     "text": "9000 W"
+    }
+   ],
+   "answer": "B",
+   "answerText": "4500 W",
+   "explanation": "Pem=EaIa=150×30=4500W。"
+  },
+  {
+   "id": 79,
+   "type": "single",
+   "stem": "直流电动机Ea=120V、Ia=25A，其电磁功率Pem为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "3000 W"
+    },
+    {
+     "key": "B",
+     "text": "145 W"
+    },
+    {
+     "key": "C",
+     "text": "1500 W"
+    },
+    {
+     "key": "D",
+     "text": "6000 W"
+    }
+   ],
+   "answer": "A",
+   "answerText": "3000 W",
+   "explanation": "Pem=EaIa=120×25=3000W。"
+  },
+  {
+   "id": 80,
+   "type": "single",
+   "stem": "直流电动机Ea=220V、Ia=15A，其电磁功率Pem为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "3300 W"
+    },
+    {
+     "key": "B",
+     "text": "235 W"
+    },
+    {
+     "key": "C",
+     "text": "1650 W"
+    },
+    {
+     "key": "D",
+     "text": "6600 W"
+    }
+   ],
+   "answer": "A",
+   "answerText": "3300 W",
+   "explanation": "Pem=EaIa=220×15=3300W。"
+  },
+  {
+   "id": 81,
+   "type": "single",
+   "stem": "直流电动机直接起动时电流很大的主要原因是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "起动瞬间励磁电流必然为零"
+    },
+    {
+     "key": "B",
+     "text": "起动时电枢电阻变得很大"
+    },
+    {
+     "key": "C",
+     "text": "起动瞬间反电动势为零而电枢电阻很小"
+    },
+    {
+     "key": "D",
+     "text": "起动时电源频率很高"
+    }
+   ],
+   "answer": "C",
+   "answerText": "起动瞬间反电动势为零而电枢电阻很小",
+   "explanation": "起动瞬间n=0，Ea=0，Ia=U/Ra，因Ra很小，所以起动电流很大。"
+  },
+  {
+   "id": 82,
+   "type": "single",
+   "stem": "他励直流电动机起动前，励磁回路应（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "处于断开状态"
+    },
+    {
+     "key": "B",
+     "text": "被短接"
+    },
+    {
+     "key": "C",
+     "text": "串入最大电阻使磁通最弱"
+    },
+    {
+     "key": "D",
+     "text": "接入额定励磁并确保可靠接通"
+    }
+   ],
+   "answer": "D",
+   "answerText": "接入额定励磁并确保可靠接通",
+   "explanation": "他励电动机起动前应先接入额定励磁并确保可靠接通，以建立足够磁通。"
+  },
+  {
+   "id": 83,
+   "type": "single",
+   "stem": "直流电动机常用的限制起动电流方法是电枢回路（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "串入适当起动电阻"
+    },
+    {
+     "key": "B",
+     "text": "并入大电容"
+    },
+    {
+     "key": "C",
+     "text": "断开励磁绕组"
+    },
+    {
+     "key": "D",
+     "text": "短接换向器"
+    }
+   ],
+   "answer": "A",
+   "answerText": "串入适当起动电阻",
+   "explanation": "在电枢回路串入适当起动电阻可限制起动电流。"
+  },
+  {
+   "id": 84,
+   "type": "single",
+   "stem": "降压起动直流电动机的基本原理是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "提高励磁电压使电流增大"
+    },
+    {
+     "key": "B",
+     "text": "降低起动时的电枢电压以限制电流"
+    },
+    {
+     "key": "C",
+     "text": "增大电枢电阻温度"
+    },
+    {
+     "key": "D",
+     "text": "使电枢绕组开路"
+    }
+   ],
+   "answer": "B",
+   "answerText": "降低起动时的电枢电压以限制电流",
+   "explanation": "降压起动是在起动时降低电枢电压，从而减小起动电流。"
+  },
+  {
+   "id": 85,
+   "type": "single",
+   "stem": "直流电动机分级电阻起动时，随着转速升高，起动电阻通常应（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "逐级增大"
+    },
+    {
+     "key": "B",
+     "text": "始终保持最大"
+    },
+    {
+     "key": "C",
+     "text": "与励磁绕组并联"
+    },
+    {
+     "key": "D",
+     "text": "逐级切除"
+    }
+   ],
+   "answer": "D",
+   "answerText": "逐级切除",
+   "explanation": "分级电阻起动时，随转速升高应逐级切除起动电阻，使转速平稳上升。"
+  },
+  {
+   "id": 86,
+   "type": "single",
+   "stem": "他励直流电动机在起动过程中若励磁回路突然断开，最合理的处理是（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "继续升速运行"
+    },
+    {
+     "key": "B",
+     "text": "短接电枢绕组"
+    },
+    {
+     "key": "C",
+     "text": "立即切断电枢电源并检查励磁回路"
+    },
+    {
+     "key": "D",
+     "text": "增大负载转矩"
+    }
+   ],
+   "answer": "C",
+   "answerText": "立即切断电枢电源并检查励磁回路",
+   "explanation": "励磁回路突然断开会使磁通骤降、转速可能飞升，应立即切断电枢电源并检查。"
+  },
+  {
+   "id": 87,
+   "type": "single",
+   "stem": "他励直流电动机的三种基本调速方法是改变电枢电压、改变励磁磁通和（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "改变电源相序"
+    },
+    {
+     "key": "B",
+     "text": "电枢回路串电阻"
+    },
+    {
+     "key": "C",
+     "text": "改变定子接法"
+    },
+    {
+     "key": "D",
+     "text": "改变电源频率"
+    }
+   ],
+   "answer": "B",
+   "answerText": "电枢回路串电阻",
+   "explanation": "他励直流电动机三种基本调速方法是改变电枢电压、改变励磁磁通和电枢回路串电阻。"
+  },
+  {
+   "id": 88,
+   "type": "single",
+   "stem": "他励直流电动机降低电枢电压调速时，在磁通和负载不变条件下，稳定转速通常（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "升高"
+    },
+    {
+     "key": "B",
+     "text": "不变"
+    },
+    {
+     "key": "C",
+     "text": "降低"
+    },
+    {
+     "key": "D",
+     "text": "变为同步转速"
+    }
+   ],
+   "answer": "C",
+   "answerText": "降低",
+   "explanation": "磁通和负载不变时降低电枢电压，由n=(U-IaRa)/(CeΦ)可知转速降低。"
+  },
+  {
+   "id": 89,
+   "type": "single",
+   "stem": "他励直流电动机额定转速以下采用调压调速，通常属于（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "恒功率调速"
+    },
+    {
+     "key": "B",
+     "text": "变极调速"
+    },
+    {
+     "key": "C",
+     "text": "恒转矩调速"
+    },
+    {
+     "key": "D",
+     "text": "变频调速"
+    }
+   ],
+   "answer": "C",
+   "answerText": "恒转矩调速",
+   "explanation": "额定转速以下调压调速时保持额定磁通，属于恒转矩调速。"
+  },
+  {
+   "id": 90,
+   "type": "single",
+   "stem": "他励直流电动机减弱励磁磁通调速时，转速通常（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "降低"
+    },
+    {
+     "key": "B",
+     "text": "降为零"
+    },
+    {
+     "key": "C",
+     "text": "与电压平方成正比变化"
+    },
+    {
+     "key": "D",
+     "text": "升高"
+    }
+   ],
+   "answer": "D",
+   "answerText": "升高",
+   "explanation": "减弱励磁磁通时，由n=(U-IaRa)/(CeΦ)可知转速升高。"
+  },
+  {
+   "id": 91,
+   "type": "single",
+   "stem": "他励直流电动机弱磁调速通常用于（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "起动瞬间降低转速"
+    },
+    {
+     "key": "B",
+     "text": "使电枢电流为零"
+    },
+    {
+     "key": "C",
+     "text": "实现能耗制动"
+    },
+    {
+     "key": "D",
+     "text": "基速以上的调速范围"
+    }
+   ],
+   "answer": "D",
+   "answerText": "基速以上的调速范围",
+   "explanation": "弱磁调速通常用于基速以上，使转速高于额定转速运行。"
+  },
+  {
+   "id": 92,
+   "type": "single",
+   "stem": "直流电动机弱磁升速时，为防止转速过高，应特别注意（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "电枢回路必须短接"
+    },
+    {
+     "key": "B",
+     "text": "励磁回路不得开路"
+    },
+    {
+     "key": "C",
+     "text": "换向极必须断开"
+    },
+    {
+     "key": "D",
+     "text": "负载必须完全卸除"
+    }
+   ],
+   "answer": "B",
+   "answerText": "励磁回路不得开路",
+   "explanation": "弱磁升速时必须防止励磁回路开路，否则磁通过弱会导致转速过高。"
+  },
+  {
+   "id": 93,
+   "type": "single",
+   "stem": "他励直流电动机电枢回路串电阻调速的主要缺点是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "能耗较大且机械特性变软"
+    },
+    {
+     "key": "B",
+     "text": "不能降低转速"
+    },
+    {
+     "key": "C",
+     "text": "只能用于同步电机"
+    },
+    {
+     "key": "D",
+     "text": "会使电源频率改变"
+    }
+   ],
+   "answer": "A",
+   "answerText": "能耗较大且机械特性变软",
+   "explanation": "电枢串电阻调速时电阻消耗能量，能耗较大，且机械特性变软。"
+  },
+  {
+   "id": 94,
+   "type": "single",
+   "stem": "他励直流电动机带恒转矩负载进行调压调速时，稳定后的电枢电流通常（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "与电压成正比增大"
+    },
+    {
+     "key": "B",
+     "text": "基本不变"
+    },
+    {
+     "key": "C",
+     "text": "必然为零"
+    },
+    {
+     "key": "D",
+     "text": "与转速成反比"
+    }
+   ],
+   "answer": "B",
+   "answerText": "基本不变",
+   "explanation": "恒转矩负载且磁通不变时，T=CTΦIa，稳定后电枢电流基本不变。"
+  },
+  {
+   "id": 95,
+   "type": "single",
+   "stem": "直流电动机改变转向时，正确的方法是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "同时改变电枢电流和励磁电流方向"
+    },
+    {
+     "key": "B",
+     "text": "只改变电刷压力"
+    },
+    {
+     "key": "C",
+     "text": "只改变电枢电流方向或只改变励磁电流方向"
+    },
+    {
+     "key": "D",
+     "text": "只改变换向器旋转方向"
+    }
+   ],
+   "answer": "C",
+   "answerText": "只改变电枢电流方向或只改变励磁电流方向",
+   "explanation": "改变转向只需单独改变电枢电流方向或单独改变励磁电流方向。"
+  },
+  {
+   "id": 96,
+   "type": "single",
+   "stem": "若同时改变他励直流电动机电枢电流方向和励磁电流方向，电动机转向将（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "不变"
+    },
+    {
+     "key": "B",
+     "text": "反转"
+    },
+    {
+     "key": "C",
+     "text": "先正转后停止"
+    },
+    {
+     "key": "D",
+     "text": "随机变化"
+    }
+   ],
+   "answer": "A",
+   "answerText": "不变",
+   "explanation": "同时改变电枢电流和励磁电流方向，电磁转矩方向不变，所以转向不变。"
+  },
+  {
+   "id": 97,
+   "type": "single",
+   "stem": "只将他励直流电动机电枢绕组两端接线对调，保持励磁方向不变，电动机将（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "转向不变"
+    },
+    {
+     "key": "B",
+     "text": "无法产生转矩"
+    },
+    {
+     "key": "C",
+     "text": "反转"
+    },
+    {
+     "key": "D",
+     "text": "变成变压器"
+    }
+   ],
+   "answer": "C",
+   "answerText": "反转",
+   "explanation": "只对调电枢绕组接线改变了电枢电流方向，故电动机反转。"
+  },
+  {
+   "id": 98,
+   "type": "single",
+   "stem": "只将他励直流电动机励磁绕组两端接线对调，保持电枢电流方向不变，电动机将（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "反转"
+    },
+    {
+     "key": "B",
+     "text": "转向不变"
+    },
+    {
+     "key": "C",
+     "text": "转速必然为零"
+    },
+    {
+     "key": "D",
+     "text": "电枢电阻增大"
+    }
+   ],
+   "answer": "A",
+   "answerText": "反转",
+   "explanation": "只对调励磁绕组接线改变了磁通方向，故电动机反转。"
+  },
+  {
+   "id": 99,
+   "type": "single",
+   "stem": "直流电动机能耗制动时，电枢回路应（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "继续接额定电源且断开电阻"
+    },
+    {
+     "key": "B",
+     "text": "直接短接励磁绕组"
+    },
+    {
+     "key": "C",
+     "text": "接入三相交流电源"
+    },
+    {
+     "key": "D",
+     "text": "脱离电源并接入制动电阻"
+    }
+   ],
+   "answer": "D",
+   "answerText": "脱离电源并接入制动电阻",
+   "explanation": "能耗制动时电枢脱离电源，并接入制动电阻形成闭合回路。"
+  },
+  {
+   "id": 100,
+   "type": "single",
+   "stem": "直流电动机能耗制动期间，励磁回路通常应（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "立即断开"
+    },
+    {
+     "key": "B",
+     "text": "保持适当励磁"
+    },
+    {
+     "key": "C",
+     "text": "反向短接"
+    },
+    {
+     "key": "D",
+     "text": "改接高频交流电"
+    }
+   ],
+   "answer": "B",
+   "answerText": "保持适当励磁",
+   "explanation": "能耗制动依靠励磁建立磁场，所以励磁回路应保持适当励磁。"
+  },
+  {
+   "id": 101,
+   "type": "single",
+   "stem": "三相异步电动机临界转差率sm是指（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "最大转矩对应的转差率"
+    },
+    {
+     "key": "B",
+     "text": "额定转矩对应的转差率"
+    },
+    {
+     "key": "C",
+     "text": "起动时的转差率"
+    },
+    {
+     "key": "D",
+     "text": "同步运行时的转差率"
+    }
+   ],
+   "answer": "A",
+   "answerText": "最大转矩对应的转差率",
+   "explanation": "临界转差率sm是电磁转矩达到最大转矩Tmax时对应的转差率。"
+  },
+  {
+   "id": 102,
+   "type": "single",
+   "stem": "三相异步电动机的最大转矩Tmax与电源电压的关系近似为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "与电压成反比"
+    },
+    {
+     "key": "B",
+     "text": "与电压完全无关"
+    },
+    {
+     "key": "C",
+     "text": "与电压平方成正比"
+    },
+    {
+     "key": "D",
+     "text": "与电压平方根成正比"
+    }
+   ],
+   "answer": "C",
+   "answerText": "与电压平方成正比",
+   "explanation": "异步电动机最大转矩Tmax与电源电压的平方近似成正比。"
+  },
+  {
+   "id": 103,
+   "type": "single",
+   "stem": "电源电压降低时，三相异步电动机的最大转矩通常会（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "明显增大"
+    },
+    {
+     "key": "B",
+     "text": "完全不变"
+    },
+    {
+     "key": "C",
+     "text": "明显减小"
+    },
+    {
+     "key": "D",
+     "text": "先变为零再增大"
+    }
+   ],
+   "answer": "C",
+   "answerText": "明显减小",
+   "explanation": "Tmax∝U²，因此电源电压降低时最大转矩明显减小。"
+  },
+  {
+   "id": 104,
+   "type": "single",
+   "stem": "三相异步电动机最大转矩与转子电阻的关系是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "严格成正比"
+    },
+    {
+     "key": "B",
+     "text": "严格成反比"
+    },
+    {
+     "key": "C",
+     "text": "基本无关"
+    },
+    {
+     "key": "D",
+     "text": "只与转子电阻平方有关"
+    }
+   ],
+   "answer": "C",
+   "answerText": "基本无关",
+   "explanation": "最大转矩Tmax主要与电压、频率和漏阻抗有关，基本与转子电阻无关。"
+  },
+  {
+   "id": 105,
+   "type": "single",
+   "stem": "三相异步电动机临界转差率与转子电阻的关系近似为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "成反比"
+    },
+    {
+     "key": "B",
+     "text": "完全无关"
+    },
+    {
+     "key": "C",
+     "text": "成正比"
+    },
+    {
+     "key": "D",
+     "text": "平方成反比"
+    }
+   ],
+   "answer": "C",
+   "answerText": "成正比",
+   "explanation": "临界转差率sm近似与转子电阻R2成正比。"
+  },
+  {
+   "id": 106,
+   "type": "single",
+   "stem": "绕线转子异步电动机适当增大转子电阻时，最大转矩对应的转差率将（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "减小"
+    },
+    {
+     "key": "B",
+     "text": "增大"
+    },
+    {
+     "key": "C",
+     "text": "为零"
+    },
+    {
+     "key": "D",
+     "text": "变为负值"
+    }
+   ],
+   "answer": "B",
+   "answerText": "增大",
+   "explanation": "绕线转子电机适当增大转子电阻，sm随之增大，最大转矩对应转速降低。"
+  },
+  {
+   "id": 107,
+   "type": "single",
+   "stem": "三相异步电动机机械特性的稳定运行区通常位于（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "s>sm的全部区域"
+    },
+    {
+     "key": "B",
+     "text": "s<0的全部区域"
+    },
+    {
+     "key": "C",
+     "text": "0<s<sm"
+    },
+    {
+     "key": "D",
+     "text": "只在s=1处"
+    }
+   ],
+   "answer": "C",
+   "answerText": "0<s<sm",
+   "explanation": "三相异步电动机稳定运行区为0<s<sm，此时转矩随转差率增大而增大。"
+  },
+  {
+   "id": 108,
+   "type": "single",
+   "stem": "三相异步电动机在稳定运行区内，负载转矩增大时，电磁转矩随转差率增大而（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "减小"
+    },
+    {
+     "key": "B",
+     "text": "增大"
+    },
+    {
+     "key": "C",
+     "text": "为零"
+    },
+    {
+     "key": "D",
+     "text": "保持最大转矩不变"
+    }
+   ],
+   "answer": "B",
+   "answerText": "增大",
+   "explanation": "在0<s<sm的稳定区内，负载转矩增大时转差率增大，电磁转矩随之增大。"
+  },
+  {
+   "id": 109,
+   "type": "single",
+   "stem": "三相异步电动机堵转时，转子转速和转差率分别为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "n=n1、s=0"
+    },
+    {
+     "key": "B",
+     "text": "n>n1、s<0"
+    },
+    {
+     "key": "C",
+     "text": "n=0、s=1"
+    },
+    {
+     "key": "D",
+     "text": "n=n1、s=1"
+    }
+   ],
+   "answer": "C",
+   "answerText": "n=0、s=1",
+   "explanation": "堵转时转子不动，n=0，转差率s=(n1-n)/n1=1。"
+  },
+  {
+   "id": 110,
+   "type": "single",
+   "stem": "笼型异步电动机直接起动的主要特点是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "起动电流为零"
+    },
+    {
+     "key": "B",
+     "text": "转差率为零"
+    },
+    {
+     "key": "C",
+     "text": "起动电流较大"
+    },
+    {
+     "key": "D",
+     "text": "转子转速高于同步转速"
+    }
+   ],
+   "answer": "C",
+   "answerText": "起动电流较大",
+   "explanation": "笼型异步电动机直接起动时起动电流较大，约为额定电流的数倍。"
+  },
+  {
+   "id": 111,
+   "type": "single",
+   "stem": "笼型异步电动机直接起动时，起动电流通常可达额定电流的（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "百分之一"
+    },
+    {
+     "key": "B",
+     "text": "二分之一且固定不变"
+    },
+    {
+     "key": "C",
+     "text": "零倍"
+    },
+    {
+     "key": "D",
+     "text": "数倍"
+    }
+   ],
+   "answer": "D",
+   "answerText": "数倍",
+   "explanation": "笼型异步电动机直接起动电流通常可达额定电流的4～7倍，即数倍。"
+  },
+  {
+   "id": 112,
+   "type": "single",
+   "stem": "三相异步电动机起动电流较大而额定运行时电流较小，主要因为起动时（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "转差率大、转子感应电动势大"
+    },
+    {
+     "key": "B",
+     "text": "转子转速最高"
+    },
+    {
+     "key": "C",
+     "text": "电源频率为零"
+    },
+    {
+     "key": "D",
+     "text": "定子绕组不通电"
+    }
+   ],
+   "answer": "A",
+   "answerText": "转差率大、转子感应电动势大",
+   "explanation": "起动时s=1，转子感应电动势和频率最大，转子电流大，定子起动电流也大。"
+  },
+  {
+   "id": 113,
+   "type": "single",
+   "stem": "笼型异步电动机减压起动主要适用于（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "重载满压起动"
+    },
+    {
+     "key": "B",
+     "text": "再生制动"
+    },
+    {
+     "key": "C",
+     "text": "轻载或空载起动"
+    },
+    {
+     "key": "D",
+     "text": "同步运行"
+    }
+   ],
+   "answer": "C",
+   "answerText": "轻载或空载起动",
+   "explanation": "减压起动时起动转矩随电压平方降低，因此多用于轻载或空载起动。"
+  },
+  {
+   "id": 114,
+   "type": "single",
+   "stem": "减压起动异步电动机时，起动电流和起动转矩通常都会（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "增大"
+    },
+    {
+     "key": "B",
+     "text": "减小"
+    },
+    {
+     "key": "C",
+     "text": "不变"
+    },
+    {
+     "key": "D",
+     "text": "变为无穷大"
+    }
+   ],
+   "answer": "B",
+   "answerText": "减小",
+   "explanation": "降低定子电压会使起动电流和起动转矩都减小。"
+  },
+  {
+   "id": 115,
+   "type": "single",
+   "stem": "Y-△减压起动适用于正常运行时定子绕组为（）连接的笼型异步电动机。",
+   "options": [
+    {
+     "key": "A",
+     "text": "星形"
+    },
+    {
+     "key": "B",
+     "text": "开口星形"
+    },
+    {
+     "key": "C",
+     "text": "任意单相"
+    },
+    {
+     "key": "D",
+     "text": "三角形"
+    }
+   ],
+   "answer": "D",
+   "answerText": "三角形",
+   "explanation": "Y-Δ起动要求正常运行时定子绕组为三角形连接。"
+  },
+  {
+   "id": 116,
+   "type": "single",
+   "stem": "Y-△起动过程中，电动机首先采用（ ）连接。",
+   "options": [
+    {
+     "key": "A",
+     "text": "三角形"
+    },
+    {
+     "key": "B",
+     "text": "星形"
+    },
+    {
+     "key": "C",
+     "text": "双三角形"
+    },
+    {
+     "key": "D",
+     "text": "串联直流"
+    }
+   ],
+   "answer": "B",
+   "answerText": "星形",
+   "explanation": "Y-Δ起动时先采用星形连接，使定子每相电压降低。"
+  },
+  {
+   "id": 117,
+   "type": "single",
+   "stem": "Y-△起动时，定子每相绕组电压与直接△起动相比约降为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "1/3"
+    },
+    {
+     "key": "B",
+     "text": "√3"
+    },
+    {
+     "key": "C",
+     "text": "3倍"
+    },
+    {
+     "key": "D",
+     "text": "1/√3"
+    }
+   ],
+   "answer": "D",
+   "answerText": "1/√3",
+   "explanation": "星形连接时每相电压为线电压的1/√3，比三角形连接时的相电压降低为1/√3。"
+  },
+  {
+   "id": 118,
+   "type": "single",
+   "stem": "Y-△起动时，起动转矩与直接△起动相比约降为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "1/3"
+    },
+    {
+     "key": "B",
+     "text": "1/√3"
+    },
+    {
+     "key": "C",
+     "text": "1/2"
+    },
+    {
+     "key": "D",
+     "text": "不变"
+    }
+   ],
+   "answer": "A",
+   "answerText": "1/3",
+   "explanation": "起动转矩与相电压平方成正比，电压降为1/√3时转矩降为1/3。"
+  },
+  {
+   "id": 119,
+   "type": "single",
+   "stem": "Y-△起动的主要优点是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "起动转矩比直接起动更大"
+    },
+    {
+     "key": "B",
+     "text": "适用于任何重载起动"
+    },
+    {
+     "key": "C",
+     "text": "能够提高电源频率"
+    },
+    {
+     "key": "D",
+     "text": "设备较简单、可减小起动电流"
+    }
+   ],
+   "answer": "D",
+   "answerText": "设备较简单、可减小起动电流",
+   "explanation": "Y-Δ起动设备较简单、成本低，可有效减小起动电流。"
+  },
+  {
+   "id": 120,
+   "type": "single",
+   "stem": "自耦变压器减压起动时，电动机端电压由（ ）决定。",
+   "options": [
+    {
+     "key": "A",
+     "text": "转子导条材料"
+    },
+    {
+     "key": "B",
+     "text": "机座接地电阻"
+    },
+    {
+     "key": "C",
+     "text": "自耦变压器抽头变比"
+    },
+    {
+     "key": "D",
+     "text": "电源相序"
+    }
+   ],
+   "answer": "C",
+   "answerText": "自耦变压器抽头变比",
+   "explanation": "自耦变压器减压起动时，电动机端电压等于电源电压乘以抽头电压比k。"
+  },
+  {
+   "id": 121,
+   "type": "single",
+   "stem": "自耦变压器减压起动与Y-△起动相比，其优点是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "完全不需要切换装置"
+    },
+    {
+     "key": "B",
+     "text": "只能用于绕线转子电机"
+    },
+    {
+     "key": "C",
+     "text": "抽头电压可选择、起动性能调节较灵活"
+    },
+    {
+     "key": "D",
+     "text": "不会产生任何转矩损失"
+    }
+   ],
+   "answer": "C",
+   "answerText": "抽头电压可选择、起动性能调节较灵活",
+   "explanation": "自耦变压器有不同抽头，电压比可选择，起动性能调节较灵活。"
+  },
+  {
+   "id": 122,
+   "type": "single",
+   "stem": "绕线转子异步电动机转子串电阻起动的突出优点是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "可增大起动转矩并限制起动电流"
+    },
+    {
+     "key": "B",
+     "text": "使转子回路开路"
+    },
+    {
+     "key": "C",
+     "text": "使转差率始终为零"
+    },
+    {
+     "key": "D",
+     "text": "不需要定子电源"
+    }
+   ],
+   "answer": "A",
+   "answerText": "可增大起动转矩并限制起动电流",
+   "explanation": "绕线转子串电阻起动既能限制起动电流，又能增大起动转矩。"
+  },
+  {
+   "id": 123,
+   "type": "single",
+   "stem": "绕线转子异步电动机起动过程中，转子外接电阻通常应（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "始终保持最大"
+    },
+    {
+     "key": "B",
+     "text": "随转速升高不断增大"
+    },
+    {
+     "key": "C",
+     "text": "随转速升高逐级切除"
+    },
+    {
+     "key": "D",
+     "text": "直接短接定子绕组"
+    }
+   ],
+   "answer": "C",
+   "answerText": "随转速升高逐级切除",
+   "explanation": "起动过程中随转速升高应逐级切除转子外接电阻。"
+  },
+  {
+   "id": 124,
+   "type": "single",
+   "stem": "频敏变阻器主要用于（ ）异步电动机的起动。",
+   "options": [
+    {
+     "key": "A",
+     "text": "绕线转子"
+    },
+    {
+     "key": "B",
+     "text": "永磁同步"
+    },
+    {
+     "key": "C",
+     "text": "直流串励"
+    },
+    {
+     "key": "D",
+     "text": "单相电容运行"
+    }
+   ],
+   "answer": "A",
+   "answerText": "绕线转子",
+   "explanation": "频敏变阻器主要用于绕线转子异步电动机的起动。"
+  },
+  {
+   "id": 125,
+   "type": "single",
+   "stem": "绕线转子异步电动机采用频敏变阻器起动时，其等效电阻会随转子频率降低而（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "自动减小"
+    },
+    {
+     "key": "B",
+     "text": "自动增大"
+    },
+    {
+     "key": "C",
+     "text": "始终不变"
+    },
+    {
+     "key": "D",
+     "text": "变为无穷大"
+    }
+   ],
+   "answer": "A",
+   "answerText": "自动减小",
+   "explanation": "转子频率随转速升高而降低，频敏变阻器等效电阻随之自动减小。"
+  },
+  {
+   "id": 126,
+   "type": "single",
+   "stem": "三相异步电动机采用软起动器的主要目的之一是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "提高稳态电源频率"
+    },
+    {
+     "key": "B",
+     "text": "使转差率恒为零"
+    },
+    {
+     "key": "C",
+     "text": "限制起动电流并减小起动冲击"
+    },
+    {
+     "key": "D",
+     "text": "替代全部机械负载"
+    }
+   ],
+   "answer": "C",
+   "answerText": "限制起动电流并减小起动冲击",
+   "explanation": "软起动器可限制起动电流并减小起动过程中的电流和机械冲击。"
+  },
+  {
+   "id": 127,
+   "type": "single",
+   "stem": "三相异步电动机起动时发现转向相反，正确的处理是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "断电后对调任意两相电源进线"
+    },
+    {
+     "key": "B",
+     "text": "带电同时短接三相绕组"
+    },
+    {
+     "key": "C",
+     "text": "增大转子电阻"
+    },
+    {
+     "key": "D",
+     "text": "降低电源频率至零"
+    }
+   ],
+   "answer": "A",
+   "answerText": "断电后对调任意两相电源进线",
+   "explanation": "三相异步电动机反转只需断电后对调任意两相电源进线。"
+  },
+  {
+   "id": 128,
+   "type": "single",
+   "stem": "对于要求较大起动转矩的绕线转子异步电动机，较合适的起动方式是（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "转子串适当电阻起动"
+    },
+    {
+     "key": "B",
+     "text": "定子绕组完全开路起动"
+    },
+    {
+     "key": "C",
+     "text": "只降低负载转速"
+    },
+    {
+     "key": "D",
+     "text": "断开转子全部回路"
+    }
+   ],
+   "answer": "A",
+   "answerText": "转子串适当电阻起动",
+   "explanation": "绕线转子串适当电阻可获得较大起动转矩并限制起动电流。"
+  },
+  {
+   "id": 129,
+   "type": "single",
+   "stem": "笼型异步电动机采用减压起动时，必须重点校核（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "降低后的起动转矩能否带动负载"
+    },
+    {
+     "key": "B",
+     "text": "转子转速是否高于同步转速"
+    },
+    {
+     "key": "C",
+     "text": "定子铁耗是否为零"
+    },
+    {
+     "key": "D",
+     "text": "电源相数是否自动增加"
+    }
+   ],
+   "answer": "A",
+   "answerText": "降低后的起动转矩能否带动负载",
+   "explanation": "减压起动时起动转矩下降，必须校核降低后的起动转矩能否带动负载。"
+  },
+  {
+   "id": 130,
+   "type": "single",
+   "stem": "Y-△起动完成后，电动机应切换到（ ）连接运行。",
+   "options": [
+    {
+     "key": "A",
+     "text": "星形"
+    },
+    {
+     "key": "B",
+     "text": "三角形"
+    },
+    {
+     "key": "C",
+     "text": "单相串联"
+    },
+    {
+     "key": "D",
+     "text": "开路"
+    }
+   ],
+   "answer": "B",
+   "answerText": "三角形",
+   "explanation": "Y-Δ起动完成后应切换为三角形连接，使电动机在额定电压下运行。"
+  },
+  {
+   "id": 131,
+   "type": "single",
+   "stem": "某笼型异步电动机直接△起动的起动转矩为60N·m，采用Y-△起动时起动转矩约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "34.64102 N·m"
+    },
+    {
+     "key": "B",
+     "text": "60 N·m"
+    },
+    {
+     "key": "C",
+     "text": "30 N·m"
+    },
+    {
+     "key": "D",
+     "text": "20 N·m"
+    }
+   ],
+   "answer": "D",
+   "answerText": "20 N·m",
+   "explanation": "Y-Δ起动转矩为直接三角形起动的1/3，即60/3=20N·m。"
+  },
+  {
+   "id": 132,
+   "type": "single",
+   "stem": "某笼型异步电动机直接△起动的起动转矩为90N·m，采用Y-△起动时起动转矩约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "30 N·m"
+    },
+    {
+     "key": "B",
+     "text": "51.96152 N·m"
+    },
+    {
+     "key": "C",
+     "text": "90 N·m"
+    },
+    {
+     "key": "D",
+     "text": "45 N·m"
+    }
+   ],
+   "answer": "A",
+   "answerText": "30 N·m",
+   "explanation": "90/3=30N·m。"
+  },
+  {
+   "id": 133,
+   "type": "single",
+   "stem": "某笼型异步电动机直接△起动的起动转矩为120N·m，采用Y-△起动时起动转矩约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "69.28203 N·m"
+    },
+    {
+     "key": "B",
+     "text": "40 N·m"
+    },
+    {
+     "key": "C",
+     "text": "120 N·m"
+    },
+    {
+     "key": "D",
+     "text": "60 N·m"
+    }
+   ],
+   "answer": "B",
+   "answerText": "40 N·m",
+   "explanation": "120/3=40N·m。"
+  },
+  {
+   "id": 134,
+   "type": "single",
+   "stem": "某笼型异步电动机直接△起动的起动转矩为150N·m，采用Y-△起动时起动转矩约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "86.60254 N·m"
+    },
+    {
+     "key": "B",
+     "text": "150 N·m"
+    },
+    {
+     "key": "C",
+     "text": "75 N·m"
+    },
+    {
+     "key": "D",
+     "text": "50 N·m"
+    }
+   ],
+   "answer": "D",
+   "answerText": "50 N·m",
+   "explanation": "150/3=50N·m。"
+  },
+  {
+   "id": 135,
+   "type": "single",
+   "stem": "某笼型异步电动机直接△起动的起动转矩为180N·m，采用Y-△起动时起动转矩约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "103.92305 N·m"
+    },
+    {
+     "key": "B",
+     "text": "60 N·m"
+    },
+    {
+     "key": "C",
+     "text": "180 N·m"
+    },
+    {
+     "key": "D",
+     "text": "90 N·m"
+    }
+   ],
+   "answer": "B",
+   "answerText": "60 N·m",
+   "explanation": "180/3=60N·m。"
+  },
+  {
+   "id": 136,
+   "type": "single",
+   "stem": "自耦变压器减压起动时，电源电压为380V、抽头电压比k=0.8，电动机端电压为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "304 V"
+    },
+    {
+     "key": "B",
+     "text": "475 V"
+    },
+    {
+     "key": "C",
+     "text": "243.2 V"
+    },
+    {
+     "key": "D",
+     "text": "532 V"
+    }
+   ],
+   "answer": "A",
+   "answerText": "304 V",
+   "explanation": "U2=kU1=0.8×380=304V。"
+  },
+  {
+   "id": 137,
+   "type": "single",
+   "stem": "自耦变压器减压起动时，电源电压为380V、抽头电压比k=0.6，电动机端电压为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "633.33333 V"
+    },
+    {
+     "key": "B",
+     "text": "228 V"
+    },
+    {
+     "key": "C",
+     "text": "136.8 V"
+    },
+    {
+     "key": "D",
+     "text": "494 V"
+    }
+   ],
+   "answer": "B",
+   "answerText": "228 V",
+   "explanation": "U2=0.6×380=228V。"
+  },
+  {
+   "id": 138,
+   "type": "single",
+   "stem": "自耦变压器减压起动时，电源电压为380V、抽头电压比k=0.5，电动机端电压为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "760 V"
+    },
+    {
+     "key": "B",
+     "text": "95 V"
+    },
+    {
+     "key": "C",
+     "text": "190 V"
+    },
+    {
+     "key": "D",
+     "text": "475 V"
+    }
+   ],
+   "answer": "C",
+   "answerText": "190 V",
+   "explanation": "U2=0.5×380=190V。"
+  },
+  {
+   "id": 139,
+   "type": "single",
+   "stem": "自耦变压器减压起动时，电源电压为380V、抽头电压比k=0.7，电动机端电压为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "542.85714 V"
+    },
+    {
+     "key": "B",
+     "text": "186.2 V"
+    },
+    {
+     "key": "C",
+     "text": "266 V"
+    },
+    {
+     "key": "D",
+     "text": "513 V"
+    }
+   ],
+   "answer": "C",
+   "answerText": "266 V",
+   "explanation": "U2=0.7×380=266V。"
+  },
+  {
+   "id": 140,
+   "type": "single",
+   "stem": "自耦变压器减压起动时，电源电压为380V、抽头电压比k=0.65，电动机端电压为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "584.61538 V"
+    },
+    {
+     "key": "B",
+     "text": "247 V"
+    },
+    {
+     "key": "C",
+     "text": "160.55 V"
+    },
+    {
+     "key": "D",
+     "text": "503.5 V"
+    }
+   ],
+   "answer": "B",
+   "answerText": "247 V",
+   "explanation": "U2=0.65×380=247V。"
+  },
+  {
+   "id": 141,
+   "type": "single",
+   "stem": "三相异步电动机转子转速的计算式为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "n=60p(1−s)/f1"
+    },
+    {
+     "key": "B",
+     "text": "n=60f1s/p"
+    },
+    {
+     "key": "C",
+     "text": "n=f1p/60"
+    },
+    {
+     "key": "D",
+     "text": "n=60f1(1−s)/p"
+    }
+   ],
+   "answer": "D",
+   "answerText": "n=60f1(1−s)/p",
+   "explanation": "异步电动机转速公式为n=60f1(1-s)/p。"
+  },
+  {
+   "id": 142,
+   "type": "single",
+   "stem": "由转速公式可知，异步电动机调速的三类基本途径是改变电源频率、改变磁极对数和改变（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "机座长度"
+    },
+    {
+     "key": "B",
+     "text": "轴承型号"
+    },
+    {
+     "key": "C",
+     "text": "转差率"
+    },
+    {
+     "key": "D",
+     "text": "电源相数"
+    }
+   ],
+   "answer": "C",
+   "answerText": "转差率",
+   "explanation": "由转速公式可知，调速可改变频率f1、磁极对数p和转差率s。"
+  },
+  {
+   "id": 143,
+   "type": "single",
+   "stem": "变极调速直接改变的参数是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "电源频率f"
+    },
+    {
+     "key": "B",
+     "text": "电枢电阻Ra"
+    },
+    {
+     "key": "C",
+     "text": "转子相数"
+    },
+    {
+     "key": "D",
+     "text": "磁极对数p"
+    }
+   ],
+   "answer": "D",
+   "answerText": "磁极对数p",
+   "explanation": "变极调速通过改变定子磁极对数p来改变同步转速。"
+  },
+  {
+   "id": 144,
+   "type": "single",
+   "stem": "变极调速属于（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "无级调速"
+    },
+    {
+     "key": "B",
+     "text": "弱磁直流调速"
+    },
+    {
+     "key": "C",
+     "text": "能耗制动"
+    },
+    {
+     "key": "D",
+     "text": "有级调速"
+    }
+   ],
+   "answer": "D",
+   "answerText": "有级调速",
+   "explanation": "磁极对数只能按整数极数改变，因此变极调速属于有级调速。"
+  },
+  {
+   "id": 145,
+   "type": "single",
+   "stem": "变极调速主要应用于（ ）异步电动机。",
+   "options": [
+    {
+     "key": "A",
+     "text": "绕线转子"
+    },
+    {
+     "key": "B",
+     "text": "直流串励"
+    },
+    {
+     "key": "C",
+     "text": "笼型"
+    },
+    {
+     "key": "D",
+     "text": "永磁同步"
+    }
+   ],
+   "answer": "C",
+   "answerText": "笼型",
+   "explanation": "变极调速主要应用于笼型异步电动机，通过改变定子绕组接法实现。"
+  },
+  {
+   "id": 146,
+   "type": "single",
+   "stem": "变极调速通常需要通过改变（ ）来实现。",
+   "options": [
+    {
+     "key": "A",
+     "text": "电刷压力"
+    },
+    {
+     "key": "B",
+     "text": "换向器片数"
+    },
+    {
+     "key": "C",
+     "text": "转子轴承位置"
+    },
+    {
+     "key": "D",
+     "text": "定子绕组接法"
+    }
+   ],
+   "answer": "D",
+   "answerText": "定子绕组接法",
+   "explanation": "变极调速通常靠改变定子绕组的连接方式改变磁极对数。"
+  },
+  {
+   "id": 147,
+   "type": "single",
+   "stem": "变频调速直接改变的是异步电动机定子电源的（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "频率"
+    },
+    {
+     "key": "B",
+     "text": "相数"
+    },
+    {
+     "key": "C",
+     "text": "功率因数"
+    },
+    {
+     "key": "D",
+     "text": "接地电阻"
+    }
+   ],
+   "answer": "A",
+   "answerText": "频率",
+   "explanation": "变频调速直接改变定子电源频率f1，从而改变同步转速。"
+  },
+  {
+   "id": 148,
+   "type": "single",
+   "stem": "变频调速的突出优点是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "只能有级调速"
+    },
+    {
+     "key": "B",
+     "text": "不需要任何控制装置"
+    },
+    {
+     "key": "C",
+     "text": "转速只能降低不能升高"
+    },
+    {
+     "key": "D",
+     "text": "调速范围宽、平滑性好"
+    }
+   ],
+   "answer": "D",
+   "answerText": "调速范围宽、平滑性好",
+   "explanation": "变频调速的突出优点是调速范围宽、平滑性好、可实现无级调速。"
+  },
+  {
+   "id": 149,
+   "type": "single",
+   "stem": "异步电动机在基频以下变频调速时，通常保持U/f近似恒定，主要目的是（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "使转差率恒为1"
+    },
+    {
+     "key": "B",
+     "text": "使定子电流为零"
+    },
+    {
+     "key": "C",
+     "text": "使转子电阻自动减小"
+    },
+    {
+     "key": "D",
+     "text": "保持主磁通基本不变"
+    }
+   ],
+   "answer": "D",
+   "answerText": "保持主磁通基本不变",
+   "explanation": "基频以下保持U/f近似恒定，是为了保持气隙主磁通基本不变。"
+  },
+  {
+   "id": 150,
+   "type": "single",
+   "stem": "基频以下保持U/f恒定的变频调速通常属于（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "恒功率调速"
+    },
+    {
+     "key": "B",
+     "text": "恒转矩调速"
+    },
+    {
+     "key": "C",
+     "text": "变极调速"
+    },
+    {
+     "key": "D",
+     "text": "反接制动"
+    }
+   ],
+   "answer": "B",
+   "answerText": "恒转矩调速",
+   "explanation": "基频以下保持U/f恒定、磁通恒定时，允许输出转矩基本不变，属恒转矩调速。"
+  },
+  {
+   "id": 151,
+   "type": "single",
+   "stem": "变频调速时若频率下降而电压保持不变，主磁通可能（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "减小为零"
+    },
+    {
+     "key": "B",
+     "text": "完全不变且与U/f无关"
+    },
+    {
+     "key": "C",
+     "text": "增大并导致磁路饱和"
+    },
+    {
+     "key": "D",
+     "text": "始终反向"
+    }
+   ],
+   "answer": "C",
+   "answerText": "增大并导致磁路饱和",
+   "explanation": "频率下降而电压不变时，Φ≈U/(4.44fN)增大，可能使磁路饱和。"
+  },
+  {
+   "id": 152,
+   "type": "single",
+   "stem": "基频以上变频调速时，受额定电压限制，通常保持电压基本不变，此时电动机处于（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "弱磁运行"
+    },
+    {
+     "key": "B",
+     "text": "堵转运行"
+    },
+    {
+     "key": "C",
+     "text": "直流励磁运行"
+    },
+    {
+     "key": "D",
+     "text": "短路试验状态"
+    }
+   ],
+   "answer": "A",
+   "answerText": "弱磁运行",
+   "explanation": "基频以上电压不能超过额定值，保持电压不变升频会使磁通减小，即弱磁运行。"
+  },
+  {
+   "id": 153,
+   "type": "single",
+   "stem": "基频以上升频弱磁调速通常近似属于（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "恒转矩调速"
+    },
+    {
+     "key": "B",
+     "text": "有级调速"
+    },
+    {
+     "key": "C",
+     "text": "转子串电阻调速"
+    },
+    {
+     "key": "D",
+     "text": "恒功率调速"
+    }
+   ],
+   "answer": "D",
+   "answerText": "恒功率调速",
+   "explanation": "基频以上弱磁升速时，电压不变、磁通与频率近似成反比，近似为恒功率调速。"
+  },
+  {
+   "id": 154,
+   "type": "single",
+   "stem": "仅降低三相异步电动机定子电压进行调速，其主要局限性是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "转速只能升高"
+    },
+    {
+     "key": "B",
+     "text": "会使最大转矩增大"
+    },
+    {
+     "key": "C",
+     "text": "只适用于直流电机"
+    },
+    {
+     "key": "D",
+     "text": "转矩随电压平方下降，调速范围和带载能力受限"
+    }
+   ],
+   "answer": "D",
+   "answerText": "转矩随电压平方下降，调速范围和带载能力受限",
+   "explanation": "异步电动机转矩与电压平方成正比，单纯降压会使最大转矩和带载能力显著下降。"
+  },
+  {
+   "id": 155,
+   "type": "single",
+   "stem": "转子串电阻调速主要适用于（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "普通笼型异步电动机"
+    },
+    {
+     "key": "B",
+     "text": "变压器"
+    },
+    {
+     "key": "C",
+     "text": "绕线转子异步电动机"
+    },
+    {
+     "key": "D",
+     "text": "同步发电机"
+    }
+   ],
+   "answer": "C",
+   "answerText": "绕线转子异步电动机",
+   "explanation": "转子串电阻调速只能在绕线转子异步电动机上实现。"
+  },
+  {
+   "id": 156,
+   "type": "single",
+   "stem": "绕线转子异步电动机转子串电阻调速时，在负载不变条件下，转速通常（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "升高"
+    },
+    {
+     "key": "B",
+     "text": "严格不变"
+    },
+    {
+     "key": "C",
+     "text": "高于同步转速"
+    },
+    {
+     "key": "D",
+     "text": "降低"
+    }
+   ],
+   "answer": "D",
+   "answerText": "降低",
+   "explanation": "负载不变时增大转子电阻，转差率增大，转速降低。"
+  },
+  {
+   "id": 157,
+   "type": "single",
+   "stem": "绕线转子异步电动机转子串电阻调速的主要缺点是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "无法实现低速"
+    },
+    {
+     "key": "B",
+     "text": "会使电源频率升高"
+    },
+    {
+     "key": "C",
+     "text": "不需要任何电阻器"
+    },
+    {
+     "key": "D",
+     "text": "转差功率损耗较大、效率降低"
+    }
+   ],
+   "answer": "D",
+   "answerText": "转差功率损耗较大、效率降低",
+   "explanation": "转子串电阻调速时转差功率消耗在电阻上，损耗大、效率降低。"
+  },
+  {
+   "id": 158,
+   "type": "single",
+   "stem": "三相异步电动机能耗制动时，定子绕组应通入（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "三相对称交流电流"
+    },
+    {
+     "key": "B",
+     "text": "高频脉冲电流"
+    },
+    {
+     "key": "C",
+     "text": "零序电流且无需控制"
+    },
+    {
+     "key": "D",
+     "text": "直流电流"
+    }
+   ],
+   "answer": "D",
+   "answerText": "直流电流",
+   "explanation": "能耗制动时定子绕组通入直流电流，产生静止磁场。"
+  },
+  {
+   "id": 159,
+   "type": "single",
+   "stem": "三相异步电动机能耗制动时，定子直流磁场是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "同步旋转磁场"
+    },
+    {
+     "key": "B",
+     "text": "静止磁场"
+    },
+    {
+     "key": "C",
+     "text": "随转子同速旋转的磁场"
+    },
+    {
+     "key": "D",
+     "text": "不存在的磁场"
+    }
+   ],
+   "answer": "B",
+   "answerText": "静止磁场",
+   "explanation": "定子通入直流电产生的磁场在空间静止不动，不旋转。"
+  },
+  {
+   "id": 160,
+   "type": "single",
+   "stem": "三相异步电动机能耗制动时，电磁转矩方向与转子转速方向（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "相同"
+    },
+    {
+     "key": "B",
+     "text": "相反"
+    },
+    {
+     "key": "C",
+     "text": "始终垂直"
+    },
+    {
+     "key": "D",
+     "text": "无关"
+    }
+   ],
+   "answer": "B",
+   "answerText": "相反",
+   "explanation": "能耗制动时电磁转矩是制动转矩，与转子旋转方向相反。"
+  },
+  {
+   "id": 161,
+   "type": "single",
+   "stem": "三相异步电动机能耗制动在转速很低时，制动转矩通常（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "较小"
+    },
+    {
+     "key": "B",
+     "text": "无限大"
+    },
+    {
+     "key": "C",
+     "text": "等于最大转矩且不变"
+    },
+    {
+     "key": "D",
+     "text": "变为电动转矩"
+    }
+   ],
+   "answer": "A",
+   "answerText": "较小",
+   "explanation": "能耗制动在转速很低时转子感应电动势和电流很小，制动转矩较小。"
+  },
+  {
+   "id": 162,
+   "type": "single",
+   "stem": "三相异步电动机能耗制动适用于需要（ ）的场合。",
+   "options": [
+    {
+     "key": "A",
+     "text": "长期回馈电能"
+    },
+    {
+     "key": "B",
+     "text": "平稳、准确停车"
+    },
+    {
+     "key": "C",
+     "text": "提高同步转速"
+    },
+    {
+     "key": "D",
+     "text": "空载升速"
+    }
+   ],
+   "answer": "B",
+   "answerText": "平稳、准确停车",
+   "explanation": "能耗制动制动平稳、易于控制，适用于需要平稳准确停车的场合。"
+  },
+  {
+   "id": 163,
+   "type": "single",
+   "stem": "三相异步电动机再生制动出现的条件是转子转速（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "低于同步转速"
+    },
+    {
+     "key": "B",
+     "text": "等于零"
+    },
+    {
+     "key": "C",
+     "text": "高于同步转速"
+    },
+    {
+     "key": "D",
+     "text": "等于额定转速且与负载无关"
+    }
+   ],
+   "answer": "C",
+   "answerText": "高于同步转速",
+   "explanation": "再生制动时转子转速高于同步转速，转子被磁场拖着发电。"
+  },
+  {
+   "id": 164,
+   "type": "single",
+   "stem": "三相异步电动机再生制动时，转差率s（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "等于1"
+    },
+    {
+     "key": "B",
+     "text": "小于0"
+    },
+    {
+     "key": "C",
+     "text": "大于1"
+    },
+    {
+     "key": "D",
+     "text": "等于0"
+    }
+   ],
+   "answer": "B",
+   "answerText": "小于0",
+   "explanation": "n>n1时，s=(n1-n)/n1<0，转差率为负。"
+  },
+  {
+   "id": 165,
+   "type": "single",
+   "stem": "三相异步电动机再生制动时，能量主要（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "全部消耗在转子电阻上"
+    },
+    {
+     "key": "B",
+     "text": "储存在机座中"
+    },
+    {
+     "key": "C",
+     "text": "回馈电网"
+    },
+    {
+     "key": "D",
+     "text": "转化为直流励磁能"
+    }
+   ],
+   "answer": "C",
+   "answerText": "回馈电网",
+   "explanation": "再生制动时电动机转变为发电机运行，将能量回馈电网。"
+  },
+  {
+   "id": 166,
+   "type": "single",
+   "stem": "三相异步电动机电源反接制动时，通常应（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "断开全部定子绕组"
+    },
+    {
+     "key": "B",
+     "text": "对调两相电源使旋转磁场反向"
+    },
+    {
+     "key": "C",
+     "text": "只降低电源频率"
+    },
+    {
+     "key": "D",
+     "text": "将转子回路永久开路"
+    }
+   ],
+   "answer": "B",
+   "answerText": "对调两相电源使旋转磁场反向",
+   "explanation": "电源反接制动通过两相对调使定子旋转磁场反向。"
+  },
+  {
+   "id": 167,
+   "type": "single",
+   "stem": "三相异步电动机处于电源反接制动状态时，其转差率范围为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "s<0"
+    },
+    {
+     "key": "B",
+     "text": "s>1"
+    },
+    {
+     "key": "C",
+     "text": "s=0"
+    },
+    {
+     "key": "D",
+     "text": "0<s<1"
+    }
+   ],
+   "answer": "B",
+   "answerText": "s>1",
+   "explanation": "反接制动时旋转磁场反向，n1与n方向相反，s=(n1-n)/n1>1。"
+  },
+  {
+   "id": 168,
+   "type": "single",
+   "stem": "三相异步电动机电源反接制动时串入限流电阻，主要是为了（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "提高同步转速"
+    },
+    {
+     "key": "B",
+     "text": "使转子频率为零"
+    },
+    {
+     "key": "C",
+     "text": "限制较大的制动电流"
+    },
+    {
+     "key": "D",
+     "text": "增加空载电流"
+    }
+   ],
+   "answer": "C",
+   "answerText": "限制较大的制动电流",
+   "explanation": "反接制动电流很大，定子串入限流电阻是为了限制制动电流。"
+  },
+  {
+   "id": 169,
+   "type": "single",
+   "stem": "三相异步电动机电源反接制动在转速接近零时应及时断电，否则电动机可能（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "进入同步运行"
+    },
+    {
+     "key": "B",
+     "text": "自动变成发电机"
+    },
+    {
+     "key": "C",
+     "text": "完全失去磁性且永不转动"
+    },
+    {
+     "key": "D",
+     "text": "反向起动"
+    }
+   ],
+   "answer": "D",
+   "answerText": "反向起动",
+   "explanation": "转速接近零时若不断电，反向旋转磁场会使电动机反向起动。"
+  },
+  {
+   "id": 170,
+   "type": "single",
+   "stem": "电梯曳引机采用VVVF驱动，其中VVVF的基本含义是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "恒压恒频运行"
+    },
+    {
+     "key": "B",
+     "text": "直流串阻调速"
+    },
+    {
+     "key": "C",
+     "text": "变极能耗制动"
+    },
+    {
+     "key": "D",
+     "text": "变压变频调速"
+    }
+   ],
+   "answer": "D",
+   "answerText": "变压变频调速",
+   "explanation": "VVVF指Variable Voltage Variable Frequency，即变压变频调速。"
+  },
+  {
+   "id": 171,
+   "type": "single",
+   "stem": "电梯采用变频调速的主要优点是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "起动制动平稳、速度调节平滑"
+    },
+    {
+     "key": "B",
+     "text": "完全不需要维护"
+    },
+    {
+     "key": "C",
+     "text": "能耗始终为零"
+    },
+    {
+     "key": "D",
+     "text": "不需要位置检测"
+    }
+   ],
+   "answer": "A",
+   "answerText": "起动制动平稳、速度调节平滑",
+   "explanation": "变频调速起动、制动平稳，速度调节平滑，适合电梯运行。"
+  },
+  {
+   "id": 172,
+   "type": "single",
+   "stem": "变频调速有利于电梯准确平层，主要是因为其能够（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "使转差率恒为1"
+    },
+    {
+     "key": "B",
+     "text": "取消全部传感器"
+    },
+    {
+     "key": "C",
+     "text": "让轿厢脱离导轨运行"
+    },
+    {
+     "key": "D",
+     "text": "平滑控制速度和减速停车过程"
+    }
+   ],
+   "answer": "D",
+   "answerText": "平滑控制速度和减速停车过程",
+   "explanation": "变频调速可平滑控制速度和减速停车过程，有利于电梯准确平层。"
+  },
+  {
+   "id": 173,
+   "type": "single",
+   "stem": "合理设置变频器加减速时间，主要是为了（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "减小机械冲击并兼顾运行效率"
+    },
+    {
+     "key": "B",
+     "text": "改变电机磁极总数"
+    },
+    {
+     "key": "C",
+     "text": "使电动机长期堵转"
+    },
+    {
+     "key": "D",
+     "text": "提高接触器触点电压"
+    }
+   ],
+   "answer": "A",
+   "answerText": "减小机械冲击并兼顾运行效率",
+   "explanation": "合理设置加减速时间可减小机械冲击，同时兼顾运行效率。"
+  },
+  {
+   "id": 174,
+   "type": "single",
+   "stem": "变频驱动系统中的制动电阻常用于（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "提高输入电源频率"
+    },
+    {
+     "key": "B",
+     "text": "代替电动机定子绕组"
+    },
+    {
+     "key": "C",
+     "text": "测量轿厢位置"
+    },
+    {
+     "key": "D",
+     "text": "消耗直流母线需要泄放的制动能量"
+    }
+   ],
+   "answer": "D",
+   "answerText": "消耗直流母线需要泄放的制动能量",
+   "explanation": "变频器制动电阻用于消耗直流母线电容需要泄放的制动能量。"
+  },
+  {
+   "id": 175,
+   "type": "single",
+   "stem": "选择异步电动机制动方式时，首先应考虑（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "机座颜色"
+    },
+    {
+     "key": "B",
+     "text": "接线盒位置"
+    },
+    {
+     "key": "C",
+     "text": "负载性质、制动要求和能量流向"
+    },
+    {
+     "key": "D",
+     "text": "电机铭牌字体"
+    }
+   ],
+   "answer": "C",
+   "answerText": "负载性质、制动要求和能量流向",
+   "explanation": "选择制动方式应首先考虑负载性质、制动要求和能量流向。"
+  },
+  {
+   "id": 176,
+   "type": "single",
+   "stem": "某异步电动机变频运行时f=50Hz、p=2、s=0.04，其转子转速为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "1500 r/min"
+    },
+    {
+     "key": "B",
+     "text": "1440 r/min"
+    },
+    {
+     "key": "C",
+     "text": "1382.4 r/min"
+    },
+    {
+     "key": "D",
+     "text": "60 r/min"
+    }
+   ],
+   "answer": "B",
+   "answerText": "1440 r/min",
+   "explanation": "n1=60×50/2=1500r/min，n=n1(1-s)=1500×0.96=1440r/min。"
+  },
+  {
+   "id": 177,
+   "type": "single",
+   "stem": "某异步电动机变频运行时f=40Hz、p=2、s=0.05，其转子转速为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "1200 r/min"
+    },
+    {
+     "key": "B",
+     "text": "1083 r/min"
+    },
+    {
+     "key": "C",
+     "text": "60 r/min"
+    },
+    {
+     "key": "D",
+     "text": "1140 r/min"
+    }
+   ],
+   "answer": "D",
+   "answerText": "1140 r/min",
+   "explanation": "n1=60×40/2=1200r/min，n=1200×0.95=1140r/min。"
+  },
+  {
+   "id": 178,
+   "type": "single",
+   "stem": "某异步电动机变频运行时f=60Hz、p=3、s=0.03，其转子转速为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "1200 r/min"
+    },
+    {
+     "key": "B",
+     "text": "1164 r/min"
+    },
+    {
+     "key": "C",
+     "text": "1129.08 r/min"
+    },
+    {
+     "key": "D",
+     "text": "36 r/min"
+    }
+   ],
+   "answer": "B",
+   "answerText": "1164 r/min",
+   "explanation": "n1=60×60/3=1200r/min，n=1200×0.97=1164r/min。"
+  },
+  {
+   "id": 179,
+   "type": "single",
+   "stem": "某异步电动机变频运行时f=25Hz、p=1、s=0.02，其转子转速为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "1500 r/min"
+    },
+    {
+     "key": "B",
+     "text": "1440.6 r/min"
+    },
+    {
+     "key": "C",
+     "text": "1470 r/min"
+    },
+    {
+     "key": "D",
+     "text": "30 r/min"
+    }
+   ],
+   "answer": "C",
+   "answerText": "1470 r/min",
+   "explanation": "n1=60×25/1=1500r/min，n=1500×0.98=1470r/min。"
+  },
+  {
+   "id": 180,
+   "type": "single",
+   "stem": "某异步电动机变频运行时f=50Hz、p=3、s=0.05，其转子转速为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "1000 r/min"
+    },
+    {
+     "key": "B",
+     "text": "902.5 r/min"
+    },
+    {
+     "key": "C",
+     "text": "50 r/min"
+    },
+    {
+     "key": "D",
+     "text": "950 r/min"
+    }
+   ],
+   "answer": "D",
+   "answerText": "950 r/min",
+   "explanation": "n1=60×50/3=1000r/min，n=1000×0.95=950r/min。"
+  },
+  {
+   "id": 181,
+   "type": "single",
+   "stem": "变压器的工作原理基于（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "电流热效应"
+    },
+    {
+     "key": "B",
+     "text": "光电效应"
+    },
+    {
+     "key": "C",
+     "text": "机械摩擦"
+    },
+    {
+     "key": "D",
+     "text": "电磁感应"
+    }
+   ],
+   "answer": "D",
+   "answerText": "电磁感应",
+   "explanation": "变压器利用一次、二次绕组间的电磁感应传递能量和变换电压。"
+  },
+  {
+   "id": 182,
+   "type": "single",
+   "stem": "变压器一次绕组又称为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "原边绕组"
+    },
+    {
+     "key": "B",
+     "text": "副边绕组"
+    },
+    {
+     "key": "C",
+     "text": "电枢绕组"
+    },
+    {
+     "key": "D",
+     "text": "换向极绕组"
+    }
+   ],
+   "answer": "A",
+   "answerText": "原边绕组",
+   "explanation": "变压器一次绕组又称原边绕组，二次绕组又称副边绕组。"
+  },
+  {
+   "id": 183,
+   "type": "single",
+   "stem": "变压器二次绕组又称为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "原边绕组"
+    },
+    {
+     "key": "B",
+     "text": "励磁机绕组"
+    },
+    {
+     "key": "C",
+     "text": "副边绕组"
+    },
+    {
+     "key": "D",
+     "text": "补偿绕组"
+    }
+   ],
+   "answer": "C",
+   "answerText": "副边绕组",
+   "explanation": "变压器二次绕组又称副边绕组。"
+  },
+  {
+   "id": 184,
+   "type": "single",
+   "stem": "普通双绕组变压器一次、二次绕组之间的能量传递依靠（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "交变磁通"
+    },
+    {
+     "key": "B",
+     "text": "直接机械连接"
+    },
+    {
+     "key": "C",
+     "text": "电刷滑动接触"
+    },
+    {
+     "key": "D",
+     "text": "导线直接短接"
+    }
+   ],
+   "answer": "A",
+   "answerText": "交变磁通",
+   "explanation": "普通双绕组变压器依靠铁芯中的交变磁通实现一次、二次绕组间的能量传递。"
+  },
+  {
+   "id": 185,
+   "type": "single",
+   "stem": "变压器正常工作通常需要接入（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "交流电源"
+    },
+    {
+     "key": "B",
+     "text": "恒定直流电源"
+    },
+    {
+     "key": "C",
+     "text": "机械伺服机构"
+    },
+    {
+     "key": "D",
+     "text": "光电编码器"
+    }
+   ],
+   "answer": "A",
+   "answerText": "交流电源",
+   "explanation": "变压器只能对交流电起变压作用，正常工作需接入交流电源。"
+  },
+  {
+   "id": 186,
+   "type": "single",
+   "stem": "变压器铁芯采用硅钢片叠压的主要目的是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "增大绕组电阻"
+    },
+    {
+     "key": "B",
+     "text": "提高输出频率"
+    },
+    {
+     "key": "C",
+     "text": "减小涡流损耗"
+    },
+    {
+     "key": "D",
+     "text": "实现机械调速"
+    }
+   ],
+   "answer": "C",
+   "answerText": "减小涡流损耗",
+   "explanation": "铁芯用硅钢片叠压并片间绝缘，目的是减小涡流损耗。"
+  },
+  {
+   "id": 187,
+   "type": "single",
+   "stem": "变压器铁耗主要包括磁滞损耗和（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "涡流损耗"
+    },
+    {
+     "key": "B",
+     "text": "电枢铜耗"
+    },
+    {
+     "key": "C",
+     "text": "机械摩擦损耗"
+    },
+    {
+     "key": "D",
+     "text": "轴承损耗"
+    }
+   ],
+   "answer": "A",
+   "answerText": "涡流损耗",
+   "explanation": "变压器铁耗主要包括磁滞损耗和涡流损耗。"
+  },
+  {
+   "id": 188,
+   "type": "single",
+   "stem": "变压器铜耗主要产生在（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "铁芯硅钢片中"
+    },
+    {
+     "key": "B",
+     "text": "一次、二次绕组电阻上"
+    },
+    {
+     "key": "C",
+     "text": "绝缘套管上"
+    },
+    {
+     "key": "D",
+     "text": "油箱外壳上"
+    }
+   ],
+   "answer": "B",
+   "answerText": "一次、二次绕组电阻上",
+   "explanation": "变压器铜耗是电流在一次、二次绕组电阻上产生的损耗。"
+  },
+  {
+   "id": 189,
+   "type": "single",
+   "stem": "电源电压和频率基本不变时，变压器主磁通通常（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "与负载电流严格成正比"
+    },
+    {
+     "key": "B",
+     "text": "基本不变"
+    },
+    {
+     "key": "C",
+     "text": "随负载增大而无限增大"
+    },
+    {
+     "key": "D",
+     "text": "始终为零"
+    }
+   ],
+   "answer": "B",
+   "answerText": "基本不变",
+   "explanation": "由U1≈4.44fN1Φm可知，电压和频率基本不变时主磁通基本不变。"
+  },
+  {
+   "id": 190,
+   "type": "single",
+   "stem": "变压器空载电流很小，其主要作用是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "输出额定机械功率"
+    },
+    {
+     "key": "B",
+     "text": "建立主磁通"
+    },
+    {
+     "key": "C",
+     "text": "使二次绕组短路"
+    },
+    {
+     "key": "D",
+     "text": "测量负载电阻"
+    }
+   ],
+   "answer": "B",
+   "answerText": "建立主磁通",
+   "explanation": "变压器空载时二次电流为零，一次空载电流主要用来建立主磁通。"
+  },
+  {
+   "id": 191,
+   "type": "single",
+   "stem": "理想变压器电压比与绕组匝数比的关系为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "U1/U2=N1/N2"
+    },
+    {
+     "key": "B",
+     "text": "U1/U2=N2/N1"
+    },
+    {
+     "key": "C",
+     "text": "U1/U2=N1N2"
+    },
+    {
+     "key": "D",
+     "text": "U1+U2=N1+N2"
+    }
+   ],
+   "answer": "A",
+   "answerText": "U1/U2=N1/N2",
+   "explanation": "理想变压器电压比等于匝数比，即U1/U2=N1/N2。"
+  },
+  {
+   "id": 192,
+   "type": "single",
+   "stem": "理想变压器电流比与绕组匝数比的关系为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "I1/I2=N2/N1"
+    },
+    {
+     "key": "B",
+     "text": "I1/I2=N1/N2"
+    },
+    {
+     "key": "C",
+     "text": "I1/I2=N1N2"
+    },
+    {
+     "key": "D",
+     "text": "I1/I2=N1+N2"
+    }
+   ],
+   "answer": "A",
+   "answerText": "I1/I2=N2/N1",
+   "explanation": "理想变压器电流比等于匝数反比，即I1/I2=N2/N1。"
+  },
+  {
+   "id": 193,
+   "type": "single",
+   "stem": "理想变压器忽略损耗时，一次输入功率与二次输出功率的关系为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "一次功率始终为零"
+    },
+    {
+     "key": "B",
+     "text": "二次功率为一次功率的两倍"
+    },
+    {
+     "key": "C",
+     "text": "只由铁芯重量决定"
+    },
+    {
+     "key": "D",
+     "text": "近似相等"
+    }
+   ],
+   "answer": "D",
+   "answerText": "近似相等",
+   "explanation": "理想变压器忽略损耗，一次输入功率与二次输出功率近似相等。"
+  },
+  {
+   "id": 194,
+   "type": "single",
+   "stem": "变压器带电阻性负载时，二次端电压通常随负载增大而（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "略有降低"
+    },
+    {
+     "key": "B",
+     "text": "持续升高"
+    },
+    {
+     "key": "C",
+     "text": "严格不变且与内阻无关"
+    },
+    {
+     "key": "D",
+     "text": "立即变为零"
+    }
+   ],
+   "answer": "A",
+   "answerText": "略有降低",
+   "explanation": "变压器带电阻性负载时，绕组阻抗和漏抗产生压降，二次端电压略有降低。"
+  },
+  {
+   "id": 195,
+   "type": "single",
+   "stem": "变压器空载试验主要用于测量（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "空载电流和铁耗等参数"
+    },
+    {
+     "key": "B",
+     "text": "额定机械转矩"
+    },
+    {
+     "key": "C",
+     "text": "电枢反电动势"
+    },
+    {
+     "key": "D",
+     "text": "转子转差率"
+    }
+   ],
+   "answer": "A",
+   "answerText": "空载电流和铁耗等参数",
+   "explanation": "空载试验可测量空载电流、空载损耗（主要为铁耗）等参数。"
+  },
+  {
+   "id": 196,
+   "type": "single",
+   "stem": "变压器短路试验时，二次绕组通常处于（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "开路状态"
+    },
+    {
+     "key": "B",
+     "text": "接额定负载状态"
+    },
+    {
+     "key": "C",
+     "text": "短路状态"
+    },
+    {
+     "key": "D",
+     "text": "接直流发电机状态"
+    }
+   ],
+   "answer": "C",
+   "answerText": "短路状态",
+   "explanation": "短路试验时二次绕组短路，一次侧加较低电压使电流达到额定值。"
+  },
+  {
+   "id": 197,
+   "type": "single",
+   "stem": "变压器短路试验所加电压通常（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "远高于额定电压数倍"
+    },
+    {
+     "key": "B",
+     "text": "始终为额定线电压"
+    },
+    {
+     "key": "C",
+     "text": "与电源频率无关且无限大"
+    },
+    {
+     "key": "D",
+     "text": "较低并使电流达到规定值"
+    }
+   ],
+   "answer": "D",
+   "answerText": "较低并使电流达到规定值",
+   "explanation": "短路试验所加电压较低，通常使短路电流达到额定电流。"
+  },
+  {
+   "id": 198,
+   "type": "single",
+   "stem": "变压器短路试验主要用于测量（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "短路阻抗和铜耗等参数"
+    },
+    {
+     "key": "B",
+     "text": "空载转速"
+    },
+    {
+     "key": "C",
+     "text": "旋转磁场方向"
+    },
+    {
+     "key": "D",
+     "text": "转子机械惯量"
+    }
+   ],
+   "answer": "A",
+   "answerText": "短路阻抗和铜耗等参数",
+   "explanation": "短路试验用于测量短路阻抗、短路电压和铜耗等参数。"
+  },
+  {
+   "id": 199,
+   "type": "single",
+   "stem": "变压器容量通常采用的单位是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "r/min"
+    },
+    {
+     "key": "B",
+     "text": "kVA"
+    },
+    {
+     "key": "C",
+     "text": "N·m"
+    },
+    {
+     "key": "D",
+     "text": "Ω"
+    }
+   ],
+   "answer": "B",
+   "answerText": "kVA",
+   "explanation": "变压器容量是视在功率，通常用kVA表示。"
+  },
+  {
+   "id": 200,
+   "type": "single",
+   "stem": "变压器分接开关的主要作用是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "改变电源频率"
+    },
+    {
+     "key": "B",
+     "text": "实现转子换向"
+    },
+    {
+     "key": "C",
+     "text": "调节机械转速"
+    },
+    {
+     "key": "D",
+     "text": "改变绕组匝数比以调节电压"
+    }
+   ],
+   "answer": "D",
+   "answerText": "改变绕组匝数比以调节电压",
+   "explanation": "分接开关通过改变一次绕组匝数比来调节二次输出电压。"
+  },
+  {
+   "id": 201,
+   "type": "single",
+   "stem": "自耦变压器与普通双绕组变压器的主要区别是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "没有电磁联系"
+    },
+    {
+     "key": "B",
+     "text": "只能传递机械能"
+    },
+    {
+     "key": "C",
+     "text": "一次、二次绕组有公共部分"
+    },
+    {
+     "key": "D",
+     "text": "不需要铁芯"
+    }
+   ],
+   "answer": "C",
+   "answerText": "一次、二次绕组有公共部分",
+   "explanation": "自耦变压器一次、二次绕组有公共部分，既有电联系又有磁联系。"
+  },
+  {
+   "id": 202,
+   "type": "single",
+   "stem": "使用自耦变压器进行电气隔离时，应特别注意（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "一次、二次永远完全绝缘"
+    },
+    {
+     "key": "B",
+     "text": "输出必为直流电"
+    },
+    {
+     "key": "C",
+     "text": "一次、二次之间存在直接电联系，隔离能力不同于双绕组变压器"
+    },
+    {
+     "key": "D",
+     "text": "可以代替所有保护装置"
+    }
+   ],
+   "answer": "C",
+   "answerText": "一次、二次之间存在直接电联系，隔离能力不同于双绕组变压器",
+   "explanation": "自耦变压器一次、二次之间存在直接电联系，电气隔离能力不如双绕组变压器。"
+  },
+  {
+   "id": 203,
+   "type": "single",
+   "stem": "三相变压器用于三相交流系统时，主要实现（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "机械转速变换"
+    },
+    {
+     "key": "B",
+     "text": "电压等级变换和电能传递"
+    },
+    {
+     "key": "C",
+     "text": "直流电流换向"
+    },
+    {
+     "key": "D",
+     "text": "转差率测量"
+    }
+   ],
+   "answer": "B",
+   "answerText": "电压等级变换和电能传递",
+   "explanation": "三相变压器用于三相交流系统，实现电压等级变换和电能传递。"
+  },
+  {
+   "id": 204,
+   "type": "single",
+   "stem": "变压器绝缘套管的主要作用是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "引导绕组引线并保证对地绝缘"
+    },
+    {
+     "key": "B",
+     "text": "增大铁芯涡流"
+    },
+    {
+     "key": "C",
+     "text": "测量转差率"
+    },
+    {
+     "key": "D",
+     "text": "改变机械转向"
+    }
+   ],
+   "answer": "A",
+   "answerText": "引导绕组引线并保证对地绝缘",
+   "explanation": "绝缘套管用于引出绕组引线，并保证引线与油箱、地之间有足够绝缘。"
+  },
+  {
+   "id": 205,
+   "type": "single",
+   "stem": "变压器停电检修前，正确的安全措施是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "断电、验电并按规定做好接地等防护"
+    },
+    {
+     "key": "B",
+     "text": "只断开负载即可带电接触绕组"
+    },
+    {
+     "key": "C",
+     "text": "保持一次侧带电以便测量"
+    },
+    {
+     "key": "D",
+     "text": "短接全部保护装置"
+    }
+   ],
+   "answer": "A",
+   "answerText": "断电、验电并按规定做好接地等防护",
+   "explanation": "停电检修前应断电、验电，并按规定装设接地线等安全防护措施。"
+  },
+  {
+   "id": 206,
+   "type": "single",
+   "stem": "理想变压器N1=1000匝、N2=200匝，一次电压U1=220V，二次电压U2为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "1100 V"
+    },
+    {
+     "key": "B",
+     "text": "264 V"
+    },
+    {
+     "key": "C",
+     "text": "44 V"
+    },
+    {
+     "key": "D",
+     "text": "220 V"
+    }
+   ],
+   "answer": "C",
+   "answerText": "44 V",
+   "explanation": "U2=U1×N2/N1=220×200/1000=44V。"
+  },
+  {
+   "id": 207,
+   "type": "single",
+   "stem": "理想变压器N1=800匝、N2=400匝，一次电压U1=220V，二次电压U2为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "440 V"
+    },
+    {
+     "key": "B",
+     "text": "110 V"
+    },
+    {
+     "key": "C",
+     "text": "330 V"
+    },
+    {
+     "key": "D",
+     "text": "220 V"
+    }
+   ],
+   "answer": "B",
+   "answerText": "110 V",
+   "explanation": "U2=220×400/800=110V。"
+  },
+  {
+   "id": 208,
+   "type": "single",
+   "stem": "理想变压器N1=1200匝、N2=300匝，一次电压U1=400V，二次电压U2为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "100 V"
+    },
+    {
+     "key": "B",
+     "text": "1600 V"
+    },
+    {
+     "key": "C",
+     "text": "500 V"
+    },
+    {
+     "key": "D",
+     "text": "400 V"
+    }
+   ],
+   "answer": "A",
+   "answerText": "100 V",
+   "explanation": "U2=400×300/1200=100V。"
+  },
+  {
+   "id": 209,
+   "type": "single",
+   "stem": "理想变压器N1=600匝、N2=200匝，一次电压U1=110V，二次电压U2为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "330 V"
+    },
+    {
+     "key": "B",
+     "text": "146.66667 V"
+    },
+    {
+     "key": "C",
+     "text": "36.66667 V"
+    },
+    {
+     "key": "D",
+     "text": "110 V"
+    }
+   ],
+   "answer": "C",
+   "answerText": "36.66667 V",
+   "explanation": "U2=110×200/600≈36.67V。"
+  },
+  {
+   "id": 210,
+   "type": "single",
+   "stem": "理想变压器N1=1500匝、N2=500匝，一次电压U1=380V，二次电压U2为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "1140 V"
+    },
+    {
+     "key": "B",
+     "text": "506.66667 V"
+    },
+    {
+     "key": "C",
+     "text": "126.66667 V"
+    },
+    {
+     "key": "D",
+     "text": "380 V"
+    }
+   ],
+   "answer": "C",
+   "answerText": "126.66667 V",
+   "explanation": "U2=380×500/1500≈126.67V。"
+  },
+  {
+   "id": 211,
+   "type": "single",
+   "stem": "理想变压器N1=1000匝、N2=200匝，一次电流I1=2A，二次电流I2为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.4 A"
+    },
+    {
+     "key": "B",
+     "text": "2 A"
+    },
+    {
+     "key": "C",
+     "text": "10 A"
+    },
+    {
+     "key": "D",
+     "text": "12 A"
+    }
+   ],
+   "answer": "C",
+   "answerText": "10 A",
+   "explanation": "I2=I1×N1/N2=2×1000/200=10A。"
+  },
+  {
+   "id": 212,
+   "type": "single",
+   "stem": "理想变压器N1=800匝、N2=400匝，一次电流I1=4A，二次电流I2为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "8 A"
+    },
+    {
+     "key": "B",
+     "text": "2 A"
+    },
+    {
+     "key": "C",
+     "text": "4 A"
+    },
+    {
+     "key": "D",
+     "text": "12 A"
+    }
+   ],
+   "answer": "A",
+   "answerText": "8 A",
+   "explanation": "I2=4×800/400=8A。"
+  },
+  {
+   "id": 213,
+   "type": "single",
+   "stem": "理想变压器N1=1200匝、N2=300匝，一次电流I1=1A，二次电流I2为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.25 A"
+    },
+    {
+     "key": "B",
+     "text": "4 A"
+    },
+    {
+     "key": "C",
+     "text": "1 A"
+    },
+    {
+     "key": "D",
+     "text": "5 A"
+    }
+   ],
+   "answer": "B",
+   "answerText": "4 A",
+   "explanation": "I2=1×1200/300=4A。"
+  },
+  {
+   "id": 214,
+   "type": "single",
+   "stem": "理想变压器N1=600匝、N2=200匝，一次电流I1=3A，二次电流I2为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "1 A"
+    },
+    {
+     "key": "B",
+     "text": "9 A"
+    },
+    {
+     "key": "C",
+     "text": "3 A"
+    },
+    {
+     "key": "D",
+     "text": "12 A"
+    }
+   ],
+   "answer": "B",
+   "answerText": "9 A",
+   "explanation": "I2=3×600/200=9A。"
+  },
+  {
+   "id": 215,
+   "type": "single",
+   "stem": "理想变压器N1=1500匝、N2=500匝，一次电流I1=2A，二次电流I2为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "6 A"
+    },
+    {
+     "key": "B",
+     "text": "0.66667 A"
+    },
+    {
+     "key": "C",
+     "text": "2 A"
+    },
+    {
+     "key": "D",
+     "text": "8 A"
+    }
+   ],
+   "answer": "A",
+   "answerText": "6 A",
+   "explanation": "I2=2×1500/500=6A。"
+  },
+  {
+   "id": 216,
+   "type": "single",
+   "stem": "变压器某绕组电流I=10A、电阻R=0.5Ω，该绕组铜耗为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "50 W"
+    },
+    {
+     "key": "B",
+     "text": "5 W"
+    },
+    {
+     "key": "C",
+     "text": "200 W"
+    },
+    {
+     "key": "D",
+     "text": "25 W"
+    }
+   ],
+   "answer": "A",
+   "answerText": "50 W",
+   "explanation": "Pcu=I²R=10²×0.5=50W。"
+  },
+  {
+   "id": 217,
+   "type": "single",
+   "stem": "变压器某绕组电流I=20A、电阻R=0.25Ω，该绕组铜耗为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "5 W"
+    },
+    {
+     "key": "B",
+     "text": "1600 W"
+    },
+    {
+     "key": "C",
+     "text": "50 W"
+    },
+    {
+     "key": "D",
+     "text": "100 W"
+    }
+   ],
+   "answer": "D",
+   "answerText": "100 W",
+   "explanation": "Pcu=20²×0.25=100W。"
+  },
+  {
+   "id": 218,
+   "type": "single",
+   "stem": "变压器某绕组电流I=5A、电阻R=0.8Ω，该绕组铜耗为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "4 W"
+    },
+    {
+     "key": "B",
+     "text": "31.25 W"
+    },
+    {
+     "key": "C",
+     "text": "10 W"
+    },
+    {
+     "key": "D",
+     "text": "20 W"
+    }
+   ],
+   "answer": "D",
+   "answerText": "20 W",
+   "explanation": "Pcu=5²×0.8=20W。"
+  },
+  {
+   "id": 219,
+   "type": "single",
+   "stem": "变压器某绕组电流I=15A、电阻R=0.4Ω，该绕组铜耗为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "6 W"
+    },
+    {
+     "key": "B",
+     "text": "562.5 W"
+    },
+    {
+     "key": "C",
+     "text": "90 W"
+    },
+    {
+     "key": "D",
+     "text": "45 W"
+    }
+   ],
+   "answer": "C",
+   "answerText": "90 W",
+   "explanation": "Pcu=15²×0.4=90W。"
+  },
+  {
+   "id": 220,
+   "type": "single",
+   "stem": "变压器某绕组电流I=8A、电阻R=0.6Ω，该绕组铜耗为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "38.4 W"
+    },
+    {
+     "key": "B",
+     "text": "4.8 W"
+    },
+    {
+     "key": "C",
+     "text": "106.66667 W"
+    },
+    {
+     "key": "D",
+     "text": "19.2 W"
+    }
+   ],
+   "answer": "A",
+   "answerText": "38.4 W",
+   "explanation": "Pcu=8²×0.6=38.4W。"
+  },
+  {
+   "id": 221,
+   "type": "single",
+   "stem": "单相异步电动机定子单相绕组通入单相交流电时，气隙中形成的基本磁场是（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "恒定旋转磁场"
+    },
+    {
+     "key": "B",
+     "text": "脉动磁场"
+    },
+    {
+     "key": "C",
+     "text": "静止直流磁场"
+    },
+    {
+     "key": "D",
+     "text": "三相旋转磁场"
+    }
+   ],
+   "answer": "B",
+   "answerText": "脉动磁场",
+   "explanation": "单相绕组通入单相交流电，气隙中形成空间位置固定、大小和方向随时间变化的脉动磁场。"
+  },
+  {
+   "id": 222,
+   "type": "single",
+   "stem": "普通单相异步电动机不采取分相等措施时，通常不能自行起动，主要是因为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "转子电阻必然为零"
+    },
+    {
+     "key": "B",
+     "text": "脉动磁场不能直接产生有效起动转矩"
+    },
+    {
+     "key": "C",
+     "text": "电源频率过高"
+    },
+    {
+     "key": "D",
+     "text": "转子转速已超过同步转速"
+    }
+   ],
+   "answer": "B",
+   "answerText": "脉动磁场不能直接产生有效起动转矩",
+   "explanation": "脉动磁场可分解为两个转向相反的旋转磁场，合成起动转矩为零，不能自行起动。"
+  },
+  {
+   "id": 223,
+   "type": "single",
+   "stem": "单相异步电动机获得起动转矩的关键是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "使转子回路永久开路"
+    },
+    {
+     "key": "B",
+     "text": "将定子绕组短接"
+    },
+    {
+     "key": "C",
+     "text": "把交流电全部变为机械能"
+    },
+    {
+     "key": "D",
+     "text": "使气隙形成旋转磁场"
+    }
+   ],
+   "answer": "D",
+   "answerText": "使气隙形成旋转磁场",
+   "explanation": "单相异步电动机获得起动转矩的关键是设法使气隙中形成旋转磁场。"
+  },
+  {
+   "id": 224,
+   "type": "single",
+   "stem": "单相电容分相异步电动机中，电容器通常串接在（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "起动绕组回路"
+    },
+    {
+     "key": "B",
+     "text": "主绕组与转子之间"
+    },
+    {
+     "key": "C",
+     "text": "转子导条内部"
+    },
+    {
+     "key": "D",
+     "text": "机座接地回路"
+    }
+   ],
+   "answer": "A",
+   "answerText": "起动绕组回路",
+   "explanation": "电容分相电机中，电容器串接在起动绕组回路中。"
+  },
+  {
+   "id": 225,
+   "type": "single",
+   "stem": "单相电容分相起动中，电容器的主要作用是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "提高转子机械转速"
+    },
+    {
+     "key": "B",
+     "text": "使起动绕组电流产生相位差以形成旋转磁场"
+    },
+    {
+     "key": "C",
+     "text": "代替全部主绕组"
+    },
+    {
+     "key": "D",
+     "text": "将单相电直接变为直流电"
+    }
+   ],
+   "answer": "B",
+   "answerText": "使起动绕组电流产生相位差以形成旋转磁场",
+   "explanation": "电容器使起动绕组电流与主绕组电流产生相位差，从而形成旋转磁场。"
+  },
+  {
+   "id": 226,
+   "type": "single",
+   "stem": "单相电容起动异步电动机的主绕组在起动后通常（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "立即短接"
+    },
+    {
+     "key": "B",
+     "text": "与电源永久断开"
+    },
+    {
+     "key": "C",
+     "text": "改接转子回路"
+    },
+    {
+     "key": "D",
+     "text": "继续通电运行"
+    }
+   ],
+   "answer": "D",
+   "answerText": "继续通电运行",
+   "explanation": "电容起动电机起动后，主绕组仍继续通电运行。"
+  },
+  {
+   "id": 227,
+   "type": "single",
+   "stem": "单相电容起动异步电动机转速接近规定值后，起动绕组通常由（）断开。",
+   "options": [
+    {
+     "key": "A",
+     "text": "变频器"
+    },
+    {
+     "key": "B",
+     "text": "变压器分接开关"
+    },
+    {
+     "key": "C",
+     "text": "换向器"
+    },
+    {
+     "key": "D",
+     "text": "离心开关"
+    }
+   ],
+   "answer": "D",
+   "answerText": "离心开关",
+   "explanation": "转速接近规定值时，离心开关动作，将起动绕组从电源断开。"
+  },
+  {
+   "id": 228,
+   "type": "single",
+   "stem": "单相电容起动异步电动机的转子通常采用（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "直流换向转子"
+    },
+    {
+     "key": "B",
+     "text": "永磁同步转子"
+    },
+    {
+     "key": "C",
+     "text": "笼型转子"
+    },
+    {
+     "key": "D",
+     "text": "滑环直流转子"
+    }
+   ],
+   "answer": "C",
+   "answerText": "笼型转子",
+   "explanation": "单相异步电动机通常采用笼型转子，结构简单、坚固。"
+  },
+  {
+   "id": 229,
+   "type": "single",
+   "stem": "与不采取分相措施相比，电容分相起动能够（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "使转差率恒为零"
+    },
+    {
+     "key": "B",
+     "text": "改善起动性能"
+    },
+    {
+     "key": "C",
+     "text": "使电机无需交流电源"
+    },
+    {
+     "key": "D",
+     "text": "使转子转速高于同步转速"
+    }
+   ],
+   "answer": "B",
+   "answerText": "改善起动性能",
+   "explanation": "电容分相后产生旋转磁场，能够改善起动性能。"
+  },
+  {
+   "id": 230,
+   "type": "single",
+   "stem": "单相电容运行异步电动机正常运行时，电容器和辅助绕组通常（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "必须在起动后立即全部断开"
+    },
+    {
+     "key": "B",
+     "text": "继续接入工作"
+    },
+    {
+     "key": "C",
+     "text": "被短接"
+    },
+    {
+     "key": "D",
+     "text": "只与机座连接"
+    }
+   ],
+   "answer": "B",
+   "answerText": "继续接入工作",
+   "explanation": "电容运行电机正常运行时，电容器和辅助绕组继续接入工作。"
+  },
+  {
+   "id": 231,
+   "type": "single",
+   "stem": "需要改变单相电容分相异步电动机转向时，通常应按规定改变（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "转子导条数量"
+    },
+    {
+     "key": "B",
+     "text": "机座接地线颜色"
+    },
+    {
+     "key": "C",
+     "text": "电源插座位置且不改绕组接线"
+    },
+    {
+     "key": "D",
+     "text": "起动绕组或主绕组的接线关系"
+    }
+   ],
+   "answer": "D",
+   "answerText": "起动绕组或主绕组的接线关系",
+   "explanation": "改变单相电容分相电动机转向，应按规定改变起动绕组或主绕组的接线关系。"
+  },
+  {
+   "id": 232,
+   "type": "single",
+   "stem": "检修单相电机电容器前，正确的安全措施是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "带电直接短接电容两端"
+    },
+    {
+     "key": "B",
+     "text": "断电并按规定对电容器放电"
+    },
+    {
+     "key": "C",
+     "text": "用手触摸电容引线验电"
+    },
+    {
+     "key": "D",
+     "text": "保持电机运行再拆电容"
+    }
+   ],
+   "answer": "B",
+   "answerText": "断电并按规定对电容器放电",
+   "explanation": "检修前应断电并对电容器按规定放电，防止残余电荷伤人。"
+  },
+  {
+   "id": 233,
+   "type": "single",
+   "stem": "家用风扇等小型设备中，常见使用的电动机类型是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "单相异步电动机"
+    },
+    {
+     "key": "B",
+     "text": "三相同步发电机"
+    },
+    {
+     "key": "C",
+     "text": "直流复励发电机"
+    },
+    {
+     "key": "D",
+     "text": "大型绕线转子电动机"
+    }
+   ],
+   "answer": "A",
+   "answerText": "单相异步电动机",
+   "explanation": "家用风扇、洗衣机等小型设备常用单相异步电动机。"
+  },
+  {
+   "id": 234,
+   "type": "single",
+   "stem": "单相异步电动机直接由普通单相交流电源供电时，定子主磁场的轴线通常（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "始终以同步速度旋转"
+    },
+    {
+     "key": "B",
+     "text": "在空间上固定而大小和方向随时间变化"
+    },
+    {
+     "key": "C",
+     "text": "随转子机械转动"
+    },
+    {
+     "key": "D",
+     "text": "完全不存在"
+    }
+   ],
+   "answer": "B",
+   "answerText": "在空间上固定而大小和方向随时间变化",
+   "explanation": "单相交流电生磁场的轴线在空间固定，大小和方向随时间周期性变化。"
+  },
+  {
+   "id": 235,
+   "type": "single",
+   "stem": "罩极式单相异步电动机的主要特点是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "必须采用三相电源"
+    },
+    {
+     "key": "B",
+     "text": "结构简单、起动转矩较小"
+    },
+    {
+     "key": "C",
+     "text": "转速恒等于同步转速"
+    },
+    {
+     "key": "D",
+     "text": "需要电刷和换向器"
+    }
+   ],
+   "answer": "B",
+   "answerText": "结构简单、起动转矩较小",
+   "explanation": "罩极式单相异步电动机结构简单，但起动转矩较小。"
+  },
+  {
+   "id": 236,
+   "type": "single",
+   "stem": "同步电动机正常稳态运行时，转子转速（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "略低于同步转速"
+    },
+    {
+     "key": "B",
+     "text": "始终高于同步转速"
+    },
+    {
+     "key": "C",
+     "text": "与电源频率无关"
+    },
+    {
+     "key": "D",
+     "text": "等于旋转磁场同步转速"
+    }
+   ],
+   "answer": "D",
+   "answerText": "等于旋转磁场同步转速",
+   "explanation": "同步电动机正常稳态运行时，转子转速等于定子旋转磁场的同步转速。"
+  },
+  {
+   "id": 237,
+   "type": "single",
+   "stem": "同步电动机正常稳态运行时的转差率为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "1"
+    },
+    {
+     "key": "B",
+     "text": "0.05"
+    },
+    {
+     "key": "C",
+     "text": "0"
+    },
+    {
+     "key": "D",
+     "text": "大于1"
+    }
+   ],
+   "answer": "C",
+   "answerText": "0",
+   "explanation": "同步电动机转子转速与同步转速相等，所以转差率s=0。"
+  },
+  {
+   "id": 238,
+   "type": "single",
+   "stem": "同步电动机转子励磁绕组通常通入（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "直流电流"
+    },
+    {
+     "key": "B",
+     "text": "三相交流电流"
+    },
+    {
+     "key": "C",
+     "text": "单相脉动电流且无需控制"
+    },
+    {
+     "key": "D",
+     "text": "转子感应电流且不加励磁"
+    }
+   ],
+   "answer": "A",
+   "answerText": "直流电流",
+   "explanation": "同步电动机转子励磁绕组由直流电流励磁，形成固定磁极。"
+  },
+  {
+   "id": 239,
+   "type": "single",
+   "stem": "同步电动机能够同步运行，是因为转子磁极与定子旋转磁场之间（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "保持相对静止并相互锁定"
+    },
+    {
+     "key": "B",
+     "text": "始终存在很大相对滑动"
+    },
+    {
+     "key": "C",
+     "text": "完全没有电磁作用"
+    },
+    {
+     "key": "D",
+     "text": "通过电刷不断机械换向"
+    }
+   ],
+   "answer": "A",
+   "answerText": "保持相对静止并相互锁定",
+   "explanation": "同步运行时转子磁极与定子旋转磁场保持相对静止并相互锁定。"
+  },
+  {
+   "id": 240,
+   "type": "single",
+   "stem": "同步电动机正常运行时，转子导体是否需要依靠持续转差来产生工作转矩（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "必须转差率大于1"
+    },
+    {
+     "key": "B",
+     "text": "必须转差率等于1"
+    },
+    {
+     "key": "C",
+     "text": "不需要"
+    },
+    {
+     "key": "D",
+     "text": "只在额定负载时需要转差率为1"
+    }
+   ],
+   "answer": "C",
+   "answerText": "不需要",
+   "explanation": "同步电动机靠励磁磁极与旋转磁场的同步作用产生转矩，不需要持续转差。"
+  },
+  {
+   "id": 241,
+   "type": "single",
+   "stem": "在不过载的条件下，同步电动机负载变化时，其转速通常（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "随负载增大明显下降"
+    },
+    {
+     "key": "B",
+     "text": "保持同步转速不变"
+    },
+    {
+     "key": "C",
+     "text": "随负载增大明显上升"
+    },
+    {
+     "key": "D",
+     "text": "在零与同步转速之间随机变化"
+    }
+   ],
+   "answer": "B",
+   "answerText": "保持同步转速不变",
+   "explanation": "同步电动机在不过载时转速保持同步转速不变，不随负载变化。"
+  },
+  {
+   "id": 242,
+   "type": "single",
+   "stem": "同步电动机负载转矩过大、超过其最大同步转矩时，可能出现（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "自动升速"
+    },
+    {
+     "key": "B",
+     "text": "转差率恒为0.5"
+    },
+    {
+     "key": "C",
+     "text": "变成变压器"
+    },
+    {
+     "key": "D",
+     "text": "失步"
+    }
+   ],
+   "answer": "D",
+   "answerText": "失步",
+   "explanation": "负载转矩超过最大同步转矩时，转子失去同步，出现失步。"
+  },
+  {
+   "id": 243,
+   "type": "single",
+   "stem": "同步电动机与笼型异步电动机相比，其直接起动通常（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "较困难，需要专门起动措施"
+    },
+    {
+     "key": "B",
+     "text": "更简单且无需任何措施"
+    },
+    {
+     "key": "C",
+     "text": "只需对调两相即可自行完成"
+    },
+    {
+     "key": "D",
+     "text": "与直流电机完全相同"
+    }
+   ],
+   "answer": "A",
+   "answerText": "较困难，需要专门起动措施",
+   "explanation": "同步电动机直接起动时转矩不足且易振荡，起动较困难，需专门起动措施。"
+  },
+  {
+   "id": 244,
+   "type": "single",
+   "stem": "同步电动机常用的起动思路是先利用辅助或异步起动方式使转子（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "保持静止再加大负载"
+    },
+    {
+     "key": "B",
+     "text": "接近同步转速后再投入同步运行"
+    },
+    {
+     "key": "C",
+     "text": "高于同步转速数倍再断电"
+    },
+    {
+     "key": "D",
+     "text": "与定子磁场反向高速旋转"
+    }
+   ],
+   "answer": "B",
+   "answerText": "接近同步转速后再投入同步运行",
+   "explanation": "同步电动机常采用异步起动，使转子加速到接近同步转速后再投入励磁同步运行。"
+  },
+  {
+   "id": 245,
+   "type": "single",
+   "stem": "同步电动机相对异步电动机的一项突出优点是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "结构更简单"
+    },
+    {
+     "key": "B",
+     "text": "功率因数可以调节"
+    },
+    {
+     "key": "C",
+     "text": "起动更容易"
+    },
+    {
+     "key": "D",
+     "text": "转速随负载大幅变化"
+    }
+   ],
+   "answer": "B",
+   "answerText": "功率因数可以调节",
+   "explanation": "同步电动机可通过调节励磁电流调节功率因数，这是相对异步电动机的突出优点。"
+  },
+  {
+   "id": 246,
+   "type": "single",
+   "stem": "同步电动机过励运行时，通常可从电网吸收（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "滞后无功电流，呈感性"
+    },
+    {
+     "key": "B",
+     "text": "纯直流电流"
+    },
+    {
+     "key": "C",
+     "text": "零电流"
+    },
+    {
+     "key": "D",
+     "text": "超前无功电流，呈容性"
+    }
+   ],
+   "answer": "D",
+   "answerText": "超前无功电流，呈容性",
+   "explanation": "过励时同步电动机从电网吸收超前无功电流，呈容性。"
+  },
+  {
+   "id": 247,
+   "type": "single",
+   "stem": "同步电动机欠励运行时，通常表现为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "吸收超前无功电流，呈容性"
+    },
+    {
+     "key": "B",
+     "text": "功率因数必为1且不可改变"
+    },
+    {
+     "key": "C",
+     "text": "吸收滞后无功电流，呈感性"
+    },
+    {
+     "key": "D",
+     "text": "不再需要任何电流"
+    }
+   ],
+   "answer": "C",
+   "answerText": "吸收滞后无功电流，呈感性",
+   "explanation": "欠励时同步电动机从电网吸收滞后无功电流，呈感性。"
+  },
+  {
+   "id": 248,
+   "type": "single",
+   "stem": "同步电动机过励运行可用于（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "增大机械转差率"
+    },
+    {
+     "key": "B",
+     "text": "改善电网功率因数"
+    },
+    {
+     "key": "C",
+     "text": "替代变压器铁芯"
+    },
+    {
+     "key": "D",
+     "text": "实现转子串电阻起动"
+    }
+   ],
+   "answer": "B",
+   "answerText": "改善电网功率因数",
+   "explanation": "同步电动机过励运行可向电网提供感性无功，改善电网功率因数。"
+  },
+  {
+   "id": 249,
+   "type": "single",
+   "stem": "同步电动机与异步电动机相比，通常结构（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "更简单且没有励磁要求"
+    },
+    {
+     "key": "B",
+     "text": "较复杂并需要励磁系统"
+    },
+    {
+     "key": "C",
+     "text": "完全相同"
+    },
+    {
+     "key": "D",
+     "text": "只能采用笼型转子"
+    }
+   ],
+   "answer": "B",
+   "answerText": "较复杂并需要励磁系统",
+   "explanation": "同步电动机需要励磁系统和起动控制，结构通常比异步电动机复杂。"
+  },
+  {
+   "id": 250,
+   "type": "single",
+   "stem": "需要转速严格恒定且便于调节功率因数的大型设备，可优先考虑（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "同步电动机"
+    },
+    {
+     "key": "B",
+     "text": "普通单相异步电动机"
+    },
+    {
+     "key": "C",
+     "text": "串励直流电动机"
+    },
+    {
+     "key": "D",
+     "text": "罩极电动机"
+    }
+   ],
+   "answer": "A",
+   "answerText": "同步电动机",
+   "explanation": "需要转速严格恒定且可调节功率因数的设备，可优先考虑同步电动机。"
+  },
+  {
+   "id": 251,
+   "type": "single",
+   "stem": "同步电动机同步转速的计算式与三相异步电动机旋转磁场转速公式（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "完全不同且与频率无关"
+    },
+    {
+     "key": "B",
+     "text": "相同，均为n1=60p/f"
+    },
+    {
+     "key": "C",
+     "text": "相同，均为n1=60f/p"
+    },
+    {
+     "key": "D",
+     "text": "不同，同步电动机只能取1500r/min"
+    }
+   ],
+   "answer": "C",
+   "answerText": "相同，均为n1=60f/p",
+   "explanation": "同步电动机同步转速与异步电动机旋转磁场转速公式相同，均为n1=60f/p。"
+  },
+  {
+   "id": 252,
+   "type": "single",
+   "stem": "同步电动机电源频率升高且磁极对数不变时，其正常稳态转速将（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "降低"
+    },
+    {
+     "key": "B",
+     "text": "不变"
+    },
+    {
+     "key": "C",
+     "text": "升高"
+    },
+    {
+     "key": "D",
+     "text": "变为零"
+    }
+   ],
+   "answer": "C",
+   "answerText": "升高",
+   "explanation": "n1=60f/p，频率升高而p不变时同步转速升高。"
+  },
+  {
+   "id": 253,
+   "type": "single",
+   "stem": "同步电动机磁极对数增加且电源频率不变时，其正常稳态转速将（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "降低"
+    },
+    {
+     "key": "B",
+     "text": "升高"
+    },
+    {
+     "key": "C",
+     "text": "不变"
+    },
+    {
+     "key": "D",
+     "text": "变为负值"
+    }
+   ],
+   "answer": "A",
+   "answerText": "降低",
+   "explanation": "n1=60f/p，磁极对数p增加而f不变时同步转速降低。"
+  },
+  {
+   "id": 254,
+   "type": "single",
+   "stem": "同步电动机正常运行时，转子转向与定子旋转磁场方向（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "相同"
+    },
+    {
+     "key": "B",
+     "text": "相反"
+    },
+    {
+     "key": "C",
+     "text": "始终垂直"
+    },
+    {
+     "key": "D",
+     "text": "每秒自动反向一次"
+    }
+   ],
+   "answer": "A",
+   "answerText": "相同",
+   "explanation": "同步电动机转子转向与定子旋转磁场方向相同。"
+  },
+  {
+   "id": 255,
+   "type": "single",
+   "stem": "同步电动机投入运行前，应重点检查励磁系统和（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "转子转差率是否大于1"
+    },
+    {
+     "key": "B",
+     "text": "起动及同步投入控制是否正常"
+    },
+    {
+     "key": "C",
+     "text": "定子绕组是否全部短接"
+    },
+    {
+     "key": "D",
+     "text": "负载是否超过最大转矩数倍"
+    }
+   ],
+   "answer": "B",
+   "answerText": "起动及同步投入控制是否正常",
+   "explanation": "同步电动机投入运行前应重点检查励磁系统和起动、同步投入控制是否正常。"
+  },
+  {
+   "id": 256,
+   "type": "single",
+   "stem": "同步电动机电源频率f=50Hz、磁极对数p=2，其正常稳态转速为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "1500 r/min"
+    },
+    {
+     "key": "B",
+     "text": "1440 r/min"
+    },
+    {
+     "key": "C",
+     "text": "1560 r/min"
+    },
+    {
+     "key": "D",
+     "text": "2.4 r/min"
+    }
+   ],
+   "answer": "A",
+   "answerText": "1500 r/min",
+   "explanation": "n=60f/p=60×50/2=1500r/min。"
+  },
+  {
+   "id": 257,
+   "type": "single",
+   "stem": "同步电动机电源频率f=50Hz、磁极对数p=3，其正常稳态转速为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "960 r/min"
+    },
+    {
+     "key": "B",
+     "text": "1000 r/min"
+    },
+    {
+     "key": "C",
+     "text": "1040 r/min"
+    },
+    {
+     "key": "D",
+     "text": "3.6 r/min"
+    }
+   ],
+   "answer": "B",
+   "answerText": "1000 r/min",
+   "explanation": "n=60×50/3=1000r/min。"
+  },
+  {
+   "id": 258,
+   "type": "single",
+   "stem": "同步电动机电源频率f=50Hz、磁极对数p=1，其正常稳态转速为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "3000 r/min"
+    },
+    {
+     "key": "B",
+     "text": "2880 r/min"
+    },
+    {
+     "key": "C",
+     "text": "3120 r/min"
+    },
+    {
+     "key": "D",
+     "text": "1.2 r/min"
+    }
+   ],
+   "answer": "A",
+   "answerText": "3000 r/min",
+   "explanation": "n=60×50/1=3000r/min。"
+  },
+  {
+   "id": 259,
+   "type": "single",
+   "stem": "同步电动机电源频率f=60Hz、磁极对数p=2，其正常稳态转速为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "1728 r/min"
+    },
+    {
+     "key": "B",
+     "text": "1872 r/min"
+    },
+    {
+     "key": "C",
+     "text": "2 r/min"
+    },
+    {
+     "key": "D",
+     "text": "1800 r/min"
+    }
+   ],
+   "answer": "D",
+   "answerText": "1800 r/min",
+   "explanation": "n=60×60/2=1800r/min。"
+  },
+  {
+   "id": 260,
+   "type": "single",
+   "stem": "同步电动机电源频率f=50Hz、磁极对数p=4，其正常稳态转速为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "750 r/min"
+    },
+    {
+     "key": "B",
+     "text": "720 r/min"
+    },
+    {
+     "key": "C",
+     "text": "780 r/min"
+    },
+    {
+     "key": "D",
+     "text": "4.8 r/min"
+    }
+   ],
+   "answer": "A",
+   "answerText": "750 r/min",
+   "explanation": "n=60×50/4=750r/min。"
+  },
+  {
+   "id": 261,
+   "type": "single",
+   "stem": "电梯要求起动和制动平稳、平层准确时，优先采用的调速方案是（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "电枢串固定电阻调速"
+    },
+    {
+     "key": "B",
+     "text": "变频变压调速"
+    },
+    {
+     "key": "C",
+     "text": "单相直接起动"
+    },
+    {
+     "key": "D",
+     "text": "长期堵转控制"
+    }
+   ],
+   "answer": "B",
+   "answerText": "变频变压调速",
+   "explanation": "电梯要求起动制动平稳、平层准确，优先采用变频变压（VVVF）调速。"
+  },
+  {
+   "id": 262,
+   "type": "single",
+   "stem": "某绕线转子异步电动机要求起动转矩较大且起动电流受限，宜采用（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "转子串适当电阻起动"
+    },
+    {
+     "key": "B",
+     "text": "转子回路完全开路"
+    },
+    {
+     "key": "C",
+     "text": "定子降压至零"
+    },
+    {
+     "key": "D",
+     "text": "断开三相电源"
+    }
+   ],
+   "answer": "A",
+   "answerText": "转子串适当电阻起动",
+   "explanation": "绕线转子异步电动机转子串适当电阻起动，可增大起动转矩并限制起动电流。"
+  },
+  {
+   "id": 263,
+   "type": "single",
+   "stem": "三相异步电动机运行中电源电压明显降低，最先受到不利影响的是（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "磁极对数"
+    },
+    {
+     "key": "B",
+     "text": "电磁转矩和带载能力"
+    },
+    {
+     "key": "C",
+     "text": "机械轴承型号"
+    },
+    {
+     "key": "D",
+     "text": "电机铭牌额定频率"
+    }
+   ],
+   "answer": "B",
+   "answerText": "电磁转矩和带载能力",
+   "explanation": "异步电动机转矩与电压平方成正比，电压降低使电磁转矩和带载能力下降。"
+  },
+  {
+   "id": 264,
+   "type": "single",
+   "stem": "三相异步电动机负载突然增大时，较符合实际的运行变化是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "转速略降、转差率和电流增大"
+    },
+    {
+     "key": "B",
+     "text": "转速上升、转差率减小"
+    },
+    {
+     "key": "C",
+     "text": "转速严格不变、电流为零"
+    },
+    {
+     "key": "D",
+     "text": "立即同步运行"
+    }
+   ],
+   "answer": "A",
+   "answerText": "转速略降、转差率和电流增大",
+   "explanation": "负载突然增大时，转速略降，转差率增大，转子电流和定子电流增大。"
+  },
+  {
+   "id": 265,
+   "type": "single",
+   "stem": "升降设备下放重物且电机转速高于同步转速时，最可能出现（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "能耗制动"
+    },
+    {
+     "key": "B",
+     "text": "自由停车"
+    },
+    {
+     "key": "C",
+     "text": "再生制动"
+    },
+    {
+     "key": "D",
+     "text": "堵转起动"
+    }
+   ],
+   "answer": "C",
+   "answerText": "再生制动",
+   "explanation": "下放重物使转速高于同步转速，电机进入再生制动。"
+  },
+  {
+   "id": 266,
+   "type": "single",
+   "stem": "生产机械要求迅速停车且控制线路允许较大制动电流时，可采用（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "电源反接制动"
+    },
+    {
+     "key": "B",
+     "text": "弱磁升速"
+    },
+    {
+     "key": "C",
+     "text": "空载运行"
+    },
+    {
+     "key": "D",
+     "text": "变极升速"
+    }
+   ],
+   "answer": "A",
+   "answerText": "电源反接制动",
+   "explanation": "要求迅速停车且允许较大制动电流时，可采用电源反接制动。"
+  },
+  {
+   "id": 267,
+   "type": "single",
+   "stem": "直流电动机起动保护装置动作，若原因是直接起动电流过大，合理的改进是（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "取消励磁"
+    },
+    {
+     "key": "B",
+     "text": "减小全部保护定值并继续直接起动"
+    },
+    {
+     "key": "C",
+     "text": "采用降压或串电阻起动"
+    },
+    {
+     "key": "D",
+     "text": "短接电枢绕组"
+    }
+   ],
+   "answer": "C",
+   "answerText": "采用降压或串电阻起动",
+   "explanation": "直接起动电流过大时，应采用降压起动或电枢串电阻起动。"
+  },
+  {
+   "id": 268,
+   "type": "single",
+   "stem": "他励直流电动机需要反向运行，下列操作正确的是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "只对调电枢或励磁绕组之一的接线"
+    },
+    {
+     "key": "B",
+     "text": "同时对调电枢和励磁绕组接线"
+    },
+    {
+     "key": "C",
+     "text": "只增大电刷压力"
+    },
+    {
+     "key": "D",
+     "text": "只改变机座方向"
+    }
+   ],
+   "answer": "A",
+   "answerText": "只对调电枢或励磁绕组之一的接线",
+   "explanation": "他励直流电动机反转应单独对调电枢或励磁绕组之一的接线。"
+  },
+  {
+   "id": 269,
+   "type": "single",
+   "stem": "某设备需要直流电动机精确停车，采用能耗制动时还必须保证（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "励磁适当且电枢接入制动电阻"
+    },
+    {
+     "key": "B",
+     "text": "励磁完全断开"
+    },
+    {
+     "key": "C",
+     "text": "电枢继续接原电源"
+    },
+    {
+     "key": "D",
+     "text": "转子回路改接三相交流"
+    }
+   ],
+   "answer": "A",
+   "answerText": "励磁适当且电枢接入制动电阻",
+   "explanation": "直流电动机能耗制动停车时必须保持适当励磁，并将电枢接入制动电阻。"
+  },
+  {
+   "id": 270,
+   "type": "single",
+   "stem": "将普通双绕组变压器直接接入稳定直流电源，可能导致（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "无法按交流原理正常变压且可能过流发热"
+    },
+    {
+     "key": "B",
+     "text": "输出稳定升高电压"
+    },
+    {
+     "key": "C",
+     "text": "输出频率提高"
+    },
+    {
+     "key": "D",
+     "text": "自动产生旋转磁场"
+    }
+   ],
+   "answer": "A",
+   "answerText": "无法按交流原理正常变压且可能过流发热",
+   "explanation": "变压器接稳定直流电源时磁通不交变，绕组无感应电动势，可能过流发热。"
+  },
+  {
+   "id": 271,
+   "type": "single",
+   "stem": "检修变频器驱动的电动机前，首先应（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "立即带电测量绝缘"
+    },
+    {
+     "key": "B",
+     "text": "直接短接输出端"
+    },
+    {
+     "key": "C",
+     "text": "切断电源并按规定等待直流母线放电、验电"
+    },
+    {
+     "key": "D",
+     "text": "保持运行状态拆卸电机"
+    }
+   ],
+   "answer": "C",
+   "answerText": "切断电源并按规定等待直流母线放电、验电",
+   "explanation": "检修变频器驱动电动机前应切断电源，按规定等待直流母线放电并验电。"
+  },
+  {
+   "id": 272,
+   "type": "single",
+   "stem": "电动机铭牌额定电压与现场电源不匹配时，正确做法是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "直接通电试车"
+    },
+    {
+     "key": "B",
+     "text": "核对允许接法和电源条件后再接线"
+    },
+    {
+     "key": "C",
+     "text": "短接保护装置"
+    },
+    {
+     "key": "D",
+     "text": "任意改变绕组接线"
+    }
+   ],
+   "answer": "B",
+   "answerText": "核对允许接法和电源条件后再接线",
+   "explanation": "铭牌电压与电源不匹配时，应核对允许接法和电源条件后再正确接线。"
+  },
+  {
+   "id": 273,
+   "type": "single",
+   "stem": "电梯起动时若电源电压偏低且负载较大，最需要防止（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "起动转矩不足和电流异常"
+    },
+    {
+     "key": "B",
+     "text": "同步转速自动升高"
+    },
+    {
+     "key": "C",
+     "text": "磁极对数自动减少"
+    },
+    {
+     "key": "D",
+     "text": "变压器匝数自动改变"
+    }
+   ],
+   "answer": "A",
+   "answerText": "起动转矩不足和电流异常",
+   "explanation": "电源电压偏低且负载较大时，起动转矩不足且电流可能异常增大。"
+  },
+  {
+   "id": 274,
+   "type": "single",
+   "stem": "电动机过载保护的主要作用是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "提高电源频率"
+    },
+    {
+     "key": "B",
+     "text": "改变电动机相序"
+    },
+    {
+     "key": "C",
+     "text": "消除全部机械负载"
+    },
+    {
+     "key": "D",
+     "text": "防止持续过电流造成过热损坏"
+    }
+   ],
+   "answer": "D",
+   "answerText": "防止持续过电流造成过热损坏",
+   "explanation": "过载保护用于防止电动机长期过电流运行造成过热损坏。"
+  },
+  {
+   "id": 275,
+   "type": "single",
+   "stem": "笼型异步电动机与绕线转子异步电动机相比，日常维护通常（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "较简单"
+    },
+    {
+     "key": "B",
+     "text": "必须每天调整电刷"
+    },
+    {
+     "key": "C",
+     "text": "必须外接转子电阻"
+    },
+    {
+     "key": "D",
+     "text": "只能停电进行变频调速"
+    }
+   ],
+   "answer": "A",
+   "answerText": "较简单",
+   "explanation": "笼型转子无集电环、电刷和转子外接电阻，日常维护较简单。"
+  },
+  {
+   "id": 276,
+   "type": "single",
+   "stem": "单相风扇通电后有嗡声但不转动，手拨后能转动，较可能的故障部位是（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "起动电容或起动绕组回路"
+    },
+    {
+     "key": "B",
+     "text": "三相电源相序"
+    },
+    {
+     "key": "C",
+     "text": "直流励磁绕组"
+    },
+    {
+     "key": "D",
+     "text": "变压器分接开关"
+    }
+   ],
+   "answer": "A",
+   "answerText": "起动电容或起动绕组回路",
+   "explanation": "通电有嗡声不转、手拨能转，多因起动电容或起动绕组回路断路，无法形成起动转矩。"
+  },
+  {
+   "id": 277,
+   "type": "single",
+   "stem": "需要长期恒速运行并兼顾功率因数调节时，较合适的选择是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "串励直流电动机"
+    },
+    {
+     "key": "B",
+     "text": "同步电动机"
+    },
+    {
+     "key": "C",
+     "text": "罩极异步电动机"
+    },
+    {
+     "key": "D",
+     "text": "普通单相异步电动机"
+    }
+   ],
+   "answer": "B",
+   "answerText": "同步电动机",
+   "explanation": "同步电动机可长期恒速运行并调节励磁改变功率因数。"
+  },
+  {
+   "id": 278,
+   "type": "single",
+   "stem": "异步电动机采用变频调速时，为避免低频下磁路饱和，应合理控制（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "电刷压力"
+    },
+    {
+     "key": "B",
+     "text": "换向片数"
+    },
+    {
+     "key": "C",
+     "text": "机座接地电阻"
+    },
+    {
+     "key": "D",
+     "text": "电压与频率之比"
+    }
+   ],
+   "answer": "D",
+   "answerText": "电压与频率之比",
+   "explanation": "变频调速时应合理控制电压与频率之比U/f，以避免低频时磁路饱和。"
+  },
+  {
+   "id": 279,
+   "type": "single",
+   "stem": "变压器运行中发现绕组电流增大，在其他条件相同时，其铜耗将（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "按电流平方关系减小"
+    },
+    {
+     "key": "B",
+     "text": "始终不变"
+    },
+    {
+     "key": "C",
+     "text": "按电流平方关系增大"
+    },
+    {
+     "key": "D",
+     "text": "变为零"
+    }
+   ],
+   "answer": "C",
+   "answerText": "按电流平方关系增大",
+   "explanation": "铜耗Pcu=I²R，电流增大时按电流平方关系增大。"
+  },
+  {
+   "id": 280,
+   "type": "single",
+   "stem": "电动机及拖动系统选型时，首先应明确（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "负载转矩、转速、工作制和运行环境等要求"
+    },
+    {
+     "key": "B",
+     "text": "机座颜色和铭牌字体"
+    },
+    {
+     "key": "C",
+     "text": "接线盒美观程度"
+    },
+    {
+     "key": "D",
+     "text": "设备摆放方向"
+    }
+   ],
+   "answer": "A",
+   "answerText": "负载转矩、转速、工作制和运行环境等要求",
+   "explanation": "选择电动机及拖动系统时，首先应明确负载转矩、转速、工作制和运行环境等要求。"
+  },
+  {
+   "id": 281,
+   "type": "single",
+   "stem": "他励直流电动机U=110V、Ia=20A、Ra=0.5Ω、n=1000r/min，其电磁转矩约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "21.01 N·m"
+    },
+    {
+     "key": "B",
+     "text": "1.91 N·m"
+    },
+    {
+     "key": "C",
+     "text": "9.55 N·m"
+    },
+    {
+     "key": "D",
+     "text": "19.1 N·m"
+    }
+   ],
+   "answer": "D",
+   "answerText": "19.1 N·m",
+   "explanation": "Ea=110-20×0.5=100V，Pem=100×20=2000W，T=9.55×2000/1000=19.1N·m。"
+  },
+  {
+   "id": 282,
+   "type": "single",
+   "stem": "他励直流电动机U=220V、Ia=20A、Ra=0.5Ω、n=1000r/min，其电磁转矩约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "42.02 N·m"
+    },
+    {
+     "key": "B",
+     "text": "1.91 N·m"
+    },
+    {
+     "key": "C",
+     "text": "40.11 N·m"
+    },
+    {
+     "key": "D",
+     "text": "20.055 N·m"
+    }
+   ],
+   "answer": "C",
+   "answerText": "40.11 N·m",
+   "explanation": "Ea=220-20×0.5=210V，Pem=210×20=4200W，T=9.55×4200/1000=40.11N·m。"
+  },
+  {
+   "id": 283,
+   "type": "single",
+   "stem": "他励直流电动机U=110V、Ia=10A、Ra=1Ω、n=1000r/min，其电磁转矩约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "10.505 N·m"
+    },
+    {
+     "key": "B",
+     "text": "0.955 N·m"
+    },
+    {
+     "key": "C",
+     "text": "9.55 N·m"
+    },
+    {
+     "key": "D",
+     "text": "4.775 N·m"
+    }
+   ],
+   "answer": "C",
+   "answerText": "9.55 N·m",
+   "explanation": "Ea=110-10×1=100V，Pem=100×10=1000W，T=9.55×1000/1000=9.55N·m。"
+  },
+  {
+   "id": 284,
+   "type": "single",
+   "stem": "他励直流电动机U=220V、Ia=40A、Ra=0.25Ω、n=1200r/min，其电磁转矩约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "70.03333 N·m"
+    },
+    {
+     "key": "B",
+     "text": "66.85 N·m"
+    },
+    {
+     "key": "C",
+     "text": "3.18333 N·m"
+    },
+    {
+     "key": "D",
+     "text": "33.425 N·m"
+    }
+   ],
+   "answer": "B",
+   "answerText": "66.85 N·m",
+   "explanation": "Ea=220-40×0.25=210V，Pem=210×40=8400W，T=9.55×8400/1200=66.85N·m。"
+  },
+  {
+   "id": 285,
+   "type": "single",
+   "stem": "他励直流电动机U=120V、Ia=20A、Ra=0.5Ω、n=1000r/min，其电磁转矩约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "22.92 N·m"
+    },
+    {
+     "key": "B",
+     "text": "21.01 N·m"
+    },
+    {
+     "key": "C",
+     "text": "1.91 N·m"
+    },
+    {
+     "key": "D",
+     "text": "10.505 N·m"
+    }
+   ],
+   "answer": "B",
+   "answerText": "21.01 N·m",
+   "explanation": "Ea=120-20×0.5=110V，Pem=110×20=2200W，T=9.55×2200/1000=21.01N·m。"
+  },
+  {
+   "id": 286,
+   "type": "single",
+   "stem": "某异步电动机f=50Hz、p=2、实际转速n=1440r/min，其转差率约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.04"
+    },
+    {
+     "key": "B",
+     "text": "0.96"
+    },
+    {
+     "key": "C",
+     "text": "1.04"
+    },
+    {
+     "key": "D",
+     "text": "0.04167"
+    }
+   ],
+   "answer": "A",
+   "answerText": "0.04",
+   "explanation": "n1=60×50/2=1500r/min，s=(1500-1440)/1500=0.04。"
+  },
+  {
+   "id": 287,
+   "type": "single",
+   "stem": "某异步电动机f=50Hz、p=3、实际转速n=950r/min，其转差率约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.95"
+    },
+    {
+     "key": "B",
+     "text": "1.05"
+    },
+    {
+     "key": "C",
+     "text": "0.05263"
+    },
+    {
+     "key": "D",
+     "text": "0.05"
+    }
+   ],
+   "answer": "D",
+   "answerText": "0.05",
+   "explanation": "n1=60×50/3=1000r/min，s=(1000-950)/1000=0.05。"
+  },
+  {
+   "id": 288,
+   "type": "single",
+   "stem": "某异步电动机f=50Hz、p=1、实际转速n=2940r/min，其转差率约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.98"
+    },
+    {
+     "key": "B",
+     "text": "0.02"
+    },
+    {
+     "key": "C",
+     "text": "1.02"
+    },
+    {
+     "key": "D",
+     "text": "0.02041"
+    }
+   ],
+   "answer": "B",
+   "answerText": "0.02",
+   "explanation": "n1=60×50/1=3000r/min，s=(3000-2940)/3000=0.02。"
+  },
+  {
+   "id": 289,
+   "type": "single",
+   "stem": "某异步电动机f=60Hz、p=2、实际转速n=1760r/min，其转差率约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.02222"
+    },
+    {
+     "key": "B",
+     "text": "0.97778"
+    },
+    {
+     "key": "C",
+     "text": "1.02222"
+    },
+    {
+     "key": "D",
+     "text": "0.02273"
+    }
+   ],
+   "answer": "A",
+   "answerText": "0.02222",
+   "explanation": "n1=60×60/2=1800r/min，s=(1800-1760)/1800≈0.02222。"
+  },
+  {
+   "id": 290,
+   "type": "single",
+   "stem": "某异步电动机f=50Hz、p=4、实际转速n=720r/min，其转差率约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.04"
+    },
+    {
+     "key": "B",
+     "text": "0.96"
+    },
+    {
+     "key": "C",
+     "text": "1.04"
+    },
+    {
+     "key": "D",
+     "text": "0.04167"
+    }
+   ],
+   "answer": "A",
+   "answerText": "0.04",
+   "explanation": "n1=60×50/4=750r/min，s=(750-720)/750=0.04。"
+  },
+  {
+   "id": 291,
+   "type": "single",
+   "stem": "理想变压器U1=220V、U2=110V、二次电流I2=4A，忽略损耗时一次电流为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "8 A"
+    },
+    {
+     "key": "B",
+     "text": "4 A"
+    },
+    {
+     "key": "C",
+     "text": "1 A"
+    },
+    {
+     "key": "D",
+     "text": "2 A"
+    }
+   ],
+   "answer": "D",
+   "answerText": "2 A",
+   "explanation": "忽略损耗时P1=P2，U1I1=U2I2，I1=U2I2/U1=110×4/220=2A。"
+  },
+  {
+   "id": 292,
+   "type": "single",
+   "stem": "理想变压器U1=380V、U2=220V、二次电流I2=2A，忽略损耗时一次电流为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "3.45455 A"
+    },
+    {
+     "key": "B",
+     "text": "2 A"
+    },
+    {
+     "key": "C",
+     "text": "0.57895 A"
+    },
+    {
+     "key": "D",
+     "text": "1.15789 A"
+    }
+   ],
+   "answer": "D",
+   "answerText": "1.15789 A",
+   "explanation": "I1=220×2/380≈1.15789A。"
+  },
+  {
+   "id": 293,
+   "type": "single",
+   "stem": "理想变压器U1=220V、U2=55V、二次电流I2=8A，忽略损耗时一次电流为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "32 A"
+    },
+    {
+     "key": "B",
+     "text": "8 A"
+    },
+    {
+     "key": "C",
+     "text": "1 A"
+    },
+    {
+     "key": "D",
+     "text": "2 A"
+    }
+   ],
+   "answer": "D",
+   "answerText": "2 A",
+   "explanation": "I1=55×8/220=2A。"
+  },
+  {
+   "id": 294,
+   "type": "single",
+   "stem": "理想变压器U1=400V、U2=200V、二次电流I2=3A，忽略损耗时一次电流为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "1.5 A"
+    },
+    {
+     "key": "B",
+     "text": "6 A"
+    },
+    {
+     "key": "C",
+     "text": "3 A"
+    },
+    {
+     "key": "D",
+     "text": "0.75 A"
+    }
+   ],
+   "answer": "A",
+   "answerText": "1.5 A",
+   "explanation": "I1=200×3/400=1.5A。"
+  },
+  {
+   "id": 295,
+   "type": "single",
+   "stem": "理想变压器U1=110V、U2=55V、二次电流I2=5A，忽略损耗时一次电流为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "10 A"
+    },
+    {
+     "key": "B",
+     "text": "5 A"
+    },
+    {
+     "key": "C",
+     "text": "2.5 A"
+    },
+    {
+     "key": "D",
+     "text": "1.25 A"
+    }
+   ],
+   "answer": "C",
+   "answerText": "2.5 A",
+   "explanation": "I1=55×5/110=2.5A。"
+  },
+  {
+   "id": 296,
+   "type": "single",
+   "stem": "某异步电动机全压起动转矩为90N·m，自耦变压器抽头电压比k=0.8，忽略其他因素时减压起动转矩约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "72 N·m"
+    },
+    {
+     "key": "B",
+     "text": "162 N·m"
+    },
+    {
+     "key": "C",
+     "text": "57.6 N·m"
+    },
+    {
+     "key": "D",
+     "text": "90 N·m"
+    }
+   ],
+   "answer": "C",
+   "answerText": "57.6 N·m",
+   "explanation": "自耦减压起动转矩Tst′=k²Tst=0.8²×90=57.6N·m。"
+  },
+  {
+   "id": 297,
+   "type": "single",
+   "stem": "某异步电动机全压起动转矩为120N·m，自耦变压器抽头电压比k=0.6，忽略其他因素时减压起动转矩约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "43.2 N·m"
+    },
+    {
+     "key": "B",
+     "text": "72 N·m"
+    },
+    {
+     "key": "C",
+     "text": "192 N·m"
+    },
+    {
+     "key": "D",
+     "text": "120 N·m"
+    }
+   ],
+   "answer": "A",
+   "answerText": "43.2 N·m",
+   "explanation": "Tst′=0.6²×120=43.2N·m。"
+  },
+  {
+   "id": 298,
+   "type": "single",
+   "stem": "某异步电动机全压起动转矩为80N·m，自耦变压器抽头电压比k=0.5，忽略其他因素时减压起动转矩约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "40 N·m"
+    },
+    {
+     "key": "B",
+     "text": "120 N·m"
+    },
+    {
+     "key": "C",
+     "text": "20 N·m"
+    },
+    {
+     "key": "D",
+     "text": "80 N·m"
+    }
+   ],
+   "answer": "C",
+   "answerText": "20 N·m",
+   "explanation": "Tst′=0.5²×80=20N·m。"
+  },
+  {
+   "id": 299,
+   "type": "single",
+   "stem": "某异步电动机全压起动转矩为150N·m，自耦变压器抽头电压比k=0.7，忽略其他因素时减压起动转矩约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "105 N·m"
+    },
+    {
+     "key": "B",
+     "text": "255 N·m"
+    },
+    {
+     "key": "C",
+     "text": "150 N·m"
+    },
+    {
+     "key": "D",
+     "text": "73.5 N·m"
+    }
+   ],
+   "answer": "D",
+   "answerText": "73.5 N·m",
+   "explanation": "Tst′=0.7²×150=73.5N·m。"
+  },
+  {
+   "id": 300,
+   "type": "single",
+   "stem": "某异步电动机全压起动转矩为60N·m，自耦变压器抽头电压比k=0.65，忽略其他因素时减压起动转矩约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "25.35 N·m"
+    },
+    {
+     "key": "B",
+     "text": "39 N·m"
+    },
+    {
+     "key": "C",
+     "text": "99 N·m"
+    },
+    {
+     "key": "D",
+     "text": "60 N·m"
+    }
+   ],
+   "answer": "A",
+   "answerText": "25.35 N·m",
+   "explanation": "Tst′=0.65²×60=25.35N·m。"
+  },
+  {
+   "id": 301,
+   "type": "single",
+   "stem": "直流电动机能耗制动时，系统储存的动能主要消耗在（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "电网变压器上"
+    },
+    {
+     "key": "B",
+     "text": "电枢回路电阻上"
+    },
+    {
+     "key": "C",
+     "text": "主磁极铁芯中"
+    },
+    {
+     "key": "D",
+     "text": "电源电容器中"
+    }
+   ],
+   "answer": "B",
+   "answerText": "电枢回路电阻上",
+   "explanation": "直流电动机能耗制动时，系统动能主要消耗在电枢回路的电阻上。"
+  },
+  {
+   "id": 302,
+   "type": "single",
+   "stem": "直流电动机能耗制动时，电磁转矩与转速方向（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "相同"
+    },
+    {
+     "key": "B",
+     "text": "始终垂直"
+    },
+    {
+     "key": "C",
+     "text": "没有关系"
+    },
+    {
+     "key": "D",
+     "text": "相反"
+    }
+   ],
+   "answer": "D",
+   "answerText": "相反",
+   "explanation": "能耗制动时电磁转矩为制动转矩，与转速方向相反。"
+  },
+  {
+   "id": 303,
+   "type": "single",
+   "stem": "直流电动机再生制动时，电枢反电动势与电源电压的关系通常满足（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "Ea=0"
+    },
+    {
+     "key": "B",
+     "text": "Ea>U"
+    },
+    {
+     "key": "C",
+     "text": "Ea<U"
+    },
+    {
+     "key": "D",
+     "text": "Ea始终为负"
+    }
+   ],
+   "answer": "B",
+   "answerText": "Ea>U",
+   "explanation": "再生制动时电枢反电动势大于电源电压，即Ea>U，电流反向回馈电源。"
+  },
+  {
+   "id": 304,
+   "type": "single",
+   "stem": "直流电动机再生制动的能量流向是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "全部消耗在制动电阻上"
+    },
+    {
+     "key": "B",
+     "text": "由电源输入电动机并全部转化为铜耗"
+    },
+    {
+     "key": "C",
+     "text": "由电动机侧回馈电源"
+    },
+    {
+     "key": "D",
+     "text": "只储存在励磁绕组中"
+    }
+   ],
+   "answer": "C",
+   "answerText": "由电动机侧回馈电源",
+   "explanation": "再生制动时电机作发电机运行，能量由电动机侧回馈电源。"
+  },
+  {
+   "id": 305,
+   "type": "single",
+   "stem": "直流电动机电源反接制动时，为了实现制动，需要改变（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "励磁绕组匝数而保持电枢电源"
+    },
+    {
+     "key": "B",
+     "text": "电刷材质"
+    },
+    {
+     "key": "C",
+     "text": "电枢电源极性而保持励磁方向"
+    },
+    {
+     "key": "D",
+     "text": "机座接线方式"
+    }
+   ],
+   "answer": "C",
+   "answerText": "电枢电源极性而保持励磁方向",
+   "explanation": "电源反接制动应改变电枢电源极性而保持励磁方向不变。"
+  },
+  {
+   "id": 306,
+   "type": "single",
+   "stem": "直流电动机电源反接制动时，电枢回路通常应串入较大电阻，目的是（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "增大电源频率"
+    },
+    {
+     "key": "B",
+     "text": "使励磁电流为零"
+    },
+    {
+     "key": "C",
+     "text": "提高空载转速"
+    },
+    {
+     "key": "D",
+     "text": "限制制动电流"
+    }
+   ],
+   "answer": "D",
+   "answerText": "限制制动电流",
+   "explanation": "反接制动时电枢电流很大，串入较大电阻是为了限制制动电流。"
+  },
+  {
+   "id": 307,
+   "type": "single",
+   "stem": "直流电动机电源反接制动在转速接近零时应及时（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "切断电源，防止反向起动"
+    },
+    {
+     "key": "B",
+     "text": "继续加强反接电压"
+    },
+    {
+     "key": "C",
+     "text": "断开全部制动控制"
+    },
+    {
+     "key": "D",
+     "text": "短接制动电阻"
+    }
+   ],
+   "answer": "A",
+   "answerText": "切断电源，防止反向起动",
+   "explanation": "转速接近零时应及时切断电源，防止电动机反向起动。"
+  },
+  {
+   "id": 308,
+   "type": "single",
+   "stem": "直流电动机在电动运行与制动运行状态下，电磁转矩与转速的方向关系分别是（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "相反、相同"
+    },
+    {
+     "key": "B",
+     "text": "相同、相同"
+    },
+    {
+     "key": "C",
+     "text": "相反、相反"
+    },
+    {
+     "key": "D",
+     "text": "相同、相反"
+    }
+   ],
+   "answer": "D",
+   "answerText": "相同、相反",
+   "explanation": "电动运行时电磁转矩与转速同向；制动运行时电磁转矩与转速反向。"
+  },
+  {
+   "id": 309,
+   "type": "single",
+   "stem": "与能耗制动相比，再生制动的突出特点是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "必须在电枢中串入最大电阻"
+    },
+    {
+     "key": "B",
+     "text": "只能用于起动瞬间"
+    },
+    {
+     "key": "C",
+     "text": "能够向电源回馈能量"
+    },
+    {
+     "key": "D",
+     "text": "不需要励磁磁场"
+    }
+   ],
+   "answer": "C",
+   "answerText": "能够向电源回馈能量",
+   "explanation": "再生制动能够将拖动系统的机械能转化为电能回馈电源。"
+  },
+  {
+   "id": 310,
+   "type": "single",
+   "stem": "直流电动机制动电阻选择过小，最可能导致（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "制动电流过大"
+    },
+    {
+     "key": "B",
+     "text": "制动电流必然为零"
+    },
+    {
+     "key": "C",
+     "text": "励磁磁通消失"
+    },
+    {
+     "key": "D",
+     "text": "电源频率升高"
+    }
+   ],
+   "answer": "A",
+   "answerText": "制动电流过大",
+   "explanation": "制动电阻过小会使制动电流过大，可能损坏电枢绕组或换向器。"
+  },
+  {
+   "id": 311,
+   "type": "single",
+   "stem": "直流电动机转速接近零时，能耗制动转矩通常会（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "无限增大"
+    },
+    {
+     "key": "B",
+     "text": "保持最大且与转速无关"
+    },
+    {
+     "key": "C",
+     "text": "变为电动转矩"
+    },
+    {
+     "key": "D",
+     "text": "明显减小"
+    }
+   ],
+   "answer": "D",
+   "answerText": "明显减小",
+   "explanation": "能耗制动转矩随转速降低而减小，转速接近零时制动转矩明显减小。"
+  },
+  {
+   "id": 312,
+   "type": "single",
+   "stem": "直流电动机需要快速停车且允许较大制动电流时，可优先考虑（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "电源反接制动"
+    },
+    {
+     "key": "B",
+     "text": "自由停车"
+    },
+    {
+     "key": "C",
+     "text": "弱磁升速"
+    },
+    {
+     "key": "D",
+     "text": "空载运行"
+    }
+   ],
+   "answer": "A",
+   "answerText": "电源反接制动",
+   "explanation": "需要快速停车且允许较大制动电流时，可优先采用电源反接制动。"
+  },
+  {
+   "id": 313,
+   "type": "single",
+   "stem": "直流电动机需要精确停车且避免反转时，制动控制应重点检测（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "转速是否接近零"
+    },
+    {
+     "key": "B",
+     "text": "机座颜色"
+    },
+    {
+     "key": "C",
+     "text": "换向片数量"
+    },
+    {
+     "key": "D",
+     "text": "电刷弹簧长度"
+    }
+   ],
+   "answer": "A",
+   "answerText": "转速是否接近零",
+   "explanation": "精确停车并避免反转，应重点检测转速是否接近零，及时切断制动电源。"
+  },
+  {
+   "id": 314,
+   "type": "single",
+   "stem": "他励直流电动机调压调速时，保持磁通额定值的主要目的是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "使电枢电阻为零"
+    },
+    {
+     "key": "B",
+     "text": "使转速无限升高"
+    },
+    {
+     "key": "C",
+     "text": "取消换向过程"
+    },
+    {
+     "key": "D",
+     "text": "充分利用电动机转矩能力"
+    }
+   ],
+   "answer": "D",
+   "answerText": "充分利用电动机转矩能力",
+   "explanation": "调压调速保持额定磁通，可充分利用电动机的转矩能力。"
+  },
+  {
+   "id": 315,
+   "type": "single",
+   "stem": "直流电动机起动电阻在正常运行后仍全部保留在电枢回路中，会导致（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "转速升高且效率提高"
+    },
+    {
+     "key": "B",
+     "text": "励磁电流自动为零"
+    },
+    {
+     "key": "C",
+     "text": "电源电压自动升高"
+    },
+    {
+     "key": "D",
+     "text": "转速降低且电阻发热损耗增大"
+    }
+   ],
+   "answer": "D",
+   "answerText": "转速降低且电阻发热损耗增大",
+   "explanation": "起动电阻全部保留会使电枢回路电阻增大，转速降低、电阻发热损耗增大。"
+  },
+  {
+   "id": 316,
+   "type": "single",
+   "stem": "他励直流电动机U=110V，允许起动电流为20A，电枢电阻Ra=5Ω，起动时应串入的最小附加电阻约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "10.5 Ω"
+    },
+    {
+     "key": "B",
+     "text": "5.5 Ω"
+    },
+    {
+     "key": "C",
+     "text": "0.5 Ω"
+    },
+    {
+     "key": "D",
+     "text": "5 Ω"
+    }
+   ],
+   "answer": "C",
+   "answerText": "0.5 Ω",
+   "explanation": "起动时总电阻至少为U/I=110/20=5.5Ω，应串入5.5-5=0.5Ω。"
+  },
+  {
+   "id": 317,
+   "type": "single",
+   "stem": "他励直流电动机U=220V，允许起动电流为40A，电枢电阻Ra=5Ω，起动时应串入的最小附加电阻约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.5 Ω"
+    },
+    {
+     "key": "B",
+     "text": "10.5 Ω"
+    },
+    {
+     "key": "C",
+     "text": "5.5 Ω"
+    },
+    {
+     "key": "D",
+     "text": "5 Ω"
+    }
+   ],
+   "answer": "A",
+   "answerText": "0.5 Ω",
+   "explanation": "总电阻至少为220/40=5.5Ω，应串入5.5-5=0.5Ω。"
+  },
+  {
+   "id": 318,
+   "type": "single",
+   "stem": "他励直流电动机U=110V，允许起动电流为10A，电枢电阻Ra=10Ω，起动时应串入的最小附加电阻约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "1 Ω"
+    },
+    {
+     "key": "B",
+     "text": "21 Ω"
+    },
+    {
+     "key": "C",
+     "text": "11 Ω"
+    },
+    {
+     "key": "D",
+     "text": "10 Ω"
+    }
+   ],
+   "answer": "A",
+   "answerText": "1 Ω",
+   "explanation": "总电阻至少为110/10=11Ω，应串入11-10=1Ω。"
+  },
+  {
+   "id": 319,
+   "type": "single",
+   "stem": "他励直流电动机U=220V，允许起动电流为20A，电枢电阻Ra=10Ω，起动时应串入的最小附加电阻约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "21 Ω"
+    },
+    {
+     "key": "B",
+     "text": "11 Ω"
+    },
+    {
+     "key": "C",
+     "text": "10 Ω"
+    },
+    {
+     "key": "D",
+     "text": "1 Ω"
+    }
+   ],
+   "answer": "D",
+   "answerText": "1 Ω",
+   "explanation": "总电阻至少为220/20=11Ω，应串入11-10=1Ω。"
+  },
+  {
+   "id": 320,
+   "type": "single",
+   "stem": "他励直流电动机U=120V，允许起动电流为20A，电枢电阻Ra=5Ω，起动时应串入的最小附加电阻约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "11 Ω"
+    },
+    {
+     "key": "B",
+     "text": "6 Ω"
+    },
+    {
+     "key": "C",
+     "text": "5 Ω"
+    },
+    {
+     "key": "D",
+     "text": "1 Ω"
+    }
+   ],
+   "answer": "D",
+   "answerText": "1 Ω",
+   "explanation": "总电阻至少为120/20=6Ω，应串入6-5=1Ω。"
+  },
+  {
+   "id": 321,
+   "type": "single",
+   "stem": "三相异步电动机定子的主要作用是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "输出机械转矩"
+    },
+    {
+     "key": "B",
+     "text": "通入三相电流并建立旋转磁场"
+    },
+    {
+     "key": "C",
+     "text": "实现机械换向"
+    },
+    {
+     "key": "D",
+     "text": "储存动能"
+    }
+   ],
+   "answer": "B",
+   "answerText": "通入三相电流并建立旋转磁场",
+   "explanation": "三相异步电动机定子通入三相电流，建立旋转磁场，通过电磁感应驱动转子。"
+  },
+  {
+   "id": 322,
+   "type": "single",
+   "stem": "三相异步电动机定子铁芯采用硅钢片叠压的主要目的是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "增大转差率"
+    },
+    {
+     "key": "B",
+     "text": "提高转子电阻"
+    },
+    {
+     "key": "C",
+     "text": "减小涡流损耗"
+    },
+    {
+     "key": "D",
+     "text": "降低电源频率"
+    }
+   ],
+   "answer": "C",
+   "answerText": "减小涡流损耗",
+   "explanation": "定子铁芯采用硅钢片叠压，主要是为了减小涡流损耗。"
+  },
+  {
+   "id": 323,
+   "type": "single",
+   "stem": "三相异步电动机笼型转子的导条与端环构成（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "直流励磁回路"
+    },
+    {
+     "key": "B",
+     "text": "闭合导电回路"
+    },
+    {
+     "key": "C",
+     "text": "单相开路绕组"
+    },
+    {
+     "key": "D",
+     "text": "机械制动回路"
+    }
+   ],
+   "answer": "B",
+   "answerText": "闭合导电回路",
+   "explanation": "笼型转子导条两端由端环短接，构成闭合导电回路。"
+  },
+  {
+   "id": 324,
+   "type": "single",
+   "stem": "与绕线转子异步电动机相比，笼型异步电动机的突出优点是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "转子回路便于外接电阻"
+    },
+    {
+     "key": "B",
+     "text": "转速始终等于同步转速"
+    },
+    {
+     "key": "C",
+     "text": "结构简单、坚固、维护方便"
+    },
+    {
+     "key": "D",
+     "text": "不需要电源即可运行"
+    }
+   ],
+   "answer": "C",
+   "answerText": "结构简单、坚固、维护方便",
+   "explanation": "笼型异步电动机转子无电刷、集电环，结构简单、坚固、维护方便。"
+  },
+  {
+   "id": 325,
+   "type": "single",
+   "stem": "绕线转子异步电动机的三相转子绕组通常接成（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "星形"
+    },
+    {
+     "key": "B",
+     "text": "开口三角形"
+    },
+    {
+     "key": "C",
+     "text": "串联直流"
+    },
+    {
+     "key": "D",
+     "text": "单相半波"
+    }
+   ],
+   "answer": "A",
+   "answerText": "星形",
+   "explanation": "绕线转子异步电动机的三相转子绕组通常接成星形。"
+  },
+  {
+   "id": 326,
+   "type": "single",
+   "stem": "绕线转子异步电动机转子绕组与外接电阻之间的连接部件是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "换向器和换向极"
+    },
+    {
+     "key": "B",
+     "text": "集电环和电刷"
+    },
+    {
+     "key": "C",
+     "text": "离心开关和电容"
+    },
+    {
+     "key": "D",
+     "text": "机座和端盖"
+    }
+   ],
+   "answer": "B",
+   "answerText": "集电环和电刷",
+   "explanation": "绕线转子通过集电环和电刷与外接起动电阻或调速电阻连接。"
+  },
+  {
+   "id": 327,
+   "type": "single",
+   "stem": "三相异步电动机的气隙通常较小，主要目的是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "增大转差率"
+    },
+    {
+     "key": "B",
+     "text": "使转子不能转动"
+    },
+    {
+     "key": "C",
+     "text": "减小励磁电流并改善电磁性能"
+    },
+    {
+     "key": "D",
+     "text": "提高机械噪声"
+    }
+   ],
+   "answer": "C",
+   "answerText": "减小励磁电流并改善电磁性能",
+   "explanation": "气隙较小可减小磁路磁阻，从而减小励磁电流并改善电磁性能。"
+  },
+  {
+   "id": 328,
+   "type": "single",
+   "stem": "三相对称定子绕组在空间上通常互差（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "120°电角度"
+    },
+    {
+     "key": "B",
+     "text": "60°电角度"
+    },
+    {
+     "key": "C",
+     "text": "90°机械角度且永远不变"
+    },
+    {
+     "key": "D",
+     "text": "180°电角度"
+    }
+   ],
+   "answer": "A",
+   "answerText": "120°电角度",
+   "explanation": "三相对称定子绕组在空间上互差120°电角度。"
+  },
+  {
+   "id": 329,
+   "type": "single",
+   "stem": "三相对称电流在时间上通常互差（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "120°"
+    },
+    {
+     "key": "B",
+     "text": "30°"
+    },
+    {
+     "key": "C",
+     "text": "60°"
+    },
+    {
+     "key": "D",
+     "text": "180°"
+    }
+   ],
+   "answer": "A",
+   "answerText": "120°",
+   "explanation": "三相对称电流在时间上互差120°。"
+  },
+  {
+   "id": 330,
+   "type": "single",
+   "stem": "三相对称绕组通入三相对称电流后，在气隙中形成（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "恒定不动的磁场"
+    },
+    {
+     "key": "B",
+     "text": "单一方向的静电场"
+    },
+    {
+     "key": "C",
+     "text": "旋转磁场"
+    },
+    {
+     "key": "D",
+     "text": "只存在转子的永磁磁场"
+    }
+   ],
+   "answer": "C",
+   "answerText": "旋转磁场",
+   "explanation": "三相对称绕组通入三相对称电流，在气隙中形成旋转磁场。"
+  },
+  {
+   "id": 331,
+   "type": "single",
+   "stem": "三相异步电动机旋转磁场的转向取决于（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "负载大小"
+    },
+    {
+     "key": "B",
+     "text": "转子导条数量"
+    },
+    {
+     "key": "C",
+     "text": "机座材料"
+    },
+    {
+     "key": "D",
+     "text": "三相电源相序"
+    }
+   ],
+   "answer": "D",
+   "answerText": "三相电源相序",
+   "explanation": "旋转磁场的转向取决于三相电源的相序。"
+  },
+  {
+   "id": 332,
+   "type": "single",
+   "stem": "要改变三相异步电动机的旋转方向，通常应（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "同时对调三相电源进线"
+    },
+    {
+     "key": "B",
+     "text": "只改变负载大小"
+    },
+    {
+     "key": "C",
+     "text": "对调任意两相电源进线"
+    },
+    {
+     "key": "D",
+     "text": "只改变机座接地点"
+    }
+   ],
+   "answer": "C",
+   "answerText": "对调任意两相电源进线",
+   "explanation": "对调任意两相电源进线即可改变相序，使电动机反转。"
+  },
+  {
+   "id": 333,
+   "type": "single",
+   "stem": "三相异步电动机旋转磁场的同步转速n1的计算式为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "n1=60p/f1"
+    },
+    {
+     "key": "B",
+     "text": "n1=60f1/p"
+    },
+    {
+     "key": "C",
+     "text": "n1=f1/(60p)"
+    },
+    {
+     "key": "D",
+     "text": "n1=120pf1"
+    }
+   ],
+   "answer": "B",
+   "answerText": "n1=60f1/p",
+   "explanation": "三相异步电动机旋转磁场同步转速n1=60f1/p。"
+  },
+  {
+   "id": 334,
+   "type": "single",
+   "stem": "在同步转速公式n1=60f1/p中，p表示（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "磁极总数"
+    },
+    {
+     "key": "B",
+     "text": "电动机额定功率"
+    },
+    {
+     "key": "C",
+     "text": "磁极对数"
+    },
+    {
+     "key": "D",
+     "text": "转子相数"
+    }
+   ],
+   "answer": "C",
+   "answerText": "磁极对数",
+   "explanation": "公式n1=60f1/p中，p表示磁极对数。"
+  },
+  {
+   "id": 335,
+   "type": "single",
+   "stem": "电源频率不变时，增加异步电动机磁极对数，同步转速将（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "升高"
+    },
+    {
+     "key": "B",
+     "text": "降低"
+    },
+    {
+     "key": "C",
+     "text": "不变"
+    },
+    {
+     "key": "D",
+     "text": "变为零"
+    }
+   ],
+   "answer": "B",
+   "answerText": "降低",
+   "explanation": "n1=60f1/p，频率不变时增加磁极对数p，同步转速降低。"
+  },
+  {
+   "id": 336,
+   "type": "single",
+   "stem": "磁极对数不变时，提高电源频率，异步电动机同步转速将（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "降低"
+    },
+    {
+     "key": "B",
+     "text": "不变"
+    },
+    {
+     "key": "C",
+     "text": "升高"
+    },
+    {
+     "key": "D",
+     "text": "变为负值"
+    }
+   ],
+   "answer": "C",
+   "answerText": "升高",
+   "explanation": "n1=60f1/p，磁极对数不变时提高频率f1，同步转速升高。"
+  },
+  {
+   "id": 337,
+   "type": "single",
+   "stem": "三相异步电动机正常电动运行时，转子转速与同步转速的关系通常是（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "始终高于同步转速"
+    },
+    {
+     "key": "B",
+     "text": "略低于同步转速"
+    },
+    {
+     "key": "C",
+     "text": "严格等于同步转速"
+    },
+    {
+     "key": "D",
+     "text": "始终等于零"
+    }
+   ],
+   "answer": "B",
+   "answerText": "略低于同步转速",
+   "explanation": "正常电动运行时转子转速略低于同步转速，才能产生感应电流和转矩。"
+  },
+  {
+   "id": 338,
+   "type": "single",
+   "stem": "三相异步电动机空载运行时，转子转速通常（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "等于零"
+    },
+    {
+     "key": "B",
+     "text": "高于同步转速很多"
+    },
+    {
+     "key": "C",
+     "text": "等于起动转速的一半"
+    },
+    {
+     "key": "D",
+     "text": "接近同步转速"
+    }
+   ],
+   "answer": "D",
+   "answerText": "接近同步转速",
+   "explanation": "空载时转差率很小，转子转速接近同步转速。"
+  },
+  {
+   "id": 339,
+   "type": "single",
+   "stem": "异步电动机之所以称为\"异步\"，是因为正常电动运行时（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "三相电流完全不同步"
+    },
+    {
+     "key": "B",
+     "text": "定转子绕组没有电磁联系"
+    },
+    {
+     "key": "C",
+     "text": "转子转速与旋转磁场同步转速不相等"
+    },
+    {
+     "key": "D",
+     "text": "转子转速永远为零"
+    }
+   ],
+   "answer": "C",
+   "answerText": "转子转速与旋转磁场同步转速不相等",
+   "explanation": "正常电动运行时转子转速与旋转磁场同步转速不相等，故称异步。"
+  },
+  {
+   "id": 340,
+   "type": "single",
+   "stem": "三相异步电动机转子能够产生感应电流的前提是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "转子转速严格等于同步转速"
+    },
+    {
+     "key": "B",
+     "text": "定子绕组不通电"
+    },
+    {
+     "key": "C",
+     "text": "转子回路完全开路"
+    },
+    {
+     "key": "D",
+     "text": "转子导体与旋转磁场之间存在相对运动"
+    }
+   ],
+   "answer": "D",
+   "answerText": "转子导体与旋转磁场之间存在相对运动",
+   "explanation": "转子导体与旋转磁场之间存在相对运动，才会切割磁力线产生感应电流。"
+  },
+  {
+   "id": 341,
+   "type": "single",
+   "stem": "三相异步电动机定、转子之间的能量传递主要依靠（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "机械齿轮啮合"
+    },
+    {
+     "key": "B",
+     "text": "电刷直接接触"
+    },
+    {
+     "key": "C",
+     "text": "液压传动"
+    },
+    {
+     "key": "D",
+     "text": "电磁感应"
+    }
+   ],
+   "answer": "D",
+   "answerText": "电磁感应",
+   "explanation": "三相异步电动机定、转子之间没有电的直接连接，依靠电磁感应传递能量。"
+  },
+  {
+   "id": 342,
+   "type": "single",
+   "stem": "三相异步电动机转子铁芯采用闭合磁路结构，主要为了（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "增大转轴电阻"
+    },
+    {
+     "key": "B",
+     "text": "改变电源相序"
+    },
+    {
+     "key": "C",
+     "text": "储存三相电能"
+    },
+    {
+     "key": "D",
+     "text": "为主磁通提供低磁阻通路"
+    }
+   ],
+   "answer": "D",
+   "answerText": "为主磁通提供低磁阻通路",
+   "explanation": "转子铁芯采用闭合磁路结构，为主磁通提供低磁阻通路。"
+  },
+  {
+   "id": 343,
+   "type": "single",
+   "stem": "三相异步电动机机座和端盖的主要作用是（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "产生转差率"
+    },
+    {
+     "key": "B",
+     "text": "固定、支撑和保护电机各部件"
+    },
+    {
+     "key": "C",
+     "text": "实现变频调速"
+    },
+    {
+     "key": "D",
+     "text": "代替定子绕组"
+    }
+   ],
+   "answer": "B",
+   "answerText": "固定、支撑和保护电机各部件",
+   "explanation": "机座和端盖用于固定、支撑和保护电机各部件。"
+  },
+  {
+   "id": 344,
+   "type": "single",
+   "stem": "三相异步电动机铭牌标注\"△/Y\"时，主要说明电动机（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "转子必须为绕线转子"
+    },
+    {
+     "key": "B",
+     "text": "定子绕组可采用三角形或星形连接"
+    },
+    {
+     "key": "C",
+     "text": "只能单相运行"
+    },
+    {
+     "key": "D",
+     "text": "转速可以任意改变"
+    }
+   ],
+   "answer": "B",
+   "answerText": "定子绕组可采用三角形或星形连接",
+   "explanation": "铭牌标注“△/Y”表示定子绕组可采用三角形或星形两种接法。"
+  },
+  {
+   "id": 345,
+   "type": "single",
+   "stem": "安装或检修三相异步电动机后，点动试车的目的之一是检查（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "铁耗是否为零"
+    },
+    {
+     "key": "B",
+     "text": "转向是否正确"
+    },
+    {
+     "key": "C",
+     "text": "转差率是否等于1"
+    },
+    {
+     "key": "D",
+     "text": "转子电阻是否开路"
+    }
+   ],
+   "answer": "B",
+   "answerText": "转向是否正确",
+   "explanation": "点动试车可检查电动机转向是否正确，以及有无异常声响和振动。"
+  },
+  {
+   "id": 346,
+   "type": "single",
+   "stem": "三相异步电动机电源频率f=50Hz、磁极对数p=2，其同步转速为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "2.4 r/min"
+    },
+    {
+     "key": "B",
+     "text": "750 r/min"
+    },
+    {
+     "key": "C",
+     "text": "1500 r/min"
+    },
+    {
+     "key": "D",
+     "text": "3000 r/min"
+    }
+   ],
+   "answer": "C",
+   "answerText": "1500 r/min",
+   "explanation": "n1=60×50/2=1500r/min。"
+  },
+  {
+   "id": 347,
+   "type": "single",
+   "stem": "三相异步电动机电源频率f=50Hz、磁极对数p=3，其同步转速为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "3.6 r/min"
+    },
+    {
+     "key": "B",
+     "text": "500 r/min"
+    },
+    {
+     "key": "C",
+     "text": "2000 r/min"
+    },
+    {
+     "key": "D",
+     "text": "1000 r/min"
+    }
+   ],
+   "answer": "D",
+   "answerText": "1000 r/min",
+   "explanation": "n1=60×50/3=1000r/min。"
+  },
+  {
+   "id": 348,
+   "type": "single",
+   "stem": "三相异步电动机电源频率f=50Hz、磁极对数p=1，其同步转速为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "1.2 r/min"
+    },
+    {
+     "key": "B",
+     "text": "3000 r/min"
+    },
+    {
+     "key": "C",
+     "text": "1500 r/min"
+    },
+    {
+     "key": "D",
+     "text": "6000 r/min"
+    }
+   ],
+   "answer": "B",
+   "answerText": "3000 r/min",
+   "explanation": "n1=60×50/1=3000r/min。"
+  },
+  {
+   "id": 349,
+   "type": "single",
+   "stem": "三相异步电动机电源频率f=50Hz、磁极对数p=4，其同步转速为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "4.8 r/min"
+    },
+    {
+     "key": "B",
+     "text": "375 r/min"
+    },
+    {
+     "key": "C",
+     "text": "1500 r/min"
+    },
+    {
+     "key": "D",
+     "text": "750 r/min"
+    }
+   ],
+   "answer": "D",
+   "answerText": "750 r/min",
+   "explanation": "n1=60×50/4=750r/min。"
+  },
+  {
+   "id": 350,
+   "type": "single",
+   "stem": "三相异步电动机电源频率f=60Hz、磁极对数p=2，其同步转速为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "2 r/min"
+    },
+    {
+     "key": "B",
+     "text": "900 r/min"
+    },
+    {
+     "key": "C",
+     "text": "1800 r/min"
+    },
+    {
+     "key": "D",
+     "text": "3600 r/min"
+    }
+   ],
+   "answer": "C",
+   "answerText": "1800 r/min",
+   "explanation": "n1=60×60/2=1800r/min。"
+  },
+  {
+   "id": 351,
+   "type": "single",
+   "stem": "三相异步电动机电源频率f=60Hz、磁极对数p=3，其同步转速为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "3 r/min"
+    },
+    {
+     "key": "B",
+     "text": "1200 r/min"
+    },
+    {
+     "key": "C",
+     "text": "600 r/min"
+    },
+    {
+     "key": "D",
+     "text": "2400 r/min"
+    }
+   ],
+   "answer": "B",
+   "answerText": "1200 r/min",
+   "explanation": "n1=60×60/3=1200r/min。"
+  },
+  {
+   "id": 352,
+   "type": "single",
+   "stem": "三相异步电动机电源频率f=50Hz、磁极对数p=5，其同步转速为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "6 r/min"
+    },
+    {
+     "key": "B",
+     "text": "300 r/min"
+    },
+    {
+     "key": "C",
+     "text": "600 r/min"
+    },
+    {
+     "key": "D",
+     "text": "1200 r/min"
+    }
+   ],
+   "answer": "C",
+   "answerText": "600 r/min",
+   "explanation": "n1=60×50/5=600r/min。"
+  },
+  {
+   "id": 353,
+   "type": "single",
+   "stem": "三相异步电动机电源频率f=60Hz、磁极对数p=1，其同步转速为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "3600 r/min"
+    },
+    {
+     "key": "B",
+     "text": "1 r/min"
+    },
+    {
+     "key": "C",
+     "text": "1800 r/min"
+    },
+    {
+     "key": "D",
+     "text": "7200 r/min"
+    }
+   ],
+   "answer": "A",
+   "answerText": "3600 r/min",
+   "explanation": "n1=60×60/1=3600r/min。"
+  },
+  {
+   "id": 354,
+   "type": "single",
+   "stem": "三相异步电动机电源频率f=50Hz、磁极对数p=6，其同步转速为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "500 r/min"
+    },
+    {
+     "key": "B",
+     "text": "7.2 r/min"
+    },
+    {
+     "key": "C",
+     "text": "250 r/min"
+    },
+    {
+     "key": "D",
+     "text": "1000 r/min"
+    }
+   ],
+   "answer": "C",
+   "answerText": "250 r/min",
+   "explanation": "n1=60×50/6=250r/min。"
+  },
+  {
+   "id": 355,
+   "type": "single",
+   "stem": "三相异步电动机电源频率f=60Hz、磁极对数p=4，其同步转速为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "4 r/min"
+    },
+    {
+     "key": "B",
+     "text": "450 r/min"
+    },
+    {
+     "key": "C",
+     "text": "1800 r/min"
+    },
+    {
+     "key": "D",
+     "text": "900 r/min"
+    }
+   ],
+   "answer": "D",
+   "answerText": "900 r/min",
+   "explanation": "n1=60×60/4=900r/min。"
+  },
+  {
+   "id": 356,
+   "type": "single",
+   "stem": "三相异步电动机电源频率f=40Hz、磁极对数p=2，其同步转速为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "3 r/min"
+    },
+    {
+     "key": "B",
+     "text": "1200 r/min"
+    },
+    {
+     "key": "C",
+     "text": "600 r/min"
+    },
+    {
+     "key": "D",
+     "text": "2400 r/min"
+    }
+   ],
+   "answer": "B",
+   "answerText": "1200 r/min",
+   "explanation": "n1=60×40/2=1200r/min。"
+  },
+  {
+   "id": 357,
+   "type": "single",
+   "stem": "三相异步电动机电源频率f=40Hz、磁极对数p=3，其同步转速为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "4.5 r/min"
+    },
+    {
+     "key": "B",
+     "text": "400 r/min"
+    },
+    {
+     "key": "C",
+     "text": "1600 r/min"
+    },
+    {
+     "key": "D",
+     "text": "800 r/min"
+    }
+   ],
+   "answer": "D",
+   "answerText": "800 r/min",
+   "explanation": "n1=60×40/3=800r/min。"
+  },
+  {
+   "id": 358,
+   "type": "single",
+   "stem": "三相异步电动机电源频率f=25Hz、磁极对数p=2，其同步转速为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "4.8 r/min"
+    },
+    {
+     "key": "B",
+     "text": "750 r/min"
+    },
+    {
+     "key": "C",
+     "text": "375 r/min"
+    },
+    {
+     "key": "D",
+     "text": "1500 r/min"
+    }
+   ],
+   "answer": "B",
+   "answerText": "750 r/min",
+   "explanation": "n1=60×25/2=750r/min。"
+  },
+  {
+   "id": 359,
+   "type": "single",
+   "stem": "三相异步电动机电源频率f=60Hz、磁极对数p=5，其同步转速为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "720 r/min"
+    },
+    {
+     "key": "B",
+     "text": "5 r/min"
+    },
+    {
+     "key": "C",
+     "text": "360 r/min"
+    },
+    {
+     "key": "D",
+     "text": "1440 r/min"
+    }
+   ],
+   "answer": "A",
+   "answerText": "720 r/min",
+   "explanation": "n1=60×60/5=720r/min。"
+  },
+  {
+   "id": 360,
+   "type": "single",
+   "stem": "三相异步电动机电源频率f=50Hz、磁极对数p=10，其同步转速为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "12 r/min"
+    },
+    {
+     "key": "B",
+     "text": "300 r/min"
+    },
+    {
+     "key": "C",
+     "text": "150 r/min"
+    },
+    {
+     "key": "D",
+     "text": "600 r/min"
+    }
+   ],
+   "answer": "B",
+   "answerText": "300 r/min",
+   "explanation": "n1=60×50/10=300r/min。"
+  },
+  {
+   "id": 361,
+   "type": "single",
+   "stem": "三相异步电动机转差率s的定义式为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "s=(n1−n)/n1"
+    },
+    {
+     "key": "B",
+     "text": "s=(n−n1)/n1"
+    },
+    {
+     "key": "C",
+     "text": "s=n/n1"
+    },
+    {
+     "key": "D",
+     "text": "s=n1/n"
+    }
+   ],
+   "answer": "A",
+   "answerText": "s=(n1−n)/n1",
+   "explanation": "转差率定义式为s=(n1-n)/n1，其中n1为同步转速，n为转子转速。"
+  },
+  {
+   "id": 362,
+   "type": "single",
+   "stem": "三相异步电动机起动瞬间，转子转速n=0，此时转差率s等于（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "0"
+    },
+    {
+     "key": "B",
+     "text": "1"
+    },
+    {
+     "key": "C",
+     "text": "−1"
+    },
+    {
+     "key": "D",
+     "text": "无穷大"
+    }
+   ],
+   "answer": "B",
+   "answerText": "1",
+   "explanation": "起动瞬间n=0，s=(n1-0)/n1=1。"
+  },
+  {
+   "id": 363,
+   "type": "single",
+   "stem": "若三相异步电动机转子转速等于同步转速，则转差率为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "1"
+    },
+    {
+     "key": "B",
+     "text": "0"
+    },
+    {
+     "key": "C",
+     "text": "−1"
+    },
+    {
+     "key": "D",
+     "text": "大于1"
+    }
+   ],
+   "answer": "B",
+   "answerText": "0",
+   "explanation": "转子转速等于同步转速时n=n1，s=0。"
+  },
+  {
+   "id": 364,
+   "type": "single",
+   "stem": "三相异步电动机正常电动运行时，转差率通常处于（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "0<s<1"
+    },
+    {
+     "key": "B",
+     "text": "s<0"
+    },
+    {
+     "key": "C",
+     "text": "s>1"
+    },
+    {
+     "key": "D",
+     "text": "s=0且长期不变"
+    }
+   ],
+   "answer": "A",
+   "answerText": "0<s<1",
+   "explanation": "正常电动运行时0<n<n1，因此0<s<1。"
+  },
+  {
+   "id": 365,
+   "type": "single",
+   "stem": "三相异步电动机再生制动运行时，转差率通常为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "s<0"
+    },
+    {
+     "key": "B",
+     "text": "0"
+    },
+    {
+     "key": "C",
+     "text": "s=1"
+    },
+    {
+     "key": "D",
+     "text": "s>1"
+    }
+   ],
+   "answer": "A",
+   "answerText": "s<0",
+   "explanation": "再生制动时n>n1，转差率s<0。"
+  },
+  {
+   "id": 366,
+   "type": "single",
+   "stem": "三相异步电动机电源反接制动时，转差率通常为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "s<0"
+    },
+    {
+     "key": "B",
+     "text": "s=0"
+    },
+    {
+     "key": "C",
+     "text": "0<s<1"
+    },
+    {
+     "key": "D",
+     "text": "s>1"
+    }
+   ],
+   "answer": "D",
+   "answerText": "s>1",
+   "explanation": "电源反接制动时旋转磁场反向且n与n1方向相反，s>1。"
+  },
+  {
+   "id": 367,
+   "type": "single",
+   "stem": "三相异步电动机负载增大时，其转差率通常（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "减小"
+    },
+    {
+     "key": "B",
+     "text": "不变"
+    },
+    {
+     "key": "C",
+     "text": "增大"
+    },
+    {
+     "key": "D",
+     "text": "立即变为负值"
+    }
+   ],
+   "answer": "C",
+   "answerText": "增大",
+   "explanation": "负载增大时电磁转矩需增大，稳定区内转差率随之增大。"
+  },
+  {
+   "id": 368,
+   "type": "single",
+   "stem": "三相异步电动机负载增大时，转子转速通常（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "略有上升"
+    },
+    {
+     "key": "B",
+     "text": "略有下降"
+    },
+    {
+     "key": "C",
+     "text": "严格不变"
+    },
+    {
+     "key": "D",
+     "text": "立即超过同步转速"
+    }
+   ],
+   "answer": "B",
+   "answerText": "略有下降",
+   "explanation": "负载增大时转差率增大，转子转速比空载时略有下降。"
+  },
+  {
+   "id": 369,
+   "type": "single",
+   "stem": "三相异步电动机负载增大时，为维持转矩平衡，转子电流通常（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "减小"
+    },
+    {
+     "key": "B",
+     "text": "为零"
+    },
+    {
+     "key": "C",
+     "text": "增大"
+    },
+    {
+     "key": "D",
+     "text": "先变为直流再为零"
+    }
+   ],
+   "answer": "C",
+   "answerText": "增大",
+   "explanation": "负载增大需要更大电磁转矩，转子电流相应增大。"
+  },
+  {
+   "id": 370,
+   "type": "single",
+   "stem": "异步电动机转子电流频率f2与定子电流频率f1的关系为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "f2=f1/s"
+    },
+    {
+     "key": "B",
+     "text": "f2=(1−s)f1"
+    },
+    {
+     "key": "C",
+     "text": "f2=sf1"
+    },
+    {
+     "key": "D",
+     "text": "f2=f1+s"
+    }
+   ],
+   "answer": "C",
+   "answerText": "f2=sf1",
+   "explanation": "转子电流频率与转差率成正比，f2=sf1。"
+  },
+  {
+   "id": 371,
+   "type": "single",
+   "stem": "三相异步电动机在同步转速下运行时，转子感应电动势和电流理论上为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "最大值"
+    },
+    {
+     "key": "B",
+     "text": "与起动时相同"
+    },
+    {
+     "key": "C",
+     "text": "与电源电压完全相同"
+    },
+    {
+     "key": "D",
+     "text": "零"
+    }
+   ],
+   "answer": "D",
+   "answerText": "零",
+   "explanation": "同步转速时转差率为零，转子与旋转磁场无相对运动，感应电动势和电流理论上为零。"
+  },
+  {
+   "id": 372,
+   "type": "single",
+   "stem": "三相异步电动机输入功率P1=3U1I1cosφ适用于（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "任何单相故障状态"
+    },
+    {
+     "key": "B",
+     "text": "三相对称运行且U1、I1为相电压和相电流"
+    },
+    {
+     "key": "C",
+     "text": "转子回路直流电阻测量"
+    },
+    {
+     "key": "D",
+     "text": "只计算机械输出功率"
+    }
+   ],
+   "answer": "B",
+   "answerText": "三相对称运行且U1、I1为相电压和相电流",
+   "explanation": "P1=3U1I1cosφ适用于三相对称运行，且U1、I1取相电压和相电流。"
+  },
+  {
+   "id": 373,
+   "type": "single",
+   "stem": "三相异步电动机电磁功率可由输入功率扣除定子铜耗和（ ）得到。",
+   "options": [
+    {
+     "key": "A",
+     "text": "定子铁耗"
+    },
+    {
+     "key": "B",
+     "text": "机械输出功率"
+    },
+    {
+     "key": "C",
+     "text": "转子外接电阻"
+    },
+    {
+     "key": "D",
+     "text": "电源频率"
+    }
+   ],
+   "answer": "A",
+   "answerText": "定子铁耗",
+   "explanation": "电磁功率Pem=P1-pCu1-pFe，即输入功率扣除定子铜耗和定子铁耗。"
+  },
+  {
+   "id": 374,
+   "type": "single",
+   "stem": "三相异步电动机过载能力λm通常定义为（ ）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "TN/Tmax"
+    },
+    {
+     "key": "B",
+     "text": "Tmax/TN"
+    },
+    {
+     "key": "C",
+     "text": "nN/n1"
+    },
+    {
+     "key": "D",
+     "text": "sN/sm"
+    }
+   ],
+   "answer": "B",
+   "answerText": "Tmax/TN",
+   "explanation": "过载能力λm=Tmax/TN，即最大转矩与额定转矩之比。"
+  },
+  {
+   "id": 375,
+   "type": "single",
+   "stem": "三相异步电动机的额定输出转矩与额定输出功率和（ ）有关。",
+   "options": [
+    {
+     "key": "A",
+     "text": "定子相数"
+    },
+    {
+     "key": "B",
+     "text": "电源相序"
+    },
+    {
+     "key": "C",
+     "text": "额定转速"
+    },
+    {
+     "key": "D",
+     "text": "机座长度"
+    }
+   ],
+   "answer": "C",
+   "answerText": "额定转速",
+   "explanation": "额定输出转矩T=9.55PN/nN，与额定功率和额定转速有关。"
+  },
+  {
+   "id": 376,
+   "type": "single",
+   "stem": "三相异步电动机同步转速n1=1500r/min、转子转速n=1440r/min，其转差率为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.96"
+    },
+    {
+     "key": "B",
+     "text": "0.04"
+    },
+    {
+     "key": "C",
+     "text": "0.04167"
+    },
+    {
+     "key": "D",
+     "text": "1.04167"
+    }
+   ],
+   "answer": "B",
+   "answerText": "0.04",
+   "explanation": "s=(1500-1440)/1500=0.04。"
+  },
+  {
+   "id": 377,
+   "type": "single",
+   "stem": "三相异步电动机同步转速n1=1000r/min、转子转速n=950r/min，其转差率为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.05"
+    },
+    {
+     "key": "B",
+     "text": "0.95"
+    },
+    {
+     "key": "C",
+     "text": "0.05263"
+    },
+    {
+     "key": "D",
+     "text": "1.05263"
+    }
+   ],
+   "answer": "A",
+   "answerText": "0.05",
+   "explanation": "s=(1000-950)/1000=0.05。"
+  },
+  {
+   "id": 378,
+   "type": "single",
+   "stem": "三相异步电动机同步转速n1=1500r/min、转子转速n=1470r/min，其转差率为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.98"
+    },
+    {
+     "key": "B",
+     "text": "0.02041"
+    },
+    {
+     "key": "C",
+     "text": "1.02041"
+    },
+    {
+     "key": "D",
+     "text": "0.02"
+    }
+   ],
+   "answer": "D",
+   "answerText": "0.02",
+   "explanation": "s=(1500-1470)/1500=0.02。"
+  },
+  {
+   "id": 379,
+   "type": "single",
+   "stem": "三相异步电动机同步转速n1=3000r/min、转子转速n=2940r/min，其转差率为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.02"
+    },
+    {
+     "key": "B",
+     "text": "0.98"
+    },
+    {
+     "key": "C",
+     "text": "0.02041"
+    },
+    {
+     "key": "D",
+     "text": "1.02041"
+    }
+   ],
+   "answer": "A",
+   "answerText": "0.02",
+   "explanation": "s=(3000-2940)/3000=0.02。"
+  },
+  {
+   "id": 380,
+   "type": "single",
+   "stem": "三相异步电动机同步转速n1=1000r/min、转子转速n=970r/min，其转差率为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.97"
+    },
+    {
+     "key": "B",
+     "text": "0.03093"
+    },
+    {
+     "key": "C",
+     "text": "1.03093"
+    },
+    {
+     "key": "D",
+     "text": "0.03"
+    }
+   ],
+   "answer": "D",
+   "answerText": "0.03",
+   "explanation": "s=(1000-970)/1000=0.03。"
+  },
+  {
+   "id": 381,
+   "type": "single",
+   "stem": "三相异步电动机同步转速n1=750r/min、转子转速n=720r/min，其转差率为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.96"
+    },
+    {
+     "key": "B",
+     "text": "0.04167"
+    },
+    {
+     "key": "C",
+     "text": "1.04167"
+    },
+    {
+     "key": "D",
+     "text": "0.04"
+    }
+   ],
+   "answer": "D",
+   "answerText": "0.04",
+   "explanation": "s=(750-720)/750=0.04。"
+  },
+  {
+   "id": 382,
+   "type": "single",
+   "stem": "三相异步电动机同步转速n1=1500r/min、转子转速n=1400r/min，其转差率为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.93333"
+    },
+    {
+     "key": "B",
+     "text": "0.07143"
+    },
+    {
+     "key": "C",
+     "text": "1.07143"
+    },
+    {
+     "key": "D",
+     "text": "0.06667"
+    }
+   ],
+   "answer": "D",
+   "answerText": "0.06667",
+   "explanation": "s=(1500-1400)/1500≈0.06667。"
+  },
+  {
+   "id": 383,
+   "type": "single",
+   "stem": "三相异步电动机同步转速n1=3000r/min、转子转速n=2880r/min，其转差率为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.04"
+    },
+    {
+     "key": "B",
+     "text": "0.96"
+    },
+    {
+     "key": "C",
+     "text": "0.04167"
+    },
+    {
+     "key": "D",
+     "text": "1.04167"
+    }
+   ],
+   "answer": "A",
+   "answerText": "0.04",
+   "explanation": "s=(3000-2880)/3000=0.04。"
+  },
+  {
+   "id": 384,
+   "type": "single",
+   "stem": "三相异步电动机同步转速n1=1000r/min、转子转速n=900r/min，其转差率为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.9"
+    },
+    {
+     "key": "B",
+     "text": "0.1"
+    },
+    {
+     "key": "C",
+     "text": "0.11111"
+    },
+    {
+     "key": "D",
+     "text": "1.11111"
+    }
+   ],
+   "answer": "B",
+   "answerText": "0.1",
+   "explanation": "s=(1000-900)/1000=0.1。"
+  },
+  {
+   "id": 385,
+   "type": "single",
+   "stem": "三相异步电动机同步转速n1=600r/min、转子转速n=570r/min，其转差率为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "0.95"
+    },
+    {
+     "key": "B",
+     "text": "0.05263"
+    },
+    {
+     "key": "C",
+     "text": "1.05263"
+    },
+    {
+     "key": "D",
+     "text": "0.05"
+    }
+   ],
+   "answer": "D",
+   "answerText": "0.05",
+   "explanation": "s=(600-570)/600=0.05。"
+  },
+  {
+   "id": 386,
+   "type": "single",
+   "stem": "三相异步电动机定子频率f1=50Hz、转差率s=0.04，转子电流频率f2为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "48 Hz"
+    },
+    {
+     "key": "B",
+     "text": "1250 Hz"
+    },
+    {
+     "key": "C",
+     "text": "52 Hz"
+    },
+    {
+     "key": "D",
+     "text": "2 Hz"
+    }
+   ],
+   "answer": "D",
+   "answerText": "2 Hz",
+   "explanation": "f2=sf1=0.04×50=2Hz。"
+  },
+  {
+   "id": 387,
+   "type": "single",
+   "stem": "三相异步电动机定子频率f1=50Hz、转差率s=0.05，转子电流频率f2为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "47.5 Hz"
+    },
+    {
+     "key": "B",
+     "text": "1000 Hz"
+    },
+    {
+     "key": "C",
+     "text": "52.5 Hz"
+    },
+    {
+     "key": "D",
+     "text": "2.5 Hz"
+    }
+   ],
+   "answer": "D",
+   "answerText": "2.5 Hz",
+   "explanation": "f2=0.05×50=2.5Hz。"
+  },
+  {
+   "id": 388,
+   "type": "single",
+   "stem": "三相异步电动机定子频率f1=50Hz、转差率s=0.02，转子电流频率f2为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "49 Hz"
+    },
+    {
+     "key": "B",
+     "text": "2500 Hz"
+    },
+    {
+     "key": "C",
+     "text": "1 Hz"
+    },
+    {
+     "key": "D",
+     "text": "51 Hz"
+    }
+   ],
+   "answer": "C",
+   "answerText": "1 Hz",
+   "explanation": "f2=0.02×50=1Hz。"
+  },
+  {
+   "id": 389,
+   "type": "single",
+   "stem": "三相异步电动机定子频率f1=60Hz、转差率s=0.03，转子电流频率f2为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "58.2 Hz"
+    },
+    {
+     "key": "B",
+     "text": "2000 Hz"
+    },
+    {
+     "key": "C",
+     "text": "61.8 Hz"
+    },
+    {
+     "key": "D",
+     "text": "1.8 Hz"
+    }
+   ],
+   "answer": "D",
+   "answerText": "1.8 Hz",
+   "explanation": "f2=0.03×60=1.8Hz。"
+  },
+  {
+   "id": 390,
+   "type": "single",
+   "stem": "三相异步电动机定子频率f1=50Hz、转差率s=0.06，转子电流频率f2为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "47 Hz"
+    },
+    {
+     "key": "B",
+     "text": "3 Hz"
+    },
+    {
+     "key": "C",
+     "text": "833.33333 Hz"
+    },
+    {
+     "key": "D",
+     "text": "53 Hz"
+    }
+   ],
+   "answer": "B",
+   "answerText": "3 Hz",
+   "explanation": "f2=0.06×50=3Hz。"
+  },
+  {
+   "id": 391,
+   "type": "single",
+   "stem": "三相异步电动机轴输出功率P=9550W、转速n=950r/min，其输出转矩约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "10.05263 N·m"
+    },
+    {
+     "key": "B",
+     "text": "48.00132 N·m"
+    },
+    {
+     "key": "C",
+     "text": "192.00526 N·m"
+    },
+    {
+     "key": "D",
+     "text": "96.00263 N·m"
+    }
+   ],
+   "answer": "D",
+   "answerText": "96.00263 N·m",
+   "explanation": "T=9.55P/n=9.55×9550/950≈96.00263N·m。"
+  },
+  {
+   "id": 392,
+   "type": "single",
+   "stem": "三相异步电动机轴输出功率P=9550W、转速n=1000r/min，其输出转矩约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "9.55 N·m"
+    },
+    {
+     "key": "B",
+     "text": "91.2025 N·m"
+    },
+    {
+     "key": "C",
+     "text": "45.60125 N·m"
+    },
+    {
+     "key": "D",
+     "text": "182.405 N·m"
+    }
+   ],
+   "answer": "B",
+   "answerText": "91.2025 N·m",
+   "explanation": "T=9.55×9550/1000=91.2025N·m。"
+  },
+  {
+   "id": 393,
+   "type": "single",
+   "stem": "三相异步电动机轴输出功率P=15000W、转速n=970r/min，其输出转矩约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "15.46392 N·m"
+    },
+    {
+     "key": "B",
+     "text": "147.68041 N·m"
+    },
+    {
+     "key": "C",
+     "text": "73.84021 N·m"
+    },
+    {
+     "key": "D",
+     "text": "295.36082 N·m"
+    }
+   ],
+   "answer": "B",
+   "answerText": "147.68041 N·m",
+   "explanation": "T=9.55×15000/970≈147.68041N·m。"
+  },
+  {
+   "id": 394,
+   "type": "single",
+   "stem": "三相异步电动机轴输出功率P=7500W、转速n=1440r/min，其输出转矩约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "5.20833 N·m"
+    },
+    {
+     "key": "B",
+     "text": "24.86979 N·m"
+    },
+    {
+     "key": "C",
+     "text": "99.47917 N·m"
+    },
+    {
+     "key": "D",
+     "text": "49.73958 N·m"
+    }
+   ],
+   "answer": "D",
+   "answerText": "49.73958 N·m",
+   "explanation": "T=9.55×7500/1440≈49.73958N·m。"
+  },
+  {
+   "id": 395,
+   "type": "single",
+   "stem": "三相异步电动机轴输出功率P=9550W、转速n=1440r/min，其输出转矩约为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "6.63194 N·m"
+    },
+    {
+     "key": "B",
+     "text": "31.66753 N·m"
+    },
+    {
+     "key": "C",
+     "text": "63.33507 N·m"
+    },
+    {
+     "key": "D",
+     "text": "126.67014 N·m"
+    }
+   ],
+   "answer": "C",
+   "answerText": "63.33507 N·m",
+   "explanation": "T=9.55×9550/1440≈63.33507N·m。"
+  },
+  {
+   "id": 396,
+   "type": "single",
+   "stem": "三相异步电动机输入功率P1=10000W、定子铜耗400W、铁耗300W，其电磁功率为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "10700 W"
+    },
+    {
+     "key": "B",
+     "text": "9900 W"
+    },
+    {
+     "key": "C",
+     "text": "700 W"
+    },
+    {
+     "key": "D",
+     "text": "9300 W"
+    }
+   ],
+   "answer": "D",
+   "answerText": "9300 W",
+   "explanation": "Pem=P1-pCu1-pFe=10000-400-300=9300W。"
+  },
+  {
+   "id": 397,
+   "type": "single",
+   "stem": "三相异步电动机输入功率P1=8000W、定子铜耗300W、铁耗200W，其电磁功率为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "8500 W"
+    },
+    {
+     "key": "B",
+     "text": "7500 W"
+    },
+    {
+     "key": "C",
+     "text": "7900 W"
+    },
+    {
+     "key": "D",
+     "text": "500 W"
+    }
+   ],
+   "answer": "B",
+   "answerText": "7500 W",
+   "explanation": "Pem=8000-300-200=7500W。"
+  },
+  {
+   "id": 398,
+   "type": "single",
+   "stem": "三相异步电动机输入功率P1=12000W、定子铜耗500W、铁耗400W，其电磁功率为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "12900 W"
+    },
+    {
+     "key": "B",
+     "text": "11900 W"
+    },
+    {
+     "key": "C",
+     "text": "900 W"
+    },
+    {
+     "key": "D",
+     "text": "11100 W"
+    }
+   ],
+   "answer": "D",
+   "answerText": "11100 W",
+   "explanation": "Pem=12000-500-400=11100W。"
+  },
+  {
+   "id": 399,
+   "type": "single",
+   "stem": "三相异步电动机输入功率P1=15000W、定子铜耗600W、铁耗500W，其电磁功率为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "16100 W"
+    },
+    {
+     "key": "B",
+     "text": "14900 W"
+    },
+    {
+     "key": "C",
+     "text": "1100 W"
+    },
+    {
+     "key": "D",
+     "text": "13900 W"
+    }
+   ],
+   "answer": "D",
+   "answerText": "13900 W",
+   "explanation": "Pem=15000-600-500=13900W。"
+  },
+  {
+   "id": 400,
+   "type": "single",
+   "stem": "三相异步电动机输入功率P1=6000W、定子铜耗200W、铁耗200W，其电磁功率为（）。",
+   "options": [
+    {
+     "key": "A",
+     "text": "6400 W"
+    },
+    {
+     "key": "B",
+     "text": "6000 W"
+    },
+    {
+     "key": "C",
+     "text": "5600 W"
+    },
+    {
+     "key": "D",
+     "text": "400 W"
+    }
+   ],
+   "answer": "C",
+   "answerText": "5600 W",
+   "explanation": "Pem=6000-200-200=5600W。"
+  }
+ ]
+}
