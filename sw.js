@@ -1,4 +1,4 @@
-const CACHE = 'quiz-v2-full-2.1.0';
+const CACHE = 'quiz-v2-full-2.2.0';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './version.json', './assets/icon-192.png', './assets/icon-512.png', './assets/icon-maskable-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));

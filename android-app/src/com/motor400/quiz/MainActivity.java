@@ -7,12 +7,15 @@ import android.content.ClipData;
 import android.content.ContentValues;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.database.Cursor;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
+import android.provider.OpenableColumns;
+import android.util.Base64;
 import android.view.View;
 import android.view.Window;
 import android.webkit.JavascriptInterface;
@@ -50,6 +53,8 @@ public class MainActivity extends Activity {
 
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
+    private final Object importLock = new Object();
+    private String pendingImportJson;
 
     private final DownloadBridge downloadBridge = new DownloadBridge();
     private String pendingContent;
@@ -90,6 +95,8 @@ public class MainActivity extends Activity {
 
         webView.addJavascriptInterface(downloadBridge, "AndroidDownloader");
         webView.addJavascriptInterface(new HttpBridge(), "AndroidHttp");
+        webView.addJavascriptInterface(new ImportBridge(), "AndroidImport");
+        consumeImportIntent(getIntent());
 
         webView.setWebChromeClient(new WebChromeClient() {
             @Override
@@ -182,6 +189,163 @@ public class MainActivity extends Activity {
             return;
         }
         super.onActivityResult(requestCode, resultCode, data);
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        consumeImportIntent(intent);
+    }
+
+    private static Uri extractImportUri(Intent intent) {
+        if (intent == null) return null;
+        Uri data = intent.getData();
+        if (data != null) return data;
+        try {
+            Uri stream = intent.getParcelableExtra(Intent.EXTRA_STREAM);
+            if (stream != null) return stream;
+        } catch (Exception ignored) {
+        }
+        ClipData clip = intent.getClipData();
+        if (clip != null && clip.getItemCount() > 0) {
+            return clip.getItemAt(0).getUri();
+        }
+        return null;
+    }
+
+    private void consumeImportIntent(final Intent intent) {
+        if (intent == null) return;
+        final String action = intent.getAction();
+        if (!Intent.ACTION_SEND.equals(action) && !Intent.ACTION_VIEW.equals(action)) return;
+        final Uri uri = extractImportUri(intent);
+        final String sharedText = Intent.ACTION_SEND.equals(action) ? intent.getStringExtra(Intent.EXTRA_TEXT) : null;
+        if (uri == null && (sharedText == null || sharedText.trim().isEmpty())) return;
+        final String intentType = intent.getType();
+        new Thread(() -> {
+            String payload = buildImportPayload(uri, intentType, sharedText);
+            synchronized (importLock) {
+                pendingImportJson = payload;
+            }
+        }).start();
+    }
+
+    private String buildImportPayload(Uri uri, String intentType, String sharedText) {
+        try {
+            JSONObject out = new JSONObject();
+            if (uri == null) {
+                byte[] bytes = (sharedText == null ? "" : sharedText).getBytes(StandardCharsets.UTF_8);
+                out.put("name", "分享文本.txt");
+                out.put("mime", "text/plain");
+                out.put("base64", Base64.encodeToString(bytes, Base64.NO_WRAP));
+                return out.toString();
+            }
+            String name = queryDisplayName(uri);
+            if (name == null || name.trim().isEmpty()) {
+                name = uri.getLastPathSegment();
+            }
+            if (name == null || name.trim().isEmpty()) {
+                name = "分享题库";
+            }
+            String mime = getContentResolver().getType(uri);
+            if (mime == null || mime.trim().isEmpty()) {
+                mime = (intentType == null || intentType.trim().isEmpty()) ? "application/octet-stream" : intentType;
+            }
+            if (name.indexOf('.') < 0) {
+                String ext = extensionForMime(mime);
+                if (!ext.isEmpty()) {
+                    name = name + ext;
+                }
+            }
+            byte[] bytes = readLimited(uri, 12 * 1024 * 1024);
+            out.put("name", sanitizeFileName(name));
+            out.put("mime", mime);
+            out.put("base64", Base64.encodeToString(bytes, Base64.NO_WRAP));
+            return out.toString();
+        } catch (Exception e) {
+            try {
+                JSONObject err = new JSONObject();
+                String msg = e.getMessage();
+                err.put("error", msg == null ? e.getClass().getSimpleName() : msg);
+                return err.toString();
+            } catch (Exception ignored) {
+                return "{\"error\":\"无法读取分享文件\"}";
+            }
+        }
+    }
+
+    private String queryDisplayName(Uri uri) {
+        Cursor cursor = null;
+        try {
+            cursor = getContentResolver().query(uri, new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null);
+            if (cursor != null && cursor.moveToFirst()) {
+                int idx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+                if (idx >= 0) {
+                    return cursor.getString(idx);
+                }
+            }
+        } catch (Exception ignored) {
+        } finally {
+            if (cursor != null) {
+                try {
+                    cursor.close();
+                } catch (Exception ignored) {
+                }
+            }
+        }
+        return null;
+    }
+
+    private static String extensionForMime(String mime) {
+        String lower = mime == null ? "" : mime.toLowerCase(Locale.US);
+        if (lower.contains("pdf")) return ".pdf";
+        if (lower.contains("wordprocessingml")) return ".docx";
+        if (lower.contains("spreadsheetml")) return ".xlsx";
+        if (lower.contains("json")) return ".json";
+        if (lower.contains("csv")) return ".csv";
+        if (lower.startsWith("text/")) return ".txt";
+        if (lower.contains("png")) return ".png";
+        if (lower.contains("jpeg") || lower.contains("jpg")) return ".jpg";
+        if (lower.contains("webp")) return ".webp";
+        return "";
+    }
+
+    private byte[] readLimited(Uri uri, int maxBytes) throws IOException {
+        InputStream input = getContentResolver().openInputStream(uri);
+        if (input == null) {
+            throw new IOException("无法打开分享文件");
+        }
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        byte[] buffer = new byte[8192];
+        int total = 0;
+        try {
+            int n;
+            while ((n = input.read(buffer)) != -1) {
+                total += n;
+                if (total > maxBytes) {
+                    throw new IOException("文件超过 12MB，请打开 App 后用“导入题库”选择文件");
+                }
+                output.write(buffer, 0, n);
+            }
+        } finally {
+            try {
+                input.close();
+            } catch (Exception ignored) {
+            }
+        }
+        return output.toByteArray();
+    }
+
+    private class ImportBridge {
+        @JavascriptInterface
+        public String getPendingFile() {
+            synchronized (importLock) {
+                if (pendingImportJson == null) return "";
+                String out = pendingImportJson;
+                pendingImportJson = null;
+                return out;
+            }
+        }
     }
 
     @Override

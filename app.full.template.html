@@ -186,7 +186,30 @@ button:disabled{cursor:not-allowed}
 .preview-row .stem{flex:1;font-size:13.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
 .preview-row .row-fields{display:grid;gap:7px}
 .preview-row .row-fields .input{padding:8px 10px;font-size:12.5px}
-.preview-del{border:0;background:#fee2e2;color:#b91c1c;border-radius:9px;padding:6px 9px;font-size:12px;font-weight:700}
+.preview-toolbar{display:flex;flex-direction:column;gap:8px;margin:0 0 10px;padding:10px;border:1px solid #e2e8f0;border-radius:14px;background:#f8fafc}
+.preview-toolbar-row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.preview-toolbar-row .input{flex:1;min-width:140px;width:auto;padding:8px 10px;font-size:12.5px}
+.preview-toolbar-row select{width:auto;min-width:112px;padding:8px 10px;font-size:12.5px}
+.preview-toolbar .setting-help{margin-top:0}
+.preview-row .preview-label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:#64748b;margin:0 0 4px}
+.preview-row .preview-label b{color:#2563eb;font-weight:700}
+.preview-textarea{width:100%;border:1.5px solid #e2e8f0;border-radius:10px;background:#fff;padding:8px 10px;font-size:13px;line-height:1.55;color:#0f172a;outline:none;resize:vertical;min-height:54px;font-family:inherit;word-break:break-word}
+.preview-textarea:focus,.preview-option-input:focus{border-color:#93c5fd;background:#fff}
+.preview-options{display:flex;flex-direction:column;gap:6px;margin-top:2px}
+.preview-option-row{display:flex;gap:6px;align-items:center}
+.preview-option-row .opt-key{flex:0 0 28px;text-align:center;font-size:12px;font-weight:800;color:#475569}
+.preview-option-input{flex:1;min-width:0;width:auto;border:1.5px solid #e2e8f0;border-radius:9px;background:#fff;padding:7px 9px;font-size:12.5px;color:#0f172a;outline:none}
+.preview-opt-del{border:0;background:#f1f5f9;color:#64748b;border-radius:8px;padding:6px 9px;font-size:11px;flex:0 0 auto}
+.preview-add-opt{align-self:flex-start;border:0;background:#eff6ff;color:#1d4ed8;border-radius:8px;padding:5px 9px;font-size:11.5px;font-weight:700}
+.preview-row.is-invalid{border-color:#ef4444;box-shadow:0 0 0 2px rgba(239,68,68,.12)}
+.preview-del{border:0;background:#fee2e2;color:#b91c1c;border-radius:9px;padding:6px 9px;font-size:12px;font-weight:700;flex:0 0 auto}
+.preview-row .row-top .type-select{flex:0 0 auto}
+.preview-row .row-top .q-number{font-size:11.5px;color:#64748b;font-weight:700;flex:0 0 auto}
+.preview-row .row-top .preview-del{margin-left:auto}
+.btn-ghost:disabled{opacity:.5;cursor:not-allowed}
+.qr-mode-tabs{display:flex;gap:8px;margin-bottom:10px}
+.qr-mode-tabs button{flex:1;border:1.5px solid #e2e8f0;border-radius:11px;background:#f8fafc;padding:9px 8px;font-size:12.5px;font-weight:700;color:#475569}
+.qr-mode-tabs button.active{border-color:#2563eb;background:#eff6ff;color:#1d4ed8}
 .type-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
 .type-stat{background:#fff;border:1px solid #e2e8f0;border-radius:13px;padding:10px 11px}
 .type-stat b{display:block;font-size:15px}
@@ -269,7 +292,13 @@ html[data-theme="dark"] .close-btn{background:#1e293b;color:#cbd5e1}
 html[data-theme="dark"] .setting-block{border-bottom-color:#1e293b}
 html[data-theme="dark"] .check-row{color:#cbd5e1}
 html[data-theme="dark"] .sheet-btn{background:#152238;border-color:#334155;color:#cbd5e1}
-html[data-theme="dark"] .preview-row,html[data-theme="dark"] .exam-item{background:#152238;border-color:#334155}
+html[data-theme="dark"] .preview-row,html[data-theme="dark"] .exam-item,html[data-theme="dark"] .preview-toolbar{background:#152238;border-color:#334155}
+html[data-theme="dark"] .preview-textarea,html[data-theme="dark"] .preview-option-input{background:#0f1a2e;border-color:#334155;color:#e2e8f0}
+html[data-theme="dark"] .preview-row .preview-label,html[data-theme="dark"] .preview-option-row .opt-key{color:#94a3b8}
+html[data-theme="dark"] .preview-opt-del{background:#1e293b;color:#cbd5e1}
+html[data-theme="dark"] .preview-add-opt{background:#172554;color:#93c5fd}
+html[data-theme="dark"] .qr-mode-tabs button{background:#152238;border-color:#334155;color:#cbd5e1}
+html[data-theme="dark"] .qr-mode-tabs button.active{background:#172554;border-color:#3b82f6;color:#93c5fd}
 html[data-theme="dark"] .btn-ghost{background:#1e293b;color:#cbd5e1}
 html[data-theme="dark"] .btn-ghost:hover{background:#334155}
 html[data-theme="dark"] .btn-danger{background:#3b1a1a;color:#fca5a5}
@@ -531,8 +560,30 @@ html[data-theme="dark"] .weak-item b{color:#e5edff}
     <div class="modal-head"><div class="modal-title">导入并校对题库</div><button class="close-btn" data-close="import-modal" type="button" aria-label="关闭">×</button></div>
     <div class="setting-block">
       <div class="setting-label"><span>选择文件</span><span class="batch-count" id="import-count"></span></div>
-      <input id="import-file" type="file" class="input" accept=".docx,.xlsx,.csv,.txt,.json,.pdf">
-      <div class="setting-help">支持 .docx / .xlsx / .csv / .txt / .json / 文本型 PDF；扫描版 PDF 需先 OCR。解析后可修改题型、答案和解析，再保存为本地题库。</div>
+      <input id="import-file" type="file" class="input" accept=".docx,.xlsx,.csv,.txt,.json,.pdf,image/*">
+      <div class="setting-help">支持 .docx / .xlsx / .csv / .txt / .json / PDF / 题目截图或拍照（图片 OCR 和扫描版 PDF 首次使用需联网加载识别引擎）。安卓 App 还支持从微信、QQ 等“分享到 AI刷题机”直接导入。解析后可修改题干、选项、题型、章节、答案和解析，批量设置章节/题型并去重。</div>
+    </div>
+    <div id="import-toolbar" class="preview-toolbar hidden">
+      <div class="preview-toolbar-row">
+        <input id="import-bank-title" class="input" placeholder="题库名称（保存后可随时切换）">
+      </div>
+      <div class="preview-toolbar-row">
+        <select id="batch-type-select">
+          <option value="">批量改题型（不修改）</option>
+          <option value="single">全部改为单选题</option>
+          <option value="multiple">全部改为多选题</option>
+          <option value="judge">全部改为判断题</option>
+          <option value="fill">全部改为填空题</option>
+          <option value="short">全部改为简答题</option>
+        </select>
+        <input id="batch-chapter-input" class="input" list="chapter-options" placeholder="批量填章节（留空不改）">
+        <datalist id="chapter-options"></datalist>
+        <button id="btn-batch-apply" class="btn btn-ghost btn-sm" type="button">应用到全部</button>
+      </div>
+      <div class="preview-toolbar-row">
+        <button id="btn-dedupe-preview" class="btn btn-ghost btn-sm" type="button">删除重复题</button>
+        <div id="import-tools-hint" class="setting-help" style="flex:1;min-width:150px"></div>
+      </div>
     </div>
     <div class="preview-list" id="preview-list"></div>
     <div class="settings-actions">
@@ -588,7 +639,7 @@ html[data-theme="dark"] .weak-item b{color:#e5edff}
     </div>
     <div class="setting-block">
       <div class="setting-label"><span>云同步与加密备份</span><span class="batch-count" id="sync-badge">本地优先</span></div>
-      <div class="setting-help">备份密码用于加密备份和 WebDAV 云端文件；WebDAV 可填坚果云等支持 WebDAV 的地址（例如 https://dav.jianguoyun.com/dav/，使用应用密码）。密码和 WebDAV 配置只保存在本机，不会写入备份。</div>
+      <div class="setting-help">备份密码用于加密备份和 WebDAV 云端文件；WebDAV 可填坚果云等支持 WebDAV 的地址（例如 https://dav.jianguoyun.com/dav/，使用应用密码）。上传前会先合并云端已有备份再写回；从 WebDAV 恢复时会按题库增量合并（进度取较新、错题/收藏取并集、笔记取较完整、题库冲突保留副本），不会整份覆盖。密码和 WebDAV 配置只保存在本机，不会写入备份。</div>
       <div class="setting-grid" style="margin-top:9px">
         <div class="setting-block">
           <div class="setting-label"><span>备份 / 同步密码</span></div>
@@ -610,7 +661,7 @@ html[data-theme="dark"] .weak-item b{color:#e5edff}
       <div class="settings-actions">
         <button id="btn-webdav-save" class="btn btn-ghost btn-sm" type="button">保存同步配置</button>
         <button id="btn-webdav-upload" class="btn btn-primary btn-sm" type="button">加密上传到 WebDAV</button>
-        <button id="btn-webdav-download" class="btn btn-ghost btn-sm" type="button">从 WebDAV 恢复</button>
+        <button id="btn-webdav-download" class="btn btn-ghost btn-sm" type="button">从 WebDAV 合并恢复</button>
       </div>
       <div class="settings-actions" style="margin-top:6px">
         <button id="btn-qr-show" class="btn btn-ghost btn-sm" type="button">生成同步二维码</button>
@@ -642,8 +693,8 @@ html[data-theme="dark"] .weak-item b{color:#e5edff}
       <div class="setting-help">“导出全部数据”会备份导入的题库、刷题进度、错题、收藏、笔记、AI 详解与追问记录、模拟考试成绩和设置，但不会导出 DeepSeek Key、WebDAV 密码或备份密码。“导出加密备份”会用上方备份密码做 AES-GCM 加密；恢复加密备份时需要输入同一密码。建议恢复前先导出一份。</div>
     </div>
     <div class="setting-block">
-      <div class="setting-label"><span>关于与更新</span><span class="batch-count" id="app-version">v2.1.0</span></div>
-      <div class="setting-help">AI刷题机 v2.1.0。在线版会检查 GitHub Pages 上的 version.json，发现新版本会在顶部显示更新条。</div>
+      <div class="setting-label"><span>关于与更新</span><span class="batch-count" id="app-version">v2.2.0</span></div>
+      <div class="setting-help">AI刷题机 v2.2.0。在线版会检查 GitHub Pages 上的 version.json，发现新版本会在顶部显示更新条。</div>
       <div class="settings-actions">
         <button id="btn-check-update" class="btn btn-ghost btn-sm" type="button">检查更新</button>
       </div>
@@ -721,11 +772,11 @@ html[data-theme="dark"] .weak-item b{color:#e5edff}
 
   const BUILTIN = window.QUESTION_BANK;
   const APP_NAME = 'AI刷题机';
-  const APP_VERSION = '2.1.0';
+  const APP_VERSION = '2.2.0';
   const LS_BANKS = 'quiz_v2_banks_v1';
   const LS_DATA = 'quiz_v2_data_v1';
   const LS_SETTINGS = 'quiz_v2_settings_v1';
-  const DEFAULT_SETTINGS = { apiKey: '', model: 'deepseek-chat', autoAI: true, activeBank: BUILTIN.id || 'builtin', activeType: 'all', dailyGoal: 30, theme: 'light', backupPass: '', webdavUrl: '', webdavUser: '', webdavPass: '' };
+  const DEFAULT_SETTINGS = { apiKey: '', model: 'deepseek-chat', autoAI: true, activeBank: BUILTIN.id || 'builtin', activeType: 'all', dailyGoal: 30, theme: 'light', backupPass: '', webdavUrl: '', webdavUser: '', webdavPass: '', lastWebdavSyncAt: 0, lastWebdavSyncDirection: '', lastWebdavSyncDevice: '', lastWebdavSyncSummary: '' };
   const TYPE_NAMES = { single: '单选题', multiple: '多选题', judge: '判断题', fill: '填空题', short: '简答题' };
   const MODE_NAMES = { sequential: '顺序练习', random: '随机练习', wrong: '错题重做', favorites: '收藏题目', unseen: '未做题目', filter: '题型练习', review: '智能复习', sprint: '考前冲刺', exam: '模拟考试' };
   const REVIEW_INTERVALS = [10 * 60 * 1000, 60 * 60 * 1000, 8 * 3600 * 1000, 24 * 3600 * 1000, 3 * 24 * 3600 * 1000, 7 * 24 * 3600 * 1000, 15 * 24 * 3600 * 1000];
@@ -749,7 +800,7 @@ html[data-theme="dark"] .weak-item b{color:#e5edff}
   let state = makeState(data);
   let importedPreview = null;
 
-  let ui = { view: 'home', selected: [], inputs: [], answer: '', submitted: false, fresh: false, aiLoading: false, aiError: '', batchRunning: false, batchAbort: false, activeType: settings.activeType || 'all', activeChapter: 'all', noteOpen: false, chatLoading: false, similarLoading: false, diagnoseLoading: false, finishingExam: false, qStartedAt: 0, qrStream: null, qrDetectorTimer: null, pendingVersion: '' };
+  let ui = { view: 'home', selected: [], inputs: [], answer: '', submitted: false, fresh: false, aiLoading: false, aiError: '', batchRunning: false, batchAbort: false, activeType: settings.activeType || 'all', activeChapter: 'all', noteOpen: false, chatLoading: false, similarLoading: false, diagnoseLoading: false, finishingExam: false, qStartedAt: 0, qrStream: null, qrDetectorTimer: null, qrMode: 'lite', qrRenderId: 0, pendingVersion: '' };
   let toastTimer = null;
 
   function makeState(d) {
@@ -921,11 +972,13 @@ html[data-theme="dark"] .weak-item b{color:#e5edff}
   async function readFileAsArrayBuffer(file) { return await file.arrayBuffer(); }
   async function parseUpload(file) {
     const ext = (file.name.split('.').pop() || '').toLowerCase();
-    if (ext === 'json') { const raw = JSON.parse((await readFileAsText(file)).replace(/^\ufeff/, '')); return normalizeQuestions(Array.isArray(raw) ? raw : (raw.questions || [])); }
+    const mime = String(file.type || '').toLowerCase();
+    if (ext === 'json' || mime === 'application/json') { const raw = JSON.parse((await readFileAsText(file)).replace(/^\ufeff/, '')); return normalizeQuestions(Array.isArray(raw) ? raw : (raw.questions || [])); }
     if (ext === 'docx') { const doc = await docxToText(await readFileAsArrayBuffer(file)); return normalizeQuestions(parseTextQuestions(doc.text, doc.images)); }
     if (ext === 'xlsx') { const rows = await xlsxToRows(await readFileAsArrayBuffer(file)); return normalizeQuestions(parseRows(rows)); }
-    if (ext === 'pdf') { return normalizeQuestions(parseTextQuestions(await pdfToText(await readFileAsArrayBuffer(file)))); }
+    if (ext === 'pdf' || mime === 'application/pdf') { setImportCount('正在解析 PDF…'); return normalizeQuestions(parseTextQuestions(await pdfToText(await readFileAsArrayBuffer(file)))); }
     if (ext === 'csv') { return normalizeQuestions(parseRows(parseCsv(await readFileAsText(file)))); }
+    if (/^(png|jpe?g|webp|bmp|gif)$/i.test(ext) || mime.indexOf('image/') === 0) { return normalizeQuestions(parseTextQuestions(await ocrImageFile(file))); }
     return normalizeQuestions(parseTextQuestions(await readFileAsText(file)));
   }
   function parseCsv(text) {
@@ -1009,8 +1062,9 @@ html[data-theme="dark"] .weak-item b{color:#e5edff}
     if (/_{2,}|_{1,}（\s*[）)]|（\s*）/.test(q.stem)) return 'fill';
     return 'short';
   }
-  function normalizeQuestions(list) {
+  function normalizeQuestions(list, opts) {
     const out = [];
+    const defaultChapter = (opts && opts.defaultChapter) ? String(opts.defaultChapter) : '未分类';
     (list || []).forEach((raw, i) => {
       const q = raw || {};
       const stem = String(q.stem || q.题干 || '').trim();
@@ -1027,7 +1081,7 @@ html[data-theme="dark"] .weak-item b{color:#e5edff}
       if ((type === 'single' || type === 'multiple')) answer = normChoice(answer);
       if (options.length && !answer) return;
       const images = Array.isArray(q.images) ? q.images.filter(x => typeof x === 'string' && x) : [];
-      const chapter = String(q.chapter || q.章节 || q.knowledge || '').trim() || inferChapter(stem);
+      const chapter = String(q.chapter || q.章节 || q.knowledge || '').trim() || defaultChapter;
       out.push({ id: Number(q.id) || i + 1, type, stem, options, answer, answerText: String(q.answerText || ''), explanation, note: q.note || '', chapter, images });
     });
     return out;
@@ -1190,52 +1244,270 @@ html[data-theme="dark"] .weak-item b{color:#e5edff}
     return rows;
   }
   function colToIdx(col) { let n = 0; for (const ch of col) n = n * 26 + (ch.charCodeAt(0) - 64); return n - 1; }
+  function setImportCount(text) { const el = document.getElementById('import-count'); if (el) el.textContent = text || ''; }
+  function loadScriptOnce(url, timeout) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement('script'); let done = false;
+      const timer = setTimeout(() => { if (!done) { done = true; s.remove(); reject(new Error('加载超时')); } }, timeout || 18000);
+      s.src = url;
+      s.onload = () => { if (!done) { done = true; clearTimeout(timer); resolve(); } };
+      s.onerror = () => { if (!done) { done = true; clearTimeout(timer); s.remove(); reject(new Error('加载失败')); } };
+      document.head.appendChild(s);
+    });
+  }
+  async function loadScriptFallbacks(urls) {
+    let last = null;
+    for (const url of urls) { try { await loadScriptOnce(url); return url; } catch (e) { last = e; } }
+    throw new Error('资源加载失败，请检查网络' + (last && last.message ? '（' + last.message + '）' : ''));
+  }
   async function loadPdfjs() {
     if (window.pdfjsLib) return;
-    await new Promise((resolve, reject) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js'; s.onload = resolve; s.onerror = reject; document.head.appendChild(s); });
-    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+    const url = await loadScriptFallbacks(['https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js', 'https://fastly.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js']);
+    if (!window.pdfjsLib) throw new Error('PDF 解析组件加载失败');
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = url.replace(/pdf\.min\.js$/, 'pdf.worker.min.js');
+  }
+  let ocrWorkerPromise = null;
+  let ocrProgressCb = null;
+  async function loadOcrEngine() {
+    if (window.Tesseract) return;
+    await loadScriptFallbacks(['https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js', 'https://fastly.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js']);
+    if (!window.Tesseract) throw new Error('OCR 引擎加载失败');
+  }
+  async function getOcrWorker() {
+    if (!ocrWorkerPromise) {
+      ocrWorkerPromise = (async () => {
+        await loadOcrEngine();
+        return await window.Tesseract.createWorker('chi_sim+eng', 1, { logger: m => { if (ocrProgressCb) ocrProgressCb(m); } });
+      })();
+      ocrWorkerPromise.catch(() => { ocrWorkerPromise = null; });
+    }
+    return ocrWorkerPromise;
+  }
+  async function releaseOcrWorker() {
+    const pending = ocrWorkerPromise; ocrWorkerPromise = null;
+    if (!pending) return;
+    try { const worker = await pending; if (worker && worker.terminate) await worker.terminate(); } catch (e) {}
+  }
+  async function ocrDataUrl(dataUrl) {
+    const worker = await getOcrWorker();
+    const result = await worker.recognize(dataUrl);
+    return result && result.data ? String(result.data.text || '') : '';
+  }
+  function fileToDataUrl(file) {
+    return new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(String(reader.result || '')); reader.onerror = () => reject(new Error('读取图片失败')); reader.readAsDataURL(file); });
+  }
+  async function ocrImageFile(file) {
+    ocrProgressCb = m => { if (m && m.status === 'recognizing text') setImportCount('正在 OCR 识别 ' + Math.round((Number(m.progress) || 0) * 100) + '%'); };
+    return await ocrDataUrl(await fileToDataUrl(file));
+  }
+  function pdfHasUsableText(text, pages) {
+    const compact = String(text || '').replace(/\s+/g, '');
+    return compact.length >= Math.max(20, Number(pages || 0) * 15);
+  }
+  async function pdfPageToDataUrl(pdf, pageNo) {
+    const page = await pdf.getPage(pageNo);
+    const viewport = page.getViewport({ scale: 1.5 });
+    const canvas = document.createElement('canvas'); canvas.width = Math.ceil(viewport.width); canvas.height = Math.ceil(viewport.height);
+    const ctx = canvas.getContext('2d'); if (!ctx) throw new Error('当前浏览器无法渲染 PDF 页面'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    await page.render({ canvasContext: ctx, viewport }).promise;
+    return canvas.toDataURL('image/jpeg', 0.86);
   }
   async function pdfToText(buf) {
-    await loadPdfjs(); const pdf = await pdfjsLib.getDocument({ data: buf }).promise; let text = '';
+    await loadPdfjs();
+    const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+    let text = '';
     for (let i = 1; i <= pdf.numPages; i++) { const page = await pdf.getPage(i); const content = await page.getTextContent(); text += content.items.map(x => x.str).join(' ') + '\n'; }
+    if (!pdfHasUsableText(text, pdf.numPages)) {
+      const maxOcrPages = 10;
+      if (pdf.numPages > maxOcrPages) throw new Error('这看起来是扫描版 PDF（共 ' + pdf.numPages + ' 页），一次最多 OCR ' + maxOcrPages + ' 页，请拆分后再导入');
+      ocrProgressCb = m => { if (m && m.status === 'recognizing text') setImportCount('OCR 识别中 ' + Math.round((Number(m.progress) || 0) * 100) + '%'); };
+      text = '';
+      for (let i = 1; i <= pdf.numPages; i++) {
+        if (pdf.numPages > 1) setImportCount('扫描版 PDF OCR ' + i + ' / ' + pdf.numPages);
+        text += (await ocrDataUrl(await pdfPageToDataUrl(pdf, i))) + '\n';
+      }
+    }
     return text;
   }
 
-  async function handleImportFile(ev) {
-    const file = ev.target.files && ev.target.files[0]; if (!file) return;
+  async function importFileObject(file) {
+    if (!file) return;
     try {
+      setImportCount('正在解析…');
       const questions = await parseUpload(file);
-      if (!questions.length) { toast('没有解析出题目，请检查排版或先整理成 Excel/TXT'); return; }
-      importedPreview = { title: file.name.replace(/\.[^.]+$/, ''), source: file.name, questions };
+      const cleanName = String(file.name || '导入题库').replace(/\.[^.]+$/, '') || '导入题库';
+      if (!questions.length) { setImportCount(''); toast('没有解析出题目，请检查排版或先整理成 Excel/TXT'); return; }
+      importedPreview = { title: cleanName, source: file.name || '导入文件', questions };
+      const modal = document.getElementById('import-modal'); if (modal) modal.classList.remove('hidden');
       renderPreview();
-      document.getElementById('import-count').textContent = questions.length + ' 题';
       toast('解析出 ' + questions.length + ' 题，可校对后保存');
-    } catch (e) { console.error(e); toast('解析失败：' + (e && e.message ? e.message : '文件格式不支持')); }
+    } catch (e) { console.error(e); setImportCount(''); toast('解析失败：' + (e && e.message ? e.message : '文件格式不支持')); }
+    finally { ocrProgressCb = null; releaseOcrWorker(); }
   }
-  function renderPreview() {
-    const list = document.getElementById('preview-list'); const saveBtn = document.getElementById('btn-save-bank');
-    if (!importedPreview) { list.innerHTML = ''; saveBtn.disabled = true; return; }
+  async function handleImportFile(ev) {
+    const input = ev.target; const file = input.files && input.files[0]; if (!file) return;
+    try { await importFileObject(file); } finally { input.value = ''; }
+  }
+  function previewNormKey(text) { return String(text || '').replace(/\s+/g, '').toLowerCase(); }
+  function previewDuplicateSet(questions) {
+    const seen = new Set(); const dups = new Set();
+    (questions || []).forEach((q, i) => { const key = previewNormKey(q && q.stem); if (!key) return; if (seen.has(key)) dups.add(i); else seen.add(key); });
+    return dups;
+  }
+  function setPreviewQuestionType(q, type) {
+    if (!q || q.type === type) return;
+    const prev = q.type;
+    if (type === 'judge') {
+      if (prev !== 'judge') q._preJudgeOptions = (q.options || []).filter(o => o && o.key !== '对' && o.key !== '错').map(o => ({ key: o.key, text: o.text }));
+      q.options = [{ key: '对', text: '对（正确）' }, { key: '错', text: '错（错误）' }];
+    } else if (prev === 'judge') {
+      q.options = Array.isArray(q._preJudgeOptions) ? q._preJudgeOptions.map(o => ({ key: o.key, text: o.text })) : [];
+    }
+    q.type = type;
+  }
+  function updatePreviewTools() {
+    const questions = importedPreview ? importedPreview.questions : [];
+    setImportCount(questions.length + ' 题');
+    const dups = previewDuplicateSet(questions);
+    const dupBtn = document.getElementById('btn-dedupe-preview');
+    if (dupBtn) { dupBtn.disabled = dups.size === 0; dupBtn.textContent = dups.size ? '删除 ' + dups.size + ' 道重复题' : '删除重复题'; }
+    const hint = document.getElementById('import-tools-hint');
+    if (hint) hint.textContent = dups.size ? '按题干去重：发现 ' + dups.size + ' 道重复题（保留首次出现）。' : '按题干去重：未发现重复题。';
+    const dl = document.getElementById('chapter-options');
+    if (dl) { const chapters = []; questions.forEach(q => { const c = String((q && q.chapter) || '').trim(); if (c && chapters.indexOf(c) < 0) chapters.push(c); }); dl.innerHTML = chapters.map(c => '<option value="' + esc(c) + '"></option>').join(''); }
+  }
+  function previewAnswerPlaceholder(q) {
+    if (q.type === 'judge') return '对 / 错';
+    if (q.type === 'multiple') return '多个字母，如 AC（顺序不限）';
+    if (q.type === 'single') return '单个字母，如 B';
+    return '参考答案（可留空）';
+  }
+  function previewOptionsHtml(q) {
+    if (q.type === 'judge') return '<div class="setting-help" style="margin:2px 0 6px">判断题答案填“对”或“错”。</div>';
+    if (q.type !== 'single' && q.type !== 'multiple' && !(q.options && q.options.length)) return '';
+    const opts = Array.isArray(q.options) ? q.options : [];
+    let html = '<div class="preview-label"><span>选项</span></div><div class="preview-options">';
+    opts.forEach((o, oi) => {
+      const key = String(o.key || String.fromCharCode(65 + oi));
+      html += '<div class="preview-option-row"><span class="opt-key">' + esc(key) + '</span><input class="preview-option-input" data-opt-index="' + oi + '" value="' + esc(o.text || '') + '" placeholder="选项 ' + esc(key) + '"><button class="preview-opt-del" data-del-opt="' + oi + '" type="button">删</button></div>';
+    });
+    html += '</div>';
+    if (q.type === 'single' || q.type === 'multiple') html += '<button class="preview-add-opt" data-add-opt="1" type="button" style="margin-top:6px">+ 添加选项</button>';
+    return html;
+  }
+  function renderPreviewList() {
+    const list = document.getElementById('preview-list'); const saveBtn = document.getElementById('btn-save-bank'); const toolbar = document.getElementById('import-toolbar');
+    if (!list || !saveBtn) return;
+    if (!importedPreview) { list.innerHTML = ''; saveBtn.disabled = true; if (toolbar) toolbar.classList.add('hidden'); setImportCount(''); return; }
+    if (toolbar) toolbar.classList.remove('hidden');
     saveBtn.disabled = false;
+    const titleEl = document.getElementById('import-bank-title'); if (titleEl) titleEl.value = importedPreview.title || '';
     list.innerHTML = importedPreview.questions.map((q, i) =>
       '<div class="preview-row" data-i="' + i + '">' +
-        '<div class="row-top"><select data-field="type">' +
+        '<div class="row-top"><span class="q-number">#' + (i + 1) + ((q.images && q.images.length) ? ' · 含图' : '') + '</span><select class="type-select" data-field="type">' +
           Object.keys(TYPE_NAMES).map(t => '<option value="' + t + '"' + (q.type === t ? ' selected' : '') + '>' + TYPE_NAMES[t] + '</option>').join('') +
-        '</select><div class="stem">' + richText(q.stem) + '</div><button class="preview-del" data-del="' + i + '" type="button">删除</button></div>' +
-        '<div class="row-fields"><input class="preview-input" data-field="answer" value="' + esc(q.answer) + '" placeholder="参考答案/选项字母"><input class="preview-input" data-field="explanation" value="' + esc(q.explanation) + '" placeholder="解析（可留空）"></div>' +
-      '</div>').join('');
-    list.querySelectorAll('[data-del]').forEach(btn => { btn.onclick = () => { const i = Number(btn.getAttribute('data-del')); if (!importedPreview) return; importedPreview.questions.splice(i, 1); renderPreview(); const cnt = document.getElementById('import-count'); if (cnt) cnt.textContent = importedPreview.questions.length + ' 题'; }; });
+        '</select><button class="preview-del" data-del="' + i + '" type="button">删除</button></div>' +
+        '<div class="preview-label"><span>题干（支持 LaTeX 公式）</span></div>' +
+        '<textarea class="preview-textarea" data-field="stem" rows="2" placeholder="题干">' + esc(q.stem || '') + '</textarea>' +
+        previewOptionsHtml(q) +
+        '<div class="preview-label"><span>章节</span></div>' +
+        '<input class="input" data-field="chapter" list="chapter-options" value="' + esc(q.chapter || '') + '" placeholder="章节（可批量设置）">' +
+        '<div class="preview-label"><span>答案</span></div>' +
+        '<input class="input" data-field="answer" value="' + esc(q.answer || '') + '" placeholder="' + esc(previewAnswerPlaceholder(q)) + '">' +
+        '<div class="preview-label"><span>解析（可留空）</span></div>' +
+        '<textarea class="preview-textarea" data-field="explanation" rows="2" placeholder="解析">' + esc(q.explanation || '') + '</textarea>' +
+      '</div>').join('') || '<div class="setting-help">预览为空，请删除后重新选择文件。</div>';
+    updatePreviewTools();
+  }
+  function renderPreview() { renderPreviewList(); }
+  function onPreviewInput(e) {
+    const row = e.target.closest && e.target.closest('.preview-row'); if (!row || !importedPreview) return;
+    const q = importedPreview.questions[Number(row.getAttribute('data-i'))]; if (!q) return;
+    if (e.target.matches('[data-field]')) {
+      const field = e.target.getAttribute('data-field'); if (field === 'type') return;
+      if (field === 'stem' || field === 'chapter' || field === 'answer' || field === 'explanation') q[field] = e.target.value;
+      row.classList.remove('is-invalid');
+    } else if (e.target.matches('[data-opt-index]')) {
+      const idx = Number(e.target.getAttribute('data-opt-index')); if (q.options && q.options[idx]) q.options[idx].text = e.target.value;
+    }
+  }
+  function onPreviewChange(e) {
+    if (!importedPreview) return;
+    if (e.target.matches && e.target.matches('select[data-field="type"]')) {
+      const row = e.target.closest('.preview-row'); const q = row ? importedPreview.questions[Number(row.getAttribute('data-i'))] : null; if (!q) return;
+      setPreviewQuestionType(q, e.target.value); renderPreviewList();
+    } else { onPreviewInput(e); }
+  }
+  function onPreviewClick(e) {
+    if (!importedPreview) return;
+    const t = e.target.closest && e.target.closest('[data-del],[data-del-opt],[data-add-opt]'); if (!t) return;
+    const row = t.closest('.preview-row'); const i = row ? Number(row.getAttribute('data-i')) : -1; const q = importedPreview.questions[i]; if (!q) return;
+    if (t.hasAttribute('data-del')) {
+      importedPreview.questions.splice(i, 1); renderPreviewList(); return;
+    }
+    if (t.hasAttribute('data-del-opt')) {
+      const oi = Number(t.getAttribute('data-del-opt')); if (q.options) q.options.splice(oi, 1);
+      q.options = (q.options || []).map((o, idx) => ({ key: String.fromCharCode(65 + idx), text: o.text || '' }));
+      renderPreviewList(); return;
+    }
+    if (t.hasAttribute('data-add-opt')) {
+      if (!Array.isArray(q.options)) q.options = [];
+      if (q.options.length >= 8) { toast('每题最多 8 个选项'); return; }
+      if (!q.options.length) { q.options.push({ key: 'A', text: '' }, { key: 'B', text: '' }, { key: 'C', text: '' }, { key: 'D', text: '' }); }
+      else { const used = new Set(q.options.map(o => String(o.key || '').toUpperCase())); let next = 'A'; for (let c = 0; c < 8; c++) { const k = String.fromCharCode(65 + c); if (!used.has(k)) { next = k; break; } } q.options.push({ key: next, text: '' }); }
+      renderPreviewList(); return;
+    }
+  }
+  function applyBatchPreview() {
+    if (!importedPreview || !importedPreview.questions.length) return;
+    const typeEl = document.getElementById('batch-type-select'); const chapterEl = document.getElementById('batch-chapter-input');
+    const type = typeEl ? typeEl.value : ''; const chapter = chapterEl ? chapterEl.value.trim() : '';
+    if (!type && !chapter) { toast('请先选择题型或填写章节'); return; }
+    importedPreview.questions.forEach(q => { if (type) setPreviewQuestionType(q, type); if (chapter) q.chapter = chapter; });
+    if (typeEl) typeEl.value = ''; if (chapterEl) chapterEl.value = '';
+    renderPreviewList(); toast('已应用到全部 ' + importedPreview.questions.length + ' 道题');
+  }
+  function dedupePreview() {
+    if (!importedPreview) return;
+    const dups = previewDuplicateSet(importedPreview.questions);
+    if (!dups.size) { toast('没有发现重复题'); return; }
+    importedPreview.questions = importedPreview.questions.filter((_, i) => !dups.has(i));
+    renderPreviewList(); toast('已删除 ' + dups.size + ' 道重复题');
   }
   function saveImportedBank() {
     if (!importedPreview) return;
-    const rows = [...document.querySelectorAll('#preview-list .preview-row')];
-    const questions = [];
-    rows.forEach(row => { const i = Number(row.getAttribute('data-i')); const q = importedPreview.questions[i]; if (!q) return;
-      questions.push({ id: questions.length + 1, type: row.querySelector('[data-field=type]').value, stem: q.stem, options: q.options || [], answer: row.querySelector('[data-field=answer]').value.trim(), answerText: q.answerText || '', explanation: row.querySelector('[data-field=explanation]').value.trim(), note: q.note || '', chapter: q.chapter || inferChapter(q.stem), images: q.images || [] });
+    const titleEl = document.getElementById('import-bank-title');
+    const title = (titleEl ? titleEl.value.trim() : '') || importedPreview.title || ('导入题库 ' + dateKey());
+    const questions = []; const invalid = [];
+    importedPreview.questions.forEach((q, i) => {
+      const stem = String(q.stem || '').trim();
+      if (!stem) { invalid.push(i); return; }
+      const type = TYPE_NAMES[q.type] ? q.type : 'single';
+      let options = (q.options || []).map((o, oi) => ({ key: String(o.key || String.fromCharCode(65 + oi)), text: String(o.text || '').trim() })).filter(o => o.text);
+      let answer = String(q.answer || '').trim();
+      if (type === 'judge') {
+        if (!answer) { invalid.push(i); return; }
+        answer = normJudge(answer); options = [{ key: '对', text: '对（正确）' }, { key: '错', text: '错（错误）' }];
+      } else if (type === 'single' || type === 'multiple') {
+        options = (Array.isArray(q.options) ? q.options : []).map((o, oi) => ({ key: String.fromCharCode(65 + oi), text: String(o.text || '').trim() })).filter(o => o.text);
+        answer = normChoice(answer);
+        if (!options.length || !answer) { invalid.push(i); return; }
+      } else {
+        options = []; answer = String(q.answer || '').trim();
+      }
+      questions.push({ id: questions.length + 1, type, stem, options, answer, answerText: q.answerText || '', explanation: String(q.explanation || '').trim(), note: q.note || '', chapter: String(q.chapter || '').trim() || '未分类', images: q.images || [] });
     });
+    if (invalid.length) {
+      invalid.forEach(i => { const row = document.querySelector('#preview-list .preview-row[data-i="' + i + '"]'); if (row) row.classList.add('is-invalid'); });
+      const first = document.querySelector('#preview-list .preview-row.is-invalid'); if (first && first.scrollIntoView) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      toast('还有 ' + invalid.length + ' 道题缺少题干、选项或答案（已标红）'); return;
+    }
     if (!questions.length) { toast('题库为空，不能保存'); return; }
-    const id = 'import-' + Date.now();
-    banks[id] = { id, title: importedPreview.title, shortTitle: importedPreview.title, course: importedPreview.title, source: importedPreview.source, createdAt: Date.now(), questions };
-    saveBanks(); switchBank(id); closeModal('import-modal'); toast('已保存题库：' + questions.length + ' 题');
+    const id = 'import-' + Date.now(); const now = Date.now();
+    banks[id] = { id, title, shortTitle: title, course: title, source: importedPreview.source || '导入', createdAt: now, updatedAt: now, questions };
+    saveBanks();
+    importedPreview = null; renderPreview();
+    closeModal('import-modal'); switchBank(id); toast('已保存题库：' + questions.length + ' 题');
   }
 
   /* ---------------- Home ---------------- */
@@ -1708,7 +1980,7 @@ html[data-theme="dark"] .weak-item b{color:#e5edff}
       const user = '请根据下面这道题，生成 3 道考查同一知识点但数字、情境或问法不同的新题。\n\n例题：\n' + q.stem + '\n' + opts + '\n答案：' + q.answer + '\n解析：' + (q.explanation || '无') + '\n\n要求：1) 全部为单选题，每题 4 个选项；2) 只有一个正确答案；3) 不照抄原题；4) 只输出 JSON 数组，不要 markdown 代码块和多余解释。数组元素格式：{"type":"single","stem":"题干","options":[{"key":"A","text":"..."},{"key":"B","text":"..."},{"key":"C","text":"..."},{"key":"D","text":"..."}],"answer":"B","explanation":"解析"}';
       const text = await requestDeepSeek([{ role: 'system', content: '你是严谨的课程命题老师，题目必须符合课程知识，答案准确。只输出 JSON。' }, { role: 'user', content: user }], settings.model, key, 1800, 0.7);
       const arr = extractJsonArray(text); if (!arr || !arr.length) throw new Error('AI 返回的题目格式无法解析');
-      const qs = normalizeQuestions(arr); if (!qs.length) throw new Error('没有解析出有效题目');
+      const qs = normalizeQuestions(arr, { defaultChapter: chapterOf(q) }); if (!qs.length) throw new Error('没有解析出有效题目');
       importedPreview = { title: 'AI同类题·第' + q.id + '题', source: 'DeepSeek 同类题（基于第 ' + q.id + ' 题）', questions: qs };
       renderPreview();
       document.getElementById('import-count').textContent = qs.length + ' 题';
@@ -1790,7 +2062,9 @@ html[data-theme="dark"] .weak-item b{color:#e5edff}
     document.getElementById('input-webdav-pass').value = settings.webdavPass || '';
     document.getElementById('test-result').textContent = '';
     document.getElementById('test-result').className = 'test-result';
-    document.getElementById('webdav-status').textContent = '';
+    const syncBadge = document.getElementById('sync-badge');
+    if (syncBadge) syncBadge.textContent = settings.lastWebdavSyncAt ? '同步于 ' + formatSyncTime(settings.lastWebdavSyncAt).slice(5) : '本地优先';
+    document.getElementById('webdav-status').textContent = syncStatusText();
     document.getElementById('update-status').textContent = '';
     const verEl = document.getElementById('app-version'); if (verEl) verEl.textContent = 'v' + APP_VERSION;
     updateAiCount(); setBatchStatus('');
@@ -1894,9 +2168,30 @@ html[data-theme="dark"] .weak-item b{color:#e5edff}
     }
     return JSON.parse(new TextDecoder().decode(bytes));
   }
+  function deviceLabel() { return (window.AndroidHttp && typeof window.AndroidHttp.request === 'function') ? '安卓 App' : '网页版'; }
+  function getExtraBanks() { const extra = {}; Object.keys(banks).forEach(id => { if (banks[id] !== BUILTIN) extra[id] = banks[id]; }); return extra; }
+  function formatSyncTime(ts) {
+    if (!ts) return '';
+    const d = new Date(Number(ts) || 0); if (isNaN(d.getTime())) return '';
+    const pad = n => String(n).padStart(2, '0');
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function recordSyncMeta(direction, summary) {
+    settings.lastWebdavSyncAt = Date.now();
+    settings.lastWebdavSyncDirection = direction || 'sync';
+    settings.lastWebdavSyncDevice = deviceLabel();
+    settings.lastWebdavSyncSummary = summary || '';
+    saveSettings();
+  }
+  function syncStatusText() {
+    if (!settings.lastWebdavSyncAt) return '';
+    const dirMap = { upload: '上传', 'merge-upload': '合并上传', download: '合并恢复' };
+    const dir = dirMap[settings.lastWebdavSyncDirection] || '同步';
+    return '上次同步：' + formatSyncTime(settings.lastWebdavSyncAt) + '（' + dir + '，' + (settings.lastWebdavSyncDevice || deviceLabel()) + '）' + (settings.lastWebdavSyncSummary ? ' · ' + settings.lastWebdavSyncSummary : '');
+  }
   function buildBackupPayload() {
-    const extra = {}; Object.keys(banks).forEach(id => { if (banks[id] !== BUILTIN) extra[id] = banks[id]; });
-    return { app: APP_NAME, backupVersion: 2, appVersion: APP_VERSION, exportedAt: Date.now(), settings: { model: settings.model, autoAI: settings.autoAI, activeBank: activeBankId, activeType: ui.activeType, dailyGoal: settings.dailyGoal, theme: settings.theme }, banks: extra, data: safeGet(LS_DATA, null) || {} };
+    const extra = getExtraBanks();
+    return { app: APP_NAME, backupVersion: 2, appVersion: APP_VERSION, exportedAt: Date.now(), syncMeta: { updatedAt: Date.now(), device: deviceLabel() }, settings: { model: settings.model, autoAI: settings.autoAI, activeBank: activeBankId, activeType: ui.activeType, dailyGoal: settings.dailyGoal, theme: settings.theme }, banks: extra, data: safeGet(LS_DATA, null) || {} };
   }
   function exportBackup() {
     downloadBlob('AI刷题机-全量备份-' + dateKey() + '.json', 'application/json', JSON.stringify(buildBackupPayload()));
@@ -1921,6 +2216,99 @@ html[data-theme="dark"] .weak-item b{color:#e5edff}
     if (raw.data && typeof raw.data === 'object') { if (!safeSet(LS_DATA, raw.data)) throw new Error('记录数据过大，保存失败'); }
     if (raw.settings && typeof raw.settings === 'object') { const st = Object.assign({}, settings, raw.settings, curDav); st.apiKey = curKey; safeSet(LS_SETTINGS, st); }
     toast('备份已恢复，正在重新载入…'); setTimeout(() => location.reload(), 500); return true;
+  }
+  function bankContentKey(bank) {
+    try { return JSON.stringify({ title: bank && bank.title, shortTitle: bank && bank.shortTitle, questions: (bank && bank.questions) || [] }); } catch (e) { return ''; }
+  }
+  function mergeBankCollections(incomingBanks) {
+    const builtinId = BUILTIN.id || 'builtin';
+    const cleaned = {};
+    Object.keys(incomingBanks || {}).forEach(id => { const b = incomingBanks[id]; if (id === builtinId || !b || !Array.isArray(b.questions)) return; cleaned[id] = Object.assign({}, b, { id }); });
+    const localExtra = getExtraBanks();
+    const out = Object.assign({}, localExtra);
+    let added = 0, updated = 0, conflicts = 0;
+    const now = Date.now();
+    Object.keys(cleaned).forEach(id => {
+      const inc = cleaned[id]; const cur = out[id];
+      if (!cur) { const copy = Object.assign({}, inc); if (!copy.createdAt) copy.createdAt = now; if (!copy.updatedAt) copy.updatedAt = copy.createdAt; out[id] = copy; added++; return; }
+      if (bankContentKey(cur) === bankContentKey(inc)) {
+        const lt = Number(cur.updatedAt || cur.createdAt || 0), it = Number(inc.updatedAt || inc.createdAt || 0);
+        if (it > lt) out[id] = Object.assign({}, cur, { updatedAt: it });
+        return;
+      }
+      const lt = Number(cur.updatedAt || cur.createdAt || 0), it = Number(inc.updatedAt || inc.createdAt || 0);
+      const incNewer = it > lt; const newest = incNewer ? inc : cur; const older = incNewer ? cur : inc;
+      out[id] = Object.assign({}, newest, { id });
+      if (incNewer) updated++;
+      const olderKey = bankContentKey(older);
+      const alreadySaved = Object.keys(out).some(k => k !== id && bankContentKey(out[k]) === olderKey);
+      if (!alreadySaved) {
+        let cid = id + '-conflict-' + now; let n = 1; while (out[cid] || banks[cid]) { cid = id + '-conflict-' + now + '-' + (++n); }
+        const olderTitle = String(older.title || '题库');
+        out[cid] = Object.assign({}, older, { id: cid, title: olderTitle + '（冲突副本）', shortTitle: olderTitle + '（冲突副本）', conflictOf: id, createdAt: now, updatedAt: now });
+        conflicts++;
+      }
+    });
+    const changed = added > 0 || updated > 0 || conflicts > 0;
+    if (changed) {
+      Object.keys(banks).forEach(id => { if (banks[id] !== BUILTIN) delete banks[id]; });
+      Object.keys(out).forEach(id => { banks[id] = out[id]; });
+      if (!safeSet(LS_BANKS, out)) throw new Error('题库数据过大，保存失败');
+    }
+    return { added, updated, conflicts, changed };
+  }
+  function mergeRecordData(incomingData) {
+    saveData();
+    const all = safeGet(LS_DATA, null) || {};
+    let changed = false;
+    Object.keys(incomingData || {}).forEach(bankId => {
+      const inc = incomingData[bankId] || {}; const cur = all[bankId] || {};
+      const progress = Object.assign({}, cur.progress || {});
+      Object.keys(inc.progress || {}).forEach(id => { const a = progress[id], b = inc.progress[id]; if (!b) return; if (!a || (Number(b.ts) || 0) >= (Number(a.ts) || 0)) progress[id] = b; });
+      const favorites = Object.assign({}, cur.favorites || {}); Object.keys(inc.favorites || {}).forEach(id => { if (inc.favorites[id]) favorites[id] = true; });
+      const notes = Object.assign({}, cur.notes || {}); Object.keys(inc.notes || {}).forEach(id => { const a = String(notes[id] || ''), b = String(inc.notes[id] || ''); if (b && b.length >= a.length) notes[id] = b; });
+      const daily = Object.assign({}, cur.daily || {}); Object.keys(inc.daily || {}).forEach(k => { const a = daily[k] || {}, b = inc.daily[k] || {}; daily[k] = { count: Math.max(a.count || 0, b.count || 0), correct: Math.max(a.correct || 0, b.correct || 0), timeMs: Math.max(a.timeMs || 0, b.timeMs || 0) }; });
+      const eh = [], seenEh = new Set();
+      [...(cur.examHistory || []), ...(inc.examHistory || [])].forEach(h => { const key = (h.ts || 0) + '|' + (h.score || 0) + '|' + (h.total || 0); if (!seenEh.has(key)) { seenEh.add(key); eh.push(h); } });
+      eh.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+      const chats = Object.assign({}, cur.chats || {});
+      Object.keys(inc.chats || {}).forEach(qid => {
+        const a = Array.isArray(chats[qid]) ? chats[qid] : []; const b = inc.chats[qid]; if (!Array.isArray(b) || !b.length) return;
+        const map = new Map(); [...a, ...b].forEach(m => { const key = (m.ts || 0) + '|' + (m.role || '') + '|' + String(m.content || ''); if (!map.has(key)) map.set(key, m); });
+        chats[qid] = [...map.values()].sort((x, y) => (x.ts || 0) - (y.ts || 0)).slice(-30);
+      });
+      const aiDetails = Object.assign({}, cur.aiDetails || {});
+      Object.keys(inc.aiDetails || {}).forEach(qid => { const b = String(inc.aiDetails[qid] || ''), a = String(aiDetails[qid] || ''); if (b && b.length > a.length) aiDetails[qid] = b; });
+      const diagnosis = String(inc.diagnosis || '').length > String(cur.diagnosis || '').length ? String(inc.diagnosis || '') : String(cur.diagnosis || '');
+      const next = Object.assign({}, cur, { progress, favorites, notes, daily, examHistory: eh.slice(-30), chats, aiDetails, diagnosis });
+      if (JSON.stringify(next) !== JSON.stringify(cur)) { all[bankId] = next; changed = true; }
+    });
+    if (changed && !safeSet(LS_DATA, all)) throw new Error('本地存储空间不足，同步失败');
+    return { changed, all };
+  }
+  function summarizeBackup(raw) {
+    const extra = (raw && raw.banks && typeof raw.banks === 'object') ? raw.banks : {};
+    const extraIds = Object.keys(extra);
+    let qCount = 0; extraIds.forEach(id => { const b = extra[id]; if (b && Array.isArray(b.questions)) qCount += b.questions.length; });
+    const dataScope = (raw && raw.data && typeof raw.data === 'object') ? raw.data : {};
+    let answered = 0;
+    Object.keys(dataScope).forEach(id => { const p = dataScope[id] && dataScope[id].progress || {}; Object.keys(p).forEach(qid => { if (p[qid] && p[qid].submitted) answered++; }); });
+    const meta = raw && raw.syncMeta || {}; const when = Number(meta.updatedAt || (raw && raw.exportedAt)) || 0;
+    return { bankCount: extraIds.length, qCount, answered, when, desc: (extraIds.length ? extraIds.length + ' 个自建题库（' + qCount + ' 题）' : '不含自建题库') + ' · ' + answered + ' 条已答题记录' + (when ? ' · 更新于 ' + formatSyncTime(when) : '') };
+  }
+  function mergeBackupPayload(raw) {
+    if (!raw || typeof raw !== 'object' || (!raw.data && !raw.banks)) throw new Error('不是有效的 AI刷题机 备份文件');
+    saveData();
+    const incomingBanks = (raw.banks && typeof raw.banks === 'object') ? raw.banks : {};
+    const bankRes = mergeBankCollections(incomingBanks);
+    const dataRes = mergeRecordData((raw.data && typeof raw.data === 'object') ? raw.data : {});
+    const parts = [];
+    if (bankRes.added) parts.push('新增 ' + bankRes.added + ' 个题库');
+    if (bankRes.updated) parts.push('更新 ' + bankRes.updated + ' 个题库');
+    if (bankRes.conflicts) parts.push('保留 ' + bankRes.conflicts + ' 个冲突副本');
+    if (!bankRes.added && !bankRes.updated && !bankRes.conflicts) parts.push('题库无变化');
+    parts.push(dataRes.changed ? '刷题记录已合并' : '刷题记录无变化');
+    return { changed: bankRes.changed || dataRes.changed, summary: parts.join(' / '), banks: bankRes, data: dataRes };
   }
   async function restoreBackupFile(ev) {
     const file = ev.target.files && ev.target.files[0]; if (!file) return;
@@ -1951,6 +2339,10 @@ html[data-theme="dark"] .weak-item b{color:#e5edff}
     if (/\.json(\?.*)?$/i.test(base)) return base;
     return base.replace(/\/+$/g, '') + '/aiquiz-backup.json';
   }
+  function webdavError(status) {
+    const msg = (status === 401 || status === 403) ? 'WebDAV 认证失败（' + status + '），请检查用户名和应用密码' : 'WebDAV 请求失败（' + status + '）';
+    const err = new Error(msg); err.status = status; return err;
+  }
   async function webdavFetch(method, url, user, pass, body, contentType) {
     const headers = { 'Authorization': 'Basic ' + bytesToB64(new TextEncoder().encode((user || '') + ':' + (pass || ''))) };
     if (contentType) headers['Content-Type'] = contentType;
@@ -1961,15 +2353,13 @@ html[data-theme="dark"] .weak-item b{color:#e5edff}
       let r; try { r = JSON.parse(raw); } catch (e) { throw new Error('WebDAV 返回异常'); }
       const status = Number(r && r.status) || 0;
       if (!status) throw new Error('WebDAV 网络请求失败' + (r && r.error ? '：' + String(r.error).slice(0, 60) : ''));
-      if (status === 401 || status === 403) throw new Error('WebDAV 认证失败（' + status + '），请检查用户名和应用密码');
-      if (status < 200 || status >= 300) throw new Error('WebDAV 请求失败（' + status + '）');
+      if (status < 200 || status >= 300) throw webdavError(status);
       return (r && r.body) || '';
     }
     let res;
     try { res = await fetch(url, { method, headers, body: body == null ? undefined : body }); }
-    catch (e) { throw new Error('WebDAV 请求失败，可能是网络或浏览器跨域（CORS）限制；可改用加密备份文件或安卓 App'); }
-    if (res.status === 401 || res.status === 403) throw new Error('WebDAV 认证失败（' + res.status + '），请检查用户名和应用密码');
-    if (!res.ok) throw new Error('WebDAV 请求失败（' + res.status + '）');
+    catch (e) { const err = new Error('WebDAV 请求失败，可能是网络或浏览器跨域（CORS）限制；可改用加密备份文件或安卓 App'); err.status = 0; throw err; }
+    if (!res.ok) throw webdavError(res.status);
     return await res.text();
   }
   async function webdavUpload() {
@@ -1977,12 +2367,30 @@ html[data-theme="dark"] .weak-item b{color:#e5edff}
     const url = webdavFileUrl();
     if (!url) { toast('请先填写 WebDAV 地址'); setWebdavStatus('请先填写 WebDAV 地址'); return; }
     if (!settings.backupPass || settings.backupPass.length < 4) { toast('请先填写至少 4 位备份密码'); setWebdavStatus('云端备份需要先用备份密码加密'); return; }
-    setWebdavStatus('正在加密并上传到 WebDAV…');
+    setWebdavStatus('正在检查云端备份并按题库合并…');
     try {
+      let mergedAny = false;
+      const remoteText = await webdavFetch('GET', url, settings.webdavUser, settings.webdavPass).catch(e => { if (e && e.status === 404) return ''; throw e; });
+      if (remoteText && remoteText.trim()) {
+        let raw = JSON.parse(remoteText);
+        if (raw && raw.encrypted) {
+          if (!settings.backupPass) throw new Error('云端是加密备份，请先填写备份密码');
+          raw = await decryptEnvelope(raw, settings.backupPass);
+        }
+        const merged = mergeBackupPayload(raw);
+        mergedAny = merged.changed;
+        if (mergedAny) toast('已先合并云端更新：' + merged.summary);
+      }
+      setWebdavStatus('正在加密并上传到 WebDAV…');
       const env = await encryptJson(buildBackupPayload(), settings.backupPass);
       await webdavFetch('PUT', url, settings.webdavUser, settings.webdavPass, JSON.stringify(env), 'application/json; charset=utf-8');
-      setWebdavStatus('上传成功：' + url); toast('已加密上传到 WebDAV');
-    } catch (e) { const msg = e && e.message ? e.message : '上传失败'; setWebdavStatus('上传失败：' + msg); toast('上传失败：' + msg); }
+      const bankCount = Object.keys(getExtraBanks()).length;
+      const summary = '已同步 ' + bankCount + ' 个自建题库';
+      recordSyncMeta(mergedAny ? 'merge-upload' : 'upload', summary);
+      setWebdavStatus((mergedAny ? '已合并云端更新并加密上传' : '上传成功') + '（' + summary + '）· ' + syncStatusText() + ' · ' + url);
+      toast(mergedAny ? '已合并云端更新并上传' : '已加密上传到 WebDAV');
+      if (mergedAny) setTimeout(() => location.reload(), 800);
+    } catch (e) { const msg = e && e.message ? e.message : '上传失败'; setWebdavStatus('上传失败（未覆盖云端）：' + msg); toast('上传失败：' + msg); }
   }
   async function webdavDownload() {
     saveSyncSettings(true);
@@ -1996,22 +2404,35 @@ html[data-theme="dark"] .weak-item b{color:#e5edff}
         if (!settings.backupPass) throw new Error('云端是加密备份，请先填写备份密码');
         raw = await decryptEnvelope(raw, settings.backupPass);
       }
-      const ok = await applyBackupPayload(raw);
-      if (ok) setWebdavStatus('恢复成功，正在重新载入…');
-      else setWebdavStatus('已取消恢复');
-    } catch (e) { const msg = e && e.message ? e.message : '恢复失败'; setWebdavStatus('恢复失败：' + msg); toast('恢复失败：' + msg); }
+      const info = summarizeBackup(raw);
+      const confirmText = '将从云端按题库合并到本机：\n\n云端备份：' + info.desc + '\n\n合并规则：\n· 进度取较新记录，错题/收藏取并集，笔记取较完整，每日统计、考试记录和 AI 追问去重合并；\n· 自建题库：新题库加入本机；同 ID 内容不同时保留较新版本，旧版另存“冲突副本”；\n· 本机设置、DeepSeek Key、WebDAV 配置和备份密码保留本机。\n\n不会整份覆盖本机，继续合并吗？';
+      if (!window.confirm(confirmText)) { setWebdavStatus('已取消合并恢复'); return; }
+      const res = mergeBackupPayload(raw);
+      recordSyncMeta('download', res.summary);
+      if (res.changed) {
+        setWebdavStatus('合并成功：' + res.summary + ' · ' + syncStatusText() + '，正在重新载入…'); toast('合并成功，正在重新载入…');
+        setTimeout(() => location.reload(), 650);
+      } else {
+        setWebdavStatus('云端与本机已一致：' + res.summary + ' · ' + syncStatusText()); toast('云端与本机已一致');
+      }
+    } catch (e) { const msg = e && e.message ? e.message : '恢复失败'; setWebdavStatus('合并恢复失败：' + msg); toast('合并恢复失败：' + msg); }
   }
-  function buildSyncPayload() {
+  function buildSyncPayload(mode) {
+    const full = mode === 'full';
     const all = safeGet(LS_DATA, null) || {}; const lite = {};
     Object.keys(all).forEach(bankId => {
       const d = all[bankId] || {};
-      lite[bankId] = { progress: d.progress || {}, favorites: d.favorites || {}, notes: d.notes || {}, daily: d.daily || {}, examHistory: Array.isArray(d.examHistory) ? d.examHistory.slice(-20) : [] };
+      const rec = { progress: d.progress || {}, favorites: d.favorites || {}, notes: d.notes || {}, daily: d.daily || {}, examHistory: Array.isArray(d.examHistory) ? d.examHistory.slice(-20) : [] };
+      if (full) { rec.chats = d.chats || {}; rec.diagnosis = d.diagnosis || ''; }
+      lite[bankId] = rec;
     });
-    return { app: APP_NAME, syncVersion: 1, createdAt: Date.now(), settings: { model: settings.model, autoAI: settings.autoAI, dailyGoal: settings.dailyGoal, theme: settings.theme }, data: lite };
+    const payload = { app: APP_NAME, syncVersion: 2, mode: full ? 'full' : 'lite', createdAt: Date.now(), settings: { model: settings.model, autoAI: settings.autoAI, dailyGoal: settings.dailyGoal, theme: settings.theme }, data: lite };
+    if (full) payload.banks = getExtraBanks();
+    return payload;
   }
-  async function encodeSyncPayload() {
+  async function encodeSyncPayload(mode) {
     if (typeof CompressionStream === 'undefined') throw new Error('当前浏览器不支持压缩同步码，请改用加密备份或 WebDAV');
-    const bytes = new TextEncoder().encode(JSON.stringify(buildSyncPayload()));
+    const bytes = new TextEncoder().encode(JSON.stringify(buildSyncPayload(mode)));
     return SYNC_PREFIX + bytesToB64Url(await gzipBytes(bytes));
   }
   async function decodeSyncCode(code) {
@@ -2024,37 +2445,44 @@ html[data-theme="dark"] .weak-item b{color:#e5edff}
     return obj;
   }
   function mergeSyncPayload(incoming) {
-    const all = safeGet(LS_DATA, null) || {};
-    Object.keys(incoming.data || {}).forEach(bankId => {
-      const inc = incoming.data[bankId] || {}, cur = all[bankId] || {};
-      const progress = Object.assign({}, cur.progress || {});
-      Object.keys(inc.progress || {}).forEach(id => { const a = progress[id], b = inc.progress[id]; if (!a) progress[id] = b; else if ((Number(b.ts) || 0) >= (Number(a.ts) || 0)) progress[id] = b; });
-      const favorites = Object.assign({}, cur.favorites || {}); Object.keys(inc.favorites || {}).forEach(id => { if (inc.favorites[id]) favorites[id] = true; });
-      const notes = Object.assign({}, cur.notes || {}); Object.keys(inc.notes || {}).forEach(id => { const a = String(notes[id] || ''), b = String(inc.notes[id] || ''); if (b && b.length >= a.length) notes[id] = b; });
-      const daily = Object.assign({}, cur.daily || {}); Object.keys(inc.daily || {}).forEach(k => { const a = daily[k] || {}, b = inc.daily[k] || {}; daily[k] = { count: Math.max(a.count || 0, b.count || 0), correct: Math.max(a.correct || 0, b.correct || 0), timeMs: Math.max(a.timeMs || 0, b.timeMs || 0) }; });
-      const eh = [], seen = new Set();
-      [...(cur.examHistory || []), ...(inc.examHistory || [])].forEach(h => { const key = (h.ts || 0) + '|' + (h.score || 0) + '|' + (h.total || 0); if (!seen.has(key)) { seen.add(key); eh.push(h); } });
-      eh.sort((a, b) => (a.ts || 0) - (b.ts || 0));
-      all[bankId] = Object.assign({}, cur, { progress, favorites, notes, daily, examHistory: eh.slice(-30) });
-    });
-    if (!safeSet(LS_DATA, all)) throw new Error('本地存储空间不足，同步失败');
-    const incSet = incoming.settings || {}; const st = Object.assign({}, settings);
+    let bankRes = { added: 0, updated: 0, conflicts: 0, changed: false };
+    if (incoming && incoming.banks && typeof incoming.banks === 'object' && Object.keys(incoming.banks).length) bankRes = mergeBankCollections(incoming.banks);
+    const dataRes = mergeRecordData((incoming && incoming.data) || {});
+    const incSet = (incoming && incoming.settings) || {}; const st = Object.assign({}, settings);
     ['model', 'autoAI', 'dailyGoal', 'theme'].forEach(k => { if (incSet[k] !== undefined) st[k] = incSet[k]; });
     settings = st; saveSettings(); applyTheme();
+    const parts = [];
+    if (bankRes.added) parts.push('新增 ' + bankRes.added + ' 个题库');
+    if (bankRes.updated) parts.push('更新 ' + bankRes.updated + ' 个题库');
+    if (bankRes.conflicts) parts.push('保留 ' + bankRes.conflicts + ' 个冲突副本');
+    if (!bankRes.added && !bankRes.updated && !bankRes.conflicts) parts.push('题库无变化');
+    parts.push(dataRes.changed ? '刷题记录已合并' : '刷题记录无变化');
+    return { changed: bankRes.changed || dataRes.changed, summary: parts.join(' / '), banks: bankRes, data: dataRes };
   }
   async function renderQrShow() {
-    const body = document.getElementById('qr-body'); body.innerHTML = '<div class="ai-loading"><span class="spinner"></span>正在压缩并生成同步二维码…</div>';
+    const body = document.getElementById('qr-body'); if (!body) return;
+    const mode = ui.qrMode === 'full' ? 'full' : 'lite';
+    const renderId = (ui.qrRenderId || 0) + 1; ui.qrRenderId = renderId;
+    body.innerHTML = '<div class="qr-mode-tabs"><button type="button" data-qr-mode="lite" class="' + (mode === 'lite' ? 'active' : '') + '">仅刷题记录</button><button type="button" data-qr-mode="full" class="' + (mode === 'full' ? 'active' : '') + '">全部（含自建题库）</button></div><div id="qr-show-content"><div class="ai-loading"><span class="spinner"></span>正在压缩并生成同步二维码…</div></div>';
+    body.querySelectorAll('[data-qr-mode]').forEach(btn => btn.addEventListener('click', () => { ui.qrMode = btn.getAttribute('data-qr-mode'); renderQrShow(); }));
+    const content = document.getElementById('qr-show-content');
     try {
-      const code = await encodeSyncPayload();
+      const code = await encodeSyncPayload(mode);
+      if (renderId !== ui.qrRenderId) return;
       if (typeof window.qrcode !== 'function') throw new Error('二维码组件未加载');
-      if (code.length > 3200) throw new Error('同步数据较大，单个二维码装不下，请改用加密备份文件或 WebDAV 同步');
+      if (code.length > 3200) throw new Error(mode === 'full' ? '包含自建题库后数据较大，单个二维码装不下；可改用“仅刷题记录”同步进度，或使用加密备份文件 / WebDAV 同步题库' : '同步数据较大，单个二维码装不下，请改用加密备份文件或 WebDAV 同步');
       const qr = window.qrcode(0, 'L'); qr.addData(code); qr.make();
-      body.innerHTML = '<div class="qr-box" id="qr-box">' + qr.createSvgTag(4, 4) + '</div><div class="setting-help">用另一台设备打开「扫码 / 粘贴同步码」扫描；也可以复制下方同步码发给另一台设备粘贴。同步码包含刷题进度、错题、收藏、笔记、每日统计和考试记录，不包含 DeepSeek Key、题库和 AI 缓存。</div><textarea id="qr-code-text" class="short-input sync-code" readonly>' + esc(code) + '</textarea>';
+      const extraCount = Object.keys(getExtraBanks()).length;
+      const help = mode === 'full'
+        ? '用另一台设备打开「扫码 / 粘贴同步码」扫描；也可以复制下方同步码发给另一台设备粘贴。当前模式会同步自建题库（' + extraCount + ' 个）以及刷题进度、错题、收藏、笔记、每日统计、考试记录和 AI 追问，不包含 DeepSeek Key 和 AI 详解缓存。'
+        : '用另一台设备打开「扫码 / 粘贴同步码」扫描；也可以复制下方同步码发给另一台设备粘贴。当前模式仅同步刷题进度、错题、收藏、笔记、每日统计和考试记录，不包含自建题库、DeepSeek Key 和 AI 详解缓存；需要带题库请切换到“全部（含自建题库）”或使用加密备份 / WebDAV。';
+      content.innerHTML = '<div class="qr-box" id="qr-box">' + qr.createSvgTag(4, 4) + '</div><div class="setting-help">' + help + '</div><textarea id="qr-code-text" class="short-input sync-code" readonly>' + esc(code) + '</textarea>';
     } catch (e) {
-      body.innerHTML = '<div class="ai-err">' + esc(e && e.message ? e.message : '生成失败') + '</div><div class="setting-help">可以改用“导出加密备份”或 WebDAV 同步。</div>';
+      if (renderId !== ui.qrRenderId) return;
+      content.innerHTML = '<div class="ai-err">' + esc(e && e.message ? e.message : '生成失败') + '</div><div class="setting-help">可以改用“导出加密备份”或 WebDAV 同步。</div>';
     }
   }
-  function openQrShow() { document.getElementById('qr-modal').classList.remove('hidden'); renderQrShow(); }
+  function openQrShow() { ui.qrMode = 'lite'; document.getElementById('qr-modal').classList.remove('hidden'); renderQrShow(); }
   function openQrScan() {
     document.getElementById('qr-modal').classList.remove('hidden');
     document.getElementById('qr-body').innerHTML =
@@ -2086,9 +2514,14 @@ html[data-theme="dark"] .weak-item b{color:#e5edff}
     const status = document.getElementById('qr-status');
     try {
       const incoming = await decodeSyncCode(code);
-      if (!window.confirm('将把同步码里的刷题进度合并到本机（同一题取较新记录，收藏取并集，笔记取较完整内容）。继续吗？')) return;
-      mergeSyncPayload(incoming);
-      if (status) status.textContent = '同步成功，正在刷新…'; toast('同步完成，正在刷新…');
+      const incBankCount = incoming && incoming.banks && typeof incoming.banks === 'object' ? Object.keys(incoming.banks).length : 0;
+      let msg = '将把同步码里的刷题进度合并到本机（同一题取较新记录，收藏取并集，笔记取较完整内容）。';
+      if (incBankCount) msg += '\n同步码包含 ' + incBankCount + ' 个自建题库：新题库加入本机；同 ID 内容不同时保留较新版本，旧版另存“冲突副本”。';
+      msg += '\n继续吗？';
+      if (!window.confirm(msg)) return;
+      const res = mergeSyncPayload(incoming);
+      if (status) status.textContent = '同步成功（' + res.summary + '），正在刷新…';
+      toast('同步完成，正在刷新…');
       setTimeout(() => { closeModal('qr-modal'); location.reload(); }, 500);
     } catch (e) { const msg = e && e.message ? e.message : '同步失败'; if (status) status.textContent = msg; toast('同步失败：' + msg); }
   }
@@ -2156,6 +2589,12 @@ html[data-theme="dark"] .weak-item b{color:#e5edff}
     document.getElementById('bank-select').addEventListener('change', e => switchBank(e.target.value));
     document.getElementById('btn-delete-bank').addEventListener('click', deleteCurrentBank);
     document.getElementById('import-file').addEventListener('change', handleImportFile);
+    document.getElementById('import-bank-title').addEventListener('input', e => { if (importedPreview) importedPreview.title = e.target.value; });
+    document.getElementById('preview-list').addEventListener('input', onPreviewInput);
+    document.getElementById('preview-list').addEventListener('change', onPreviewChange);
+    document.getElementById('preview-list').addEventListener('click', onPreviewClick);
+    document.getElementById('btn-batch-apply').addEventListener('click', applyBatchPreview);
+    document.getElementById('btn-dedupe-preview').addEventListener('click', dedupePreview);
     document.getElementById('btn-save-bank').addEventListener('click', saveImportedBank);
     document.getElementById('btn-export-bank').addEventListener('click', exportBank);
     document.getElementById('btn-exam-start').addEventListener('click', () => { const count = Number(document.getElementById('exam-count').value) || 20; const minutes = Number(document.getElementById('exam-time').value) || 0; closeModal('exam-setup-modal'); startMode('exam', { count, minutes }); });
@@ -2212,6 +2651,27 @@ html[data-theme="dark"] .weak-item b{color:#e5edff}
     if (e.key === 'Enter') { e.preventDefault(); if (ui.submitted) goNext(); else submitAnswer(); } else if (e.key === 'ArrowLeft') { e.preventDefault(); goPrev(); } else if (e.key === 'ArrowRight' && ui.submitted) { e.preventDefault(); goNext(); }
   }
 
+  function initAndroidSharedImport() {
+    if (!window.AndroidImport || typeof window.AndroidImport.getPendingFile !== 'function') return;
+    let busy = false;
+    const poll = async () => {
+      if (busy) return; busy = true;
+      try {
+        const raw = window.AndroidImport.getPendingFile();
+        if (raw) {
+          const item = JSON.parse(raw);
+          if (item && item.error) { toast('分享导入失败：' + item.error); }
+          else if (item && item.base64) {
+            const bin = atob(item.base64); const bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            const file = new File([bytes], item.name || '分享题库', { type: item.mime || 'application/octet-stream' });
+            toast('已接收分享文件：' + file.name); await importFileObject(file);
+          }
+        }
+      } catch (e) { console.error(e); toast('分享导入失败：' + (e && e.message ? e.message : '数据读取失败')); }
+      finally { busy = false; }
+    };
+    setInterval(poll, 900); setTimeout(poll, 300);
+  }
   function init() {
     if (!TOTAL) { document.body.innerHTML = '<div style="padding:40px;text-align:center">题库为空，请重新生成 index.html。</div>'; return; }
     applyTheme();
@@ -2220,7 +2680,7 @@ html[data-theme="dark"] .weak-item b{color:#e5edff}
     document.getElementById('hero-title').textContent = BANK.shortTitle || BANK.title || BANK.course || APP_NAME;
     document.title = (BANK.shortTitle || BANK.title || '题库') + ' · ' + APP_NAME;
     const chip = document.querySelector('.chip[data-type="' + ui.activeType + '"]'); if (chip) chip.classList.add('active');
-    bindEvents(); showView('home');
+    bindEvents(); initAndroidSharedImport(); showView('home');
     const s = getCurrentSession(); if (s) { resetUi(); showView('quiz'); renderQuiz(); }
     setInterval(updateTimer, 1000);
     if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname !== 'appassets.androidplatform.net') navigator.serviceWorker.register('./sw.js').catch(() => {});
