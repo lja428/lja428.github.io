@@ -1,0 +1,44 @@
+name: Bootstrap v2.2.0 source
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/bootstrap-v22.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download and extract v2.2.0 bundle
+        run: |
+          set -e
+          URL="https://aka.doubaocdn.com/s/45g27jO3Qy"
+          curl -fL --retry 5 --retry-all-errors --retry-delay 2 --max-time 180 -A 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36' -o /tmp/source.zip "$URL"
+          ls -lh /tmp/source.zip
+          unzip -t /tmp/source.zip | tail -4
+          unzip -o /tmp/source.zip -d .
+
+      - name: Commit source and built site
+        run: |
+          set -e
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin main
+          git reset --soft origin/main
+          git add -A
+          git reset -q -- .github
+          git status --short | head -40
+          if git diff --cached --quiet; then
+            echo 'No source changes'
+          else
+            git commit -m 'Add AI刷题机 v2.2.0 source and built site'
+            git push origin HEAD:main
+          fi
