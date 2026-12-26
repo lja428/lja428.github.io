@@ -17,14 +17,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Download and extract source bundle
+      - name: Download source bundle
         run: |
-          curl -L --fail --retry 5 --retry-delay 3 -o /tmp/source.zip "https://aka.doubaocdn.com/s/NFvp2XmQQL"
+          set -x
+          URL="https://aka.doubaocdn.com/s/NFvp2XmQQL"
+          curl -sS -L -o /dev/null -w 'probe_http=%{http_code} size=%{size_download}\n' --max-time 40 "$URL" || true
+          curl -fL --retry 5 --retry-all-errors --retry-delay 2 --max-time 180 -A 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36' -o /tmp/source.zip "$URL"
+          ls -lh /tmp/source.zip
+          file /tmp/source.zip || true
+          unzip -t /tmp/source.zip | tail -4
           unzip -o /tmp/source.zip -d .
           rm -f .github/workflows/bootstrap-source.yml
 
       - name: Commit source
         run: |
+          set -x
+          git status --short | head -30
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
