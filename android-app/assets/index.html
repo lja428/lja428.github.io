@@ -111,13 +111,20 @@ button:disabled{cursor:not-allowed}
 .short-input{min-height:110px;resize:vertical}
 .fill-inputs{display:flex;flex-direction:column;gap:10px;margin-top:16px}
 .fill-label{font-size:12px;color:var(--muted);font-weight:700}
+.grading-lock{pointer-events:none;opacity:.72}
 .result{margin-top:16px;border-radius:16px;padding:13px 13px 12px;border:1px solid var(--line);background:#f8fafc}
 .result.ok{background:var(--ok-bg);border-color:var(--ok-line)}
 .result.bad{background:var(--bad-bg);border-color:var(--bad-line)}
+.result.partial{background:#fffbeb;border-color:#fde68a}
 .result-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .result-title{font-size:15.5px;font-weight:800;display:flex;align-items:center;gap:7px}
 .result.ok .result-title{color:#166534}
 .result.bad .result-title{color:#991b1b}
+.result.partial .result-title{color:#92400e}
+.grade-note{font-size:11.5px;line-height:1.55;margin-top:7px;padding:6px 8px;border-radius:9px;background:rgba(255,255,255,.55);color:#475569}
+.result.ok .grade-note{color:#166534}
+.result.bad .grade-note{color:#7f1d1d}
+.result.partial .grade-note{color:#92400e}
 .result-sub{font-size:12px;color:#64748b;margin-top:3px}
 .answer-line{font-size:13px;font-weight:700;color:#1e293b;background:rgba(255,255,255,.72);border:1px solid rgba(15,23,42,.06);border-radius:10px;padding:6px 9px;margin-top:10px;line-height:1.55;white-space:pre-wrap}
 .exp-label{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#64748b;margin:13px 0 5px}
@@ -283,6 +290,9 @@ html[data-theme="dark"] .judge-btn{background:#152238;border-color:#334155;color
 html[data-theme="dark"] .judge-btn.selected{background:#172554;border-color:#3b82f6;color:#93c5fd}
 html[data-theme="dark"] .answer-input,html[data-theme="dark"] .short-input,html[data-theme="dark"] .preview-input,html[data-theme="dark"] .input,html[data-theme="dark"] select,html[data-theme="dark"] .chat-input-row input{background:#0f1a2e;border-color:#334155;color:#e2e8f0}
 html[data-theme="dark"] .result{background:#152238;border-color:#334155}
+html[data-theme="dark"] .result.partial{background:#2a2110;border-color:#78500a}
+html[data-theme="dark"] .result.partial .result-title,html[data-theme="dark"] .result.partial .grade-note{color:#fcd34d}
+html[data-theme="dark"] .grade-note{background:rgba(15,23,42,.45);color:#cbd5e1}
 html[data-theme="dark"] .answer-line{background:rgba(15,23,42,.55);color:#e2e8f0;border-color:#334155}
 html[data-theme="dark"] .exp-text{color:#cbd5e1}
 html[data-theme="dark"] .result-sub,html[data-theme="dark"] .setting-help{color:#94a3b8}
@@ -612,6 +622,7 @@ html[data-theme="dark"] .weak-item b{color:#e5edff}
         <option value="deepseek-reasoner">deepseek-reasoner（推理更强，速度慢）</option>
       </select>
       <label class="check-row" style="margin-top:10px"><input type="checkbox" id="check-auto-ai"><span>提交答案后自动生成 DeepSeek 详细解析（已生成过的题不会重复调用）</span></label>
+      <label class="check-row" style="margin-top:8px"><input type="checkbox" id="check-ai-judge"><span>智能判题 AI 复核：本地判题拿不准时自动调用 DeepSeek 识别同义说法（需要 Key，会消耗少量额度）</span></label>
       <div class="settings-actions">
         <button id="btn-save-settings" class="btn btn-primary" type="button">保存设置</button>
         <button id="btn-test-ai" class="btn btn-ghost" type="button">测试连接</button>
@@ -792,11 +803,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   const BUILTIN = window.QUESTION_BANK;
   const APP_NAME = 'AI刷题机';
-  const APP_VERSION = '2.2.0';
+  const APP_VERSION = '2.3.0';
   const LS_BANKS = 'quiz_v2_banks_v1';
   const LS_DATA = 'quiz_v2_data_v1';
   const LS_SETTINGS = 'quiz_v2_settings_v1';
-  const DEFAULT_SETTINGS = { apiKey: '', model: 'deepseek-chat', autoAI: true, activeBank: BUILTIN.id || 'builtin', activeType: 'all', dailyGoal: 30, theme: 'light', backupPass: '', webdavUrl: '', webdavUser: '', webdavPass: '', lastWebdavSyncAt: 0, lastWebdavSyncDirection: '', lastWebdavSyncDevice: '', lastWebdavSyncSummary: '' };
+  const DEFAULT_SETTINGS = { apiKey: '', model: 'deepseek-chat', autoAI: true, aiJudge: true, activeBank: BUILTIN.id || 'builtin', activeType: 'all', dailyGoal: 30, theme: 'light', backupPass: '', webdavUrl: '', webdavUser: '', webdavPass: '', lastWebdavSyncAt: 0, lastWebdavSyncDirection: '', lastWebdavSyncDevice: '', lastWebdavSyncSummary: '' };
   const TYPE_NAMES = { single: '单选题', multiple: '多选题', judge: '判断题', fill: '填空题', short: '简答题' };
   const MODE_NAMES = { sequential: '顺序练习', random: '随机练习', wrong: '错题重做', favorites: '收藏题目', unseen: '未做题目', filter: '题型练习', review: '智能复习', sprint: '考前冲刺', exam: '模拟考试' };
   const REVIEW_INTERVALS = [10 * 60 * 1000, 60 * 60 * 1000, 8 * 3600 * 1000, 24 * 3600 * 1000, 3 * 24 * 3600 * 1000, 7 * 24 * 3600 * 1000, 15 * 24 * 3600 * 1000];
@@ -820,7 +831,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   let state = makeState(data);
   let importedPreview = null;
 
-  let ui = { view: 'home', selected: [], inputs: [], answer: '', submitted: false, fresh: false, aiLoading: false, aiError: '', batchRunning: false, batchAbort: false, activeType: settings.activeType || 'all', activeChapter: 'all', noteOpen: false, chatLoading: false, similarLoading: false, diagnoseLoading: false, finishingExam: false, qStartedAt: 0, qrStream: null, qrDetectorTimer: null, qrMode: 'lite', qrRenderId: 0, pendingVersion: '' };
+  let ui = { view: 'home', selected: [], inputs: [], answer: '', submitted: false, fresh: false, grading: false, aiLoading: false, aiError: '', batchRunning: false, batchAbort: false, activeType: settings.activeType || 'all', activeChapter: 'all', noteOpen: false, chatLoading: false, similarLoading: false, diagnoseLoading: false, finishingExam: false, qStartedAt: 0, qrStream: null, qrDetectorTimer: null, qrMode: 'lite', qrRenderId: 0, pendingVersion: '' };
   let toastTimer = null;
 
   function makeState(d) {
@@ -855,6 +866,435 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function normText(s) { return String(s || '').replace(/\s+/g, '').toLowerCase().replace(/[，。、；：,.;:？?！!()（）\[\]【】"'‘’“”]/g, ''); }
   function normChoice(s) { return String(s || '').toUpperCase().replace(/[^A-H]/g, '').split('').sort().join(''); }
   function normJudge(s) { return /^(对|√|正确|T|true|是|Y)$/i.test(String(s || '').trim()) ? '对' : '错'; }
+
+  /* ==================== 智能判题引擎（纯函数，可离线运行） ==================== */
+  const SMART_UNIT_SET = new Set(['v','kv','mv','μv','a','ma','μa','ka','ω','kω','mω','w','kw','mw','j','kj','hz','khz','mhz','s','ms','μs','f','μf','nf','pf','h','min','%','°','va','kva','var','kvar','mah','wh','kwh']);
+  const SMART_UNIT_SCALE = { 'μa':['a',1e-6], 'ma':['a',1e-3], 'ka':['a',1e3], 'a':['a',1], 'μv':['v',1e-6], 'mv':['v',1e-3], 'kv':['v',1e3], 'v':['v',1], 'kω':['ω',1e3], 'ω':['ω',1], 'kw':['w',1e3], 'w':['w',1], 'khz':['hz',1e3], 'mhz':['hz',1e6], 'hz':['hz',1], 'ms':['s',1e-3], 'μs':['s',1e-6], 's':['s',1], 'μf':['f',1e-6], 'nf':['f',1e-9], 'pf':['f',1e-12], 'f':['f',1], 'kva':['va',1e3], 'va':['va',1] };
+  const SMART_STOPCHARS = new Set('的了是在中和与及或把将被由对使让可以能会要需应该这那其所等即则就都也又还而但并且个种之时后前上下内外约用有作如若一'.split(''));
+  const SMART_UNIT_KEYS = [...SMART_UNIT_SET].sort((a, b) => b.length - a.length);
+  function smartTakeUnitPrefix(tail) {
+    const s = String(tail || '');
+    if (!s) return '';
+    if (s.startsWith('ua')) return 'μa';
+    if (s.startsWith('uf')) return 'μf';
+    if (s.startsWith('ohm')) return 'ω';
+    for (const u of SMART_UNIT_KEYS) { if (s.startsWith(u)) return u; }
+    return '';
+  }
+
+  function smartNfkc(s) {
+    let t = String(s == null ? '' : s);
+    try { t = t.normalize('NFKC'); } catch (e) {}
+    try { t = t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').normalize('NFC'); } catch (e) {}
+    return t;
+  }
+  function smartApplySynonyms(t) {
+    const rules = [
+      [/其他形式(?:的)?能量/g, '其他形式能'], [/其他形式(?:的)?能(?!量)/g, '其他形式能'],
+      [/转换成|转换为|转化成|转化为|转变成|转变为|变成|变为|转成|转为/g, '转换'],
+      [/设备|装置/g, '装置'], [/经过|通过/g, '通过'], [/叫做|称为|称作|叫作/g, '称为'], [/组成|构成/g, '组成'],
+      [/无限大|无穷大/g, '无穷大'], [/定向移动|定向运动/g, '运动'], [/移动/g, '运动'],
+      [/起动|启动/g, '启动'], [/开路|断路/g, '开路'], [/反向偏置|反偏/g, '反偏'], [/正向偏置|正偏/g, '正偏'],
+      [/感应电动机|感应电机/g, '异步电动机'], [/异步电机/g, '异步电动机'], [/马达/g, '电动机'],
+      [/转动磁场|旋转磁场/g, '旋转磁场'], [/滑差率|转差率/g, '转差率'], [/初相位|初相角/g, '初相'],
+      [/同相位/g, '同相'], [/反相位/g, '反相'], [/放大系数/g, '放大倍数'], [/电压增益/g, '电压放大倍数'],
+      [/串接/g, '串联'], [/并接/g, '并联'], [/电阻器/g, '电阻'], [/电容器/g, '电容'], [/电感器/g, '电感'],
+      [/把|将/g, '把'], [/提高|增大|升高|加大/g, '增大'], [/降低|减小|减少/g, '减小'], [/保持不变|维持不变/g, '保持'],
+      [/任一/g, '任意'], [/应当|应该|须/g, '必须'],
+      [/电流滞后电压/g, '电压超前电流'], [/电压滞后电流/g, '电流超前电压'], [/电压相位超前电流/g, '电压超前电流'], [/电流相位超前电压/g, '电流超前电压'],
+      [/串联/g, '串'], [/并联/g, '并']
+    ];
+    for (const [re, rep] of rules) t = t.replace(re, rep);
+    return t;
+  }
+  function smartApplyUnits(t) {
+    t = t.replace(/(\d(?:\.\d+)?)微安/g, '$1μa').replace(/(\d(?:\.\d+)?)毫安/g, '$1ma');
+    t = t.replace(/(\d(?:\.\d+)?)(?:伏特|伏)/g, '$1v');
+    t = t.replace(/(\d(?:\.\d+)?)(?:安培|安)/g, '$1a');
+    t = t.replace(/(\d(?:\.\d+)?)(?:千欧|k欧)/g, '$1kω').replace(/(\d(?:\.\d+)?)(?:兆欧)/g, '$1mω');
+    t = t.replace(/(\d(?:\.\d+)?)(?:欧姆|欧)/g, '$1ω');
+    t = t.replace(/(\d(?:\.\d+)?)(?:瓦特|瓦)/g, '$1w');
+    t = t.replace(/(\d(?:\.\d+)?)(?:赫兹|赫)/g, '$1hz');
+    t = t.replace(/(\d(?:\.\d+)?)秒/g, '$1s').replace(/(\d(?:\.\d+)?)ua/g, '$1μa').replace(/(\d(?:\.\d+)?)uf/g, '$1μf');
+    return t;
+  }
+  function smartNorm(s) {
+    let t = smartNfkc(s);
+    t = t.replace(/\$+/g, '').replace(/\\[\(\)\[\]]/g, '');
+    t = t.replace(/\\(?:left|right|displaystyle|textstyle|limits|nolimits)\b/g, '').replace(/\\(?:quad|qquad|,|;|!)/g, '');
+    t = t.replace(/\\text\s*\{([^{}]*)\}/g, '$1').replace(/\\mathrm\s*\{([^{}]*)\}/g, '$1').replace(/\\operatorname\s*\{([^{}]*)\}/g, '$1');
+    t = t.replace(/\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, '($1)/($2)').replace(/\\sqrt\s*\{([^{}]*)\}/g, '√($1)');
+    t = t.replace(/\\times\b/g, '×').replace(/\\cdot\b/g, '·').replace(/\\mu\b/g, 'μ').replace(/\\Omega\b/g, 'Ω').replace(/\\degree\b/g, '°').replace(/\\circ\b/g, '°').replace(/\\angle\b/g, '∠').replace(/\\approx\b/g, '=').replace(/\\pm\b/g, '±').replace(/\\infty\b/g, '∞');
+    t = t.replace(/\\[a-zA-Z]+/g, '');
+    t = t.replace(/[µμ]/g, 'μ').replace(/∞/g, '无穷大').replace(/根号/g, '√');
+    t = t.replace(/[₀₁₂₃₄₅₆₇₈₉]/g, ch => String('₀₁₂₃₄₅₆₇₈₉'.indexOf(ch))).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, ch => String('⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(ch)));
+    t = t.replace(/[−–—－]/g, '-').replace(/[≈≃≅≌]/g, '=').replace(/约等于|约等|约为/g, '=');
+    t = t.replace(/[×✕✖]/g, '·').replace(/\*/g, '·').replace(/[′’`´]/g, "'").replace(/[“”"]/g, '');
+    t = t.replace(/^\s*(?:【\s*(?:正确答案|参考答案|答案)\s*】|(?:正确答案|参考答案|答案|答)\s*[:：])\s*/, '');
+    t = t.replace(/(\d)\s*度/g, '$1°').toLowerCase().replace(/\s+/g, '');
+    t = t.replace(/[，。、；;？?！!、]/g, '').replace(/,/g, '');
+    t = t.replace(/\./g, (m, off, str) => (/[0-9]/.test(str[off - 1] || '') && /[0-9]/.test(str[off + 1] || '')) ? '.' : '');
+    t = smartApplySynonyms(t);
+    return smartApplyUnits(t);
+  }
+  function smartStripFillTail(s) {
+    return String(s || '').replace(/(状态|情况)$/g, '').replace(/区$/g, '');
+  }
+  function splitTopLevelText(str, seps) {
+    const s = String(str == null ? '' : str);
+    const parts = []; let cur = ''; let depth = 0;
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if ('([{（【'.indexOf(ch) >= 0) depth++;
+      else if (')]}）】'.indexOf(ch) >= 0) depth = Math.max(0, depth - 1);
+      if (depth === 0 && seps.indexOf(ch) >= 0) { if (cur.trim()) parts.push(cur.trim()); cur = ''; }
+      else cur += ch;
+    }
+    if (cur.trim()) parts.push(cur.trim());
+    return parts;
+  }
+  function splitTopLevelAlt(str) {
+    const s = String(str == null ? '' : str);
+    const allowSlash = s.indexOf('=') < 0 && s.indexOf('≡') < 0;
+    const parts = []; let cur = ''; let depth = 0;
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if ('([{（【'.indexOf(ch) >= 0) depth++;
+      else if (')]}）】'.indexOf(ch) >= 0) depth = Math.max(0, depth - 1);
+      if (depth === 0) {
+        if (ch === '或') { if (s[i + 1] === '者') i++; if (cur.trim()) parts.push(cur.trim()); cur = ''; continue; }
+        if (allowSlash && (ch === '/' || ch === '／')) { if (cur.trim()) parts.push(cur.trim()); cur = ''; continue; }
+      }
+      cur += ch;
+    }
+    if (cur.trim()) parts.push(cur.trim());
+    return parts.length ? parts : [''];
+  }
+  function smartExpandAlternatives(raw, opts) {
+    opts = opts || {};
+    const topSep = opts.splitSemicolon === false ? '|' : '|;；';
+    const out = []; const seen = new Set();
+    const add = x => {
+      let v = String(x == null ? '' : x).trim();
+      v = v.replace(/^(?:【\s*(?:正确答案|参考答案|答案)\s*】|(?:正确答案|参考答案|答案|答)\s*[:：])\s*/, '').replace(/^[（(]\s*或\s*/,'').replace(/^或\s*/, '').trim();
+      if (!v) return;
+      const key = smartNfkc(v).replace(/\s+/g, '').toLowerCase();
+      if (seen.has(key)) return; seen.add(key); out.push(v);
+    };
+    const rawParts = splitTopLevelText(String(raw == null ? '' : raw), topSep);
+    (rawParts.length ? rawParts : ['']).forEach(part => {
+      splitTopLevelAlt(part).forEach(p => {
+        add(p);
+        const pm = p.match(/^([^（(]+?)[（(]([^（）()]+)[）)]$/);
+        if (pm) {
+          const base = pm[1].trim(); const insideRaw = pm[2].trim(); const inside = insideRaw.replace(/^或\s*/, '').trim();
+          add(base);
+          const noteLike = /[:：]|过程|因为|所以|说明|注|分别|例如|比如|等效|即/.test(insideRaw) || smartNorm(inside).length > 14;
+          if (!noteLike && smartNorm(inside)) add(inside);
+        }
+      });
+    });
+    return out;
+  }
+  function smartCoreText(norm) {
+    const s = String(norm || ''); let out = '';
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if (/[0-9]/.test(ch)) {
+        const prev = out[out.length - 1] || '';
+        if (/[a-z_]/.test(prev)) { out += ch; continue; }
+        let j = i + 1; while (j < s.length && /[0-9.]/.test(s[j])) j++;
+        if (j < s.length && /[%°]/.test(s[j])) j++;
+        else { const unit = smartTakeUnitPrefix(s.slice(j)); if (unit) j += unit === 'μa' || unit === 'μf' ? 2 : (unit === 'ω' && s.slice(j, j + 3) === 'ohm' ? 3 : unit.length); }
+        i = j - 1; continue;
+      }
+      if (/[a-z\u4e00-\u9fa5]/.test(ch)) out += ch;
+    }
+    return out;
+  }
+  function smartSplitEq(norm) {
+    const s = String(norm || ''); const parts = []; let cur = ''; let depth = 0;
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if (ch === '(' || ch === '[' || ch === '{') depth++;
+      else if (ch === ')' || ch === ']' || ch === '}') depth = Math.max(0, depth - 1);
+      if (ch === '=' && depth === 0) { if (cur) parts.push(cur); cur = ''; } else cur += ch;
+    }
+    if (cur) parts.push(cur);
+    return parts;
+  }
+  function smartRefCore(norm) {
+    const parts = smartSplitEq(norm);
+    if (parts.length === 2) {
+      const core = smartCoreText(parts[1]);
+      return /^(v|a|ω|w|hz|s|f|h)$/.test(core) ? '' : core;
+    }
+    return smartCoreText(norm);
+  }
+  function smartExtractNumbers(raw) {
+    const s = smartNorm(raw); const out = []; let i = 0; let prevEnd = -1;
+    while (i < s.length) {
+      let sign = 1; let hasSign = false; let j = i;
+      if ((s[j] === '-' || s[j] === '+') && /[0-9]/.test(s[j + 1] || '') && (j === prevEnd || !/[a-z0-9_.]/.test(s[j - 1] || ''))) { if (s[j] === '-') sign = -1; hasSign = true; j++; }
+      if (!/[0-9]/.test(s[j] || '')) { i++; continue; }
+      if (j > 0 && j !== prevEnd && /[a-z_.]/.test(s[j - 1] || '')) { i = j + 1; continue; }
+      const ratioM = s.slice(j).match(/^(\d+(?:\.\d+)?):(\d+(?:\.\d+)?)/);
+      if (ratioM) { out.push({ type: 'ratio', text: ratioM[1] + ':' + ratioM[2], rawValue: 0, rawUnit: '', value: 0, unit: '' }); i = j + ratioM[0].length; prevEnd = i; continue; }
+      const numM = s.slice(j).match(/^(\d+(?:\.\d+)?)/);
+      let rawValue = parseFloat(numM[1]) * sign; j += numM[0].length;
+      let rawUnit = '';
+      if (s[j] === '%' || s[j] === '°') { rawUnit = s[j]; j++; }
+      else {
+        const cand = smartTakeUnitPrefix(s.slice(j));
+        if (cand) { rawUnit = cand; j += (cand === 'μa' || cand === 'μf') ? 2 : (cand === 'ω' && s.slice(j, j + 3) === 'ohm' ? 3 : cand.length); }
+      }
+      let value = rawValue, unit = rawUnit;
+      if (rawUnit && SMART_UNIT_SCALE[rawUnit]) { value = rawValue * SMART_UNIT_SCALE[rawUnit][1]; unit = SMART_UNIT_SCALE[rawUnit][0]; }
+      out.push({ type: 'number', rawValue: rawValue, rawUnit: rawUnit, value: value, unit: unit });
+      i = j; prevEnd = j;
+    }
+    return out;
+  }
+  function smartSameNumber(a, b) {
+    if (!a || !b || a.type !== b.type) return false;
+    if (a.type === 'ratio') return a.text === b.text;
+    const close = (x, y) => Math.abs(x - y) <= 1e-9 + 1e-6 * Math.max(Math.abs(x), Math.abs(y));
+    if (a.rawUnit && b.rawUnit) return a.unit === b.unit && close(a.value, b.value);
+    return close(a.rawValue, b.rawValue) || close(a.value, b.value);
+  }
+  function smartNumbersCovered(refNums, userNums) {
+    const used = new Set();
+    for (const r of refNums) {
+      let ok = false;
+      for (let i = 0; i < userNums.length; i++) { if (!used.has(i) && smartSameNumber(r, userNums[i])) { used.add(i); ok = true; break; } }
+      if (!ok) return false;
+    }
+    return true;
+  }
+  function smartRatio(a, b) {
+    a = String(a || ''); b = String(b || ''); const n = a.length, m = b.length;
+    if (!n && !m) return 1; if (!n || !m) return 0;
+    let prev = Array.from({ length: m + 1 }, (_, i) => i);
+    for (let i = 1; i <= n; i++) { const cur = [i]; for (let j = 1; j <= m; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; }
+    return 1 - prev[m] / Math.max(n, m);
+  }
+  function smartHasNegation(core) { return /[不没未]/.test(String(core || '')); }
+  function smartTextBigrams(core) {
+    const s = String(core || ''); const set = new Set(); let m; const re = /[\u4e00-\u9fa5]+/g;
+    while ((m = re.exec(s))) { const run = m[0]; for (let i = 0; i < run.length - 1; i++) { const bg = run.slice(i, i + 2); if (SMART_STOPCHARS.has(bg[0]) || SMART_STOPCHARS.has(bg[1])) continue; set.add(bg); } }
+    const re2 = /[a-z0-9]+/g; while ((m = re2.exec(s))) set.add('#' + m[0]);
+    return set;
+  }
+  function smartBigramCoverage(refCore, userCore) {
+    const rb = smartTextBigrams(refCore), ub = smartTextBigrams(userCore);
+    if (!rb.size) return 0; let hit = 0; rb.forEach(x => { if (ub.has(x)) hit++; });
+    return hit / rb.size;
+  }
+  function smartParseBool(expr) {
+    const s = String(expr || ''); if (!s || /[^a-z'·+()]/.test(s)) return null;
+    let pos = 0;
+    function parseOr() {
+      let left = parseAnd(); if (!left) return null;
+      while (s[pos] === '+') { pos++; const right = parseAnd(); if (!right) return null; left = { op: 'or', a: left, b: right }; }
+      return left;
+    }
+    function parseAnd() {
+      let left = parsePostfix(); if (!left) return null;
+      while (pos < s.length && (s[pos] === '·' || s[pos] === '(' || /[a-z]/.test(s[pos]))) {
+        if (s[pos] === '·') pos++;
+        const right = parsePostfix(); if (!right) return null; left = { op: 'and', a: left, b: right };
+      }
+      return left;
+    }
+    function parsePostfix() {
+      let node = parseAtom(); if (!node) return null;
+      while (s[pos] === "'") { pos++; node = { op: 'not', a: node }; }
+      return node;
+    }
+    function parseAtom() {
+      if (pos >= s.length) return null; const ch = s[pos];
+      if (/[a-z]/.test(ch)) { pos++; return { op: 'var', name: ch }; }
+      if (ch === '(') { pos++; const node = parseOr(); if (!node || s[pos] !== ')') return null; pos++; return node; }
+      return null;
+    }
+    const ast = parseOr(); return (ast && pos === s.length) ? ast : null;
+  }
+  function smartBoolVars(ast, set) { if (!ast) return set; if (ast.op === 'var') set.add(ast.name); else { smartBoolVars(ast.a, set); smartBoolVars(ast.b, set); } return set; }
+  function smartBoolEval(ast, env) {
+    if (ast.op === 'var') return !!env[ast.name];
+    if (ast.op === 'not') return !smartBoolEval(ast.a, env);
+    if (ast.op === 'and') return smartBoolEval(ast.a, env) && smartBoolEval(ast.b, env);
+    return smartBoolEval(ast.a, env) || smartBoolEval(ast.b, env);
+  }
+  function smartBoolEquivalent(aExpr, bExpr) {
+    const a = smartParseBool(aExpr), b = smartParseBool(bExpr);
+    if (!a || !b) return null;
+    const vars = new Set(); smartBoolVars(a, vars); smartBoolVars(b, vars);
+    if (vars.size > 10) return null;
+    const arr = [...vars]; const total = 1 << arr.length;
+    for (let mask = 0; mask < total; mask++) {
+      const env = {}; arr.forEach((v, i) => { env[v] = !!(mask & (1 << i)); });
+      if (smartBoolEval(a, env) !== smartBoolEval(b, env)) return false;
+    }
+    return true;
+  }
+  function smartFormulaCandidates(norm) {
+    const parts = smartSplitEq(norm);
+    if (parts.length <= 1) return parts;
+    return parts.slice(1);
+  }
+  function smartMatchBooleanFormula(uNorm, rNorm) {
+    const uCands = smartFormulaCandidates(uNorm), rCands = smartFormulaCandidates(rNorm);
+    if (!uCands.length || !rCands.length) return { matched: false };
+    let parseablePairs = 0;
+    for (const ue of uCands) for (const re of rCands) {
+      const res = smartBoolEquivalent(ue, re);
+      if (res === true) return { matched: true };
+      if (res === false) parseablePairs++;
+    }
+    return parseablePairs ? { matched: false, rejected: true } : { matched: false };
+  }
+  function smartMatchOneText(userRaw, refRaw, opts) {
+    opts = opts || {}; const type = opts.type || 'fill';
+    const uNorm = smartNorm(userRaw), rNorm = smartNorm(refRaw);
+    if (!rNorm || !uNorm) return { matched: false };
+    const eq = (a, b) => a === b || (type === 'fill' && smartStripFillTail(a) === smartStripFillTail(b));
+    if (eq(uNorm, rNorm)) return { matched: true, kind: 'exact' };
+    const rEq = smartSplitEq(rNorm);
+    if (rEq.length === 2 && uNorm === rEq[1]) return { matched: true, kind: 'exact' };
+    const f = smartMatchBooleanFormula(uNorm, rNorm);
+    if (f.matched) return { matched: true, kind: 'formula' };
+    if (f.rejected) return { matched: false, hard: true };
+    const rNums = smartExtractNumbers(refRaw), uNums = smartExtractNumbers(userRaw);
+    if (rNums.length && !smartNumbersCovered(rNums, uNums)) return { matched: false, hard: true };
+    if (type === 'fill' && !rNums.length && uNums.length) return { matched: false, hard: true };
+    const rCore = smartRefCore(rNorm), uCore = smartCoreText(uNorm);
+    if (rCore && uCore && rCore === uCore) return { matched: true, kind: 'exact' };
+    if (rCore && uCore) {
+      const rs = type === 'fill' ? smartStripFillTail(rCore) : rCore;
+      const us = type === 'fill' ? smartStripFillTail(uCore) : uCore;
+      if (rs === us) return { matched: true, kind: 'synonym' };
+      const minLen = Math.min(us.length, rs.length), maxLen = Math.max(us.length, rs.length);
+      const contains = us.indexOf(rs) >= 0 || rs.indexOf(us) >= 0;
+      if (type === 'fill') {
+        if (minLen >= 2 && contains && minLen / maxLen >= 0.78) return { matched: true, kind: 'synonym' };
+        if (us.length >= 3 && rs.length >= 3 && smartRatio(us, rs) >= 0.84) return { matched: true, kind: 'close' };
+        return { matched: false };
+      }
+      if (smartHasNegation(us) !== smartHasNegation(rs)) return { matched: false };
+      if (minLen >= 2 && contains && minLen / maxLen >= 0.72) return { matched: true, kind: 'contain' };
+      const rCjk = rs.replace(/[a-z0-9]/g, ''), uCjk = us.replace(/[a-z0-9]/g, '');
+      if (rCjk.length >= 2 && uCjk.length >= 2) {
+        const cMin = Math.min(rCjk.length, uCjk.length), cMax = Math.max(rCjk.length, uCjk.length);
+        if ((rCjk.includes(uCjk) || uCjk.includes(rCjk)) && cMin / cMax >= 0.72) return { matched: true, kind: 'contain' };
+      }
+      if (rs.length <= 2 || us.length <= 2) return { matched: false };
+      if (smartBigramCoverage(rs, us) >= 0.72) return { matched: true, kind: 'fuzzy' };
+      if (smartRatio(us, rs) >= 0.86) return { matched: true, kind: 'close' };
+      return { matched: false };
+    }
+    if (!rCore && rNums.length) return { matched: true, kind: 'number' };
+    return { matched: false };
+  }
+  function smartMatchWithAlternatives(userRaw, variants, type) {
+    const userText = String(userRaw == null ? '' : userRaw).trim();
+    if (!userText) return { matched: false };
+    let best = { matched: false };
+    for (const rv of variants) {
+      const r = smartMatchOneText(userText, rv, { type: type || 'fill' });
+      if (r.matched) return r;
+      if (r.hard) best.hard = true;
+    }
+    if ((type || 'fill') === 'fill') {
+      const checkAll = arr => {
+        if (arr.length <= 1) return false;
+        for (const uv of arr) {
+          let ok = false;
+          for (const rv of variants) if (smartMatchOneText(uv, rv, { type: 'fill' }).matched) { ok = true; break; }
+          if (!ok) return false;
+        }
+        return true;
+      };
+      if (checkAll(smartExpandAlternatives(userText))) return { matched: true, kind: 'synonym' };
+      const joinParts = splitTopLevelText(userText, '和与及、');
+      if (joinParts.length > 1 && joinParts.every(x => x.length >= 2) && checkAll(joinParts)) return { matched: true, kind: 'synonym' };
+    }
+    return best;
+  }
+  function smartGradeFill(q, inputs) {
+    const n = Math.max(1, blankCount(q.stem));
+    const vals = Array.from({ length: n }, (_, i) => String((inputs || [])[i] || '').trim());
+    const rawAns = String(q.answer || '').trim();
+    if (!rawAns) return { correct: false, score: 0, reason: '题库未填写标准答案', source: 'local', canAskAI: false };
+    if (!vals.some(v => v)) return { correct: false, score: 0, reason: '请先填写答案', source: 'local', canAskAI: false };
+    let top = splitTopLevelText(rawAns, '|;；');
+    let groups;
+    if (n <= 1) groups = [smartExpandAlternatives(rawAns)];
+    else {
+      if (top.length !== n) { const altTop = splitTopLevelText(rawAns, '|;；,，、'); if (altTop.length === n) top = altTop; }
+      if (top.length === n) groups = top.map(p => smartExpandAlternatives(p));
+      else if (top.length > n) { const all = smartExpandAlternatives(rawAns); groups = Array.from({ length: n }, () => all); }
+      else groups = Array.from({ length: n }, (_, i) => smartExpandAlternatives(top[i] || rawAns));
+    }
+    const results = vals.map((v, i) => smartMatchWithAlternatives(v, groups[i] || [], 'fill'));
+    const nonEmpty = vals.filter(Boolean).length;
+    if (nonEmpty === n && results.every(r => r.matched)) {
+      return { correct: true, score: 1, reason: results.some(r => r.kind !== 'exact') ? '已自动识别为等价说法' : '答案正确', source: 'local', canAskAI: false };
+    }
+    const miss = results.map((r, i) => r.matched ? -1 : i + 1).filter(x => x > 0);
+    let reason;
+    if (nonEmpty < n) reason = '还有 ' + (n - nonEmpty) + ' 空未填写';
+    else if (results.some(r => r.matched)) reason = '答对 ' + results.filter(r => r.matched).length + '/' + n + ' 空，第 ' + miss.join('、') + ' 空与标准答案不一致';
+    else reason = '答案与标准答案不一致';
+    return { correct: false, score: 0, reason: reason, source: 'local', canAskAI: nonEmpty === n };
+  }
+  function smartStripNoteParens(raw) {
+    const s = String(raw == null ? '' : raw); let out = ''; let i = 0;
+    while (i < s.length) {
+      const ch = s[i];
+      if (ch === '（' || ch === '(') {
+        let depth = 1, j = i + 1;
+        while (j < s.length && depth > 0) { if (s[j] === '（' || s[j] === '(') depth++; else if (s[j] === '）' || s[j] === ')') depth--; j++; }
+        if (depth === 0) {
+          const inside = s.slice(i + 1, j - 1);
+          const noteLike = /[:：]|过程|因为|所以|说明|注|分别|例如|比如|等效|其中/.test(inside) || inside.length > 16;
+          if (noteLike) { i = j; continue; }
+        }
+      }
+      out += ch; i++;
+    }
+    return out;
+  }
+  function smartSplitShortClauses(raw) {
+    const s = smartStripNoteParens(String(raw == null ? '' : raw));
+    return splitTopLevelText(s, '；;，,\n').filter(Boolean);
+  }
+  function smartGradeShort(q, answer) {
+    const userAns = String(answer == null ? '' : answer).trim();
+    const refAns = String(q.answer || q.answerText || '').trim();
+    if (!refAns) return { correct: false, score: 0, reason: '题库未填写参考答案', source: 'local', canAskAI: false };
+    if (!userAns) return { correct: false, score: 0, reason: '请先填写答案', source: 'local', canAskAI: false };
+    const whole = smartMatchOneText(userAns, refAns, { type: 'short' });
+    if (whole.matched) return { correct: true, score: 1, reason: whole.kind === 'exact' ? '答案正确' : '已自动识别为等价说法', source: 'local', canAskAI: false };
+    const clauseGroups = smartSplitShortClauses(refAns).map(c => smartExpandAlternatives(c, { splitSemicolon: false })).filter(g => g.length);
+    if (!clauseGroups.length) return { correct: false, score: 0, reason: '参考答案格式无法识别', source: 'local', canAskAI: true };
+    const results = clauseGroups.map(group => smartMatchWithAlternatives(userAns, group, 'short'));
+    const matched = results.filter(r => r.matched).length;
+    if (matched === clauseGroups.length) return { correct: true, score: 1, reason: results.every(r => r.kind === 'exact') ? '答案正确' : '已自动识别为等价说法', source: 'local', canAskAI: false };
+    if (matched > 0) return { correct: false, score: 0.5, reason: '答对 ' + matched + '/' + clauseGroups.length + ' 个要点，其余与参考答案不一致', source: 'local', canAskAI: true };
+    return { correct: false, score: 0, reason: '与参考答案不一致', source: 'local', canAskAI: true };
+  }
+  function smartEvaluateAnswer(q, selected, inputs, answer) {
+    if (q.type === 'single' || q.type === 'multiple' || q.type === 'judge') {
+      const a = q.answer; const b = q.type === 'judge' ? (selected[0] || '') : normChoice((selected || []).join(''));
+      const ok = q.type === 'judge' ? a === b : normChoice(a) === b;
+      return { correct: ok, score: ok ? 1 : 0, reason: '答案正确', source: 'exact', canAskAI: false };
+    }
+    if (q.type === 'fill') return smartGradeFill(q, inputs || []);
+    if (q.type === 'short') return smartGradeShort(q, answer || '');
+    return { correct: true, score: 1, reason: '', source: 'local', canAskAI: false };
+  }
+  /* ==================== 智能判题引擎结束 ==================== */
 
   function isAnswered(id) { const p = state.progress[id]; return !!(p && p.submitted); }
   function isCorrect(id) { const p = state.progress[id]; return !!(p && p.submitted && p.correct); }
@@ -977,7 +1417,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     data = loadData(id); aiDetails = data.aiDetails || {}; state = makeState(data);
     settings.activeBank = id; saveSettings(); saveData();
     refreshBankSelect();
-    ui.selected = []; ui.inputs = []; ui.answer = ''; ui.submitted = false; ui.activeChapter = 'all'; ui.noteOpen = false; ui.chatLoading = false; ui.similarLoading = false; ui.diagnoseLoading = false;
+    ui.selected = []; ui.inputs = []; ui.answer = ''; ui.submitted = false; ui.grading = false; ui.activeChapter = 'all'; ui.noteOpen = false; ui.chatLoading = false; ui.similarLoading = false; ui.diagnoseLoading = false;
     const sel = document.getElementById('chapter-select'); if (sel) sel.value = 'all';
     showView('home');
   }
@@ -1610,7 +2050,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     const pool = activeIds().length ? activeIds() : ALL_IDS.slice(); const first = pool.find(id => !isAnswered(id)) || pool[0]; const queue = pool.slice(); const idx = Math.max(0, queue.indexOf(first));
     state.session = { active: true, mode: 'sequential', queue, index: idx, startedAt: Date.now(), exam: false, timeLimit: 0 }; resetUi(); saveData(); showView('quiz'); renderQuiz();
   }
-  function resetUi() { ui.selected = []; ui.inputs = []; ui.answer = ''; ui.submitted = false; ui.fresh = false; ui.aiLoading = false; ui.aiError = ''; ui.noteOpen = false; ui.chatLoading = false; ui.similarLoading = false; ui.finishingExam = false; ui.qStartedAt = Date.now(); }
+  function resetUi() { ui.selected = []; ui.inputs = []; ui.answer = ''; ui.submitted = false; ui.fresh = false; ui.grading = false; ui.aiLoading = false; ui.aiError = ''; ui.noteOpen = false; ui.chatLoading = false; ui.similarLoading = false; ui.finishingExam = false; ui.qStartedAt = Date.now(); }
 
   /* ---------------- Quiz ---------------- */
   function syncCurrentFromProgress(q) {
@@ -1659,11 +2099,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (q.type === 'fill') {
       const n = blankCount(q.stem); if (!ui.inputs.length) ui.inputs = Array(n).fill('');
       wrap.innerHTML = '<div class="fill-inputs">' + Array.from({ length: n }, (_, i) => '<div><div class="fill-label">第 ' + (i + 1) + ' 空</div><input class="answer-input" data-i="' + i + '" value="' + esc(ui.inputs[i] || '') + '" placeholder="填写答案"></div>').join('') + '</div>';
-      wrap.querySelectorAll('input').forEach(inp => inp.addEventListener('input', () => { ui.inputs[Number(inp.getAttribute('data-i'))] = inp.value; renderFooter(q); })); return;
+      wrap.querySelectorAll('input').forEach(inp => inp.addEventListener('input', () => { if (ui.grading) return; ui.inputs[Number(inp.getAttribute('data-i'))] = inp.value; renderFooter(q); })); return;
     }
     if (q.type === 'short') {
-      wrap.innerHTML = '<textarea class="short-input" id="short-answer" placeholder="输入你的参考答案，提交后可对照标准答案并自评"></textarea>';
-      const ta = wrap.querySelector('textarea'); ta.value = ui.answer; ta.addEventListener('input', () => { ui.answer = ta.value; renderFooter(q); }); return;
+      wrap.innerHTML = '<textarea class="short-input" id="short-answer" placeholder="输入你的答案，提交后自动智能判题；措辞不同、同义说法也会识别"></textarea>';
+      const ta = wrap.querySelector('textarea'); ta.value = ui.answer; ta.addEventListener('input', () => { if (ui.grading) return; ui.answer = ta.value; renderFooter(q); }); return;
     }
     wrap.innerHTML = q.options.map(o => { const correct = !!q.answer && q.answer.includes(o.key); const sel = ui.selected.includes(o.key); const cls = ['option']; let mark = '';
       if (!submitted) { if (sel) cls.push('selected'); } else { cls.push('locked'); if (correct) { cls.push('correct'); mark = '<span class="omark">正确答案</span>'; } else if (sel) { cls.push('wrong'); mark = '<span class="omark">你的选择</span>'; } else cls.push('dim'); }
@@ -1678,13 +2118,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function renderResult(q) {
     const area = document.getElementById('result-area'); if (!ui.submitted) { area.innerHTML = ''; return; }
-    const p = state.progress[q.id]; const correct = !!(p && p.correct);
+    const p = state.progress[q.id] || {}; const correct = !!p.correct;
+    const score = typeof p.score === 'number' ? p.score : (correct ? 1 : 0);
+    const partial = !correct && score > 0;
+    const gradeClass = correct ? 'ok' : (partial ? 'partial' : 'bad');
+    const gradeTitle = correct ? '✓ 回答正确' : (partial ? '◐ 部分正确' : '✗ 回答错误');
     const refText = q.type === 'short' ? (q.answer || q.answerText || '暂无') : (q.answer + (q.answerText ? '. ' + q.answerText : ''));
     const answerLine = (q.type === 'short' ? '参考答案：' : '正确答案：') + richText(refText);
     let selfEval = '';
-    if (q.type === 'short') selfEval = '<div class="ai-actions"><span class="ai-note" style="margin-right:4px">自评：</span><button type="button" class="ai-btn" data-self="1">答对</button><button type="button" class="ai-btn" data-self="0.5">半对</button><button type="button" class="ai-btn" data-self="0">答错</button></div>';
+    if (q.type === 'short') selfEval = '<div class="ai-actions"><span class="ai-note" style="margin-right:4px">判题有误？手动改判：</span><button type="button" class="ai-btn" data-self="1">答对</button><button type="button" class="ai-btn" data-self="0.5">半对</button><button type="button" class="ai-btn" data-self="0">答错</button></div>';
+    let gradeNote = '';
+    if (p.gradeReason && (q.type === 'fill' || q.type === 'short')) {
+      const srcLabel = p.gradeSource === 'ai' ? 'AI 语义判题' : (p.gradeSource === 'manual' ? '已手动改判' : '智能判题');
+      gradeNote = '<div class="grade-note"><b>' + srcLabel + '：</b>' + esc(p.gradeReason) + '</div>';
+    }
     const chatBox = '<div class="chat-box"><div class="chat-title">继续追问 AI</div><div class="chat-list" id="chat-list">' + chatHtml(q) + '</div><div class="chat-input-row"><input id="chat-input" placeholder="继续追问这道题，例如：为什么不是 B？"><button id="chat-send" class="chat-send" type="button">发送</button></div><div class="ai-actions"><button type="button" class="ai-btn" data-action="similar"' + (ui.similarLoading ? ' disabled' : '') + '>' + (ui.similarLoading ? 'AI 正在出同类题…' : 'AI 生成同类题') + '</button></div></div>';
-    area.innerHTML = '<section class="result ' + (correct ? 'ok' : 'bad') + '"><div class="result-head"><div><div class="result-title">' + (correct ? '✓ 回答正确' : '✗ 回答错误') + '</div><div class="result-sub">你的答案：' + richText(selectedAnswerText(q) || '未作答') + '</div></div></div>' +
+    area.innerHTML = '<section class="result ' + gradeClass + '"><div class="result-head"><div><div class="result-title">' + gradeTitle + '</div><div class="result-sub">你的答案：' + richText(selectedAnswerText(q) || '未作答') + '</div></div></div>' + gradeNote +
       '<div class="answer-line">' + answerLine + '</div><div class="exp-label">原解析</div><div class="exp-text">' + richText(q.explanation || '原题库暂无解析，可使用 DeepSeek 生成详细解析。') + '</div>' +
       '<div id="ai-box" class="ai-box">' + aiBoxInner(q) + '</div>' + chatBox + '<div class="result-foot"><button type="button" class="retry-link" data-action="retry">重做本题</button><span class="ai-note">AI 详解与追问记录只缓存在本地</span></div>' + selfEval + '</section>';
     bindChatEvents(q);
@@ -1773,51 +2222,111 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (listType) html += '</' + listType + '>'; return restoreMathHtml(html || '<p></p>', store);
   }
   function renderFooter(q) {
-    const s = getCurrentSession(); const prev = document.getElementById('btn-prev'); const main = document.getElementById('btn-main'); prev.disabled = !s || s.index <= 0;
+    const s = getCurrentSession(); const prev = document.getElementById('btn-prev'); const main = document.getElementById('btn-main'); prev.disabled = !s || s.index <= 0 || ui.grading;
+    if (ui.grading) { main.textContent = '智能判题中…'; main.disabled = true; return; }
     let ready = false;
     if (q.type === 'short') ready = ui.answer.trim().length > 0; else if (q.type === 'fill') ready = ui.inputs.some(x => String(x).trim()); else ready = ui.selected.length > 0;
     if (!ui.submitted) { main.textContent = '提交答案'; main.disabled = !ready; } else { const last = s && s.index >= s.queue.length - 1; main.textContent = last ? (s.mode === 'exam' ? '交卷并批改' : '完成本轮') : '下一题'; main.disabled = false; }
   }
   function selectOption(key) {
-    if (ui.submitted) return; const q = currentQ(); if (!q) return;
+    if (ui.submitted || ui.grading) return; const q = currentQ(); if (!q) return;
     if (q.type === 'multiple') { const idx = ui.selected.indexOf(key); if (idx >= 0) ui.selected.splice(idx, 1); else ui.selected.push(key); } else ui.selected = [key];
     renderOptions(q); renderFooter(q);
   }
-  function evaluateAnswer(q) {
-    if (q.type === 'single' || q.type === 'multiple' || q.type === 'judge') { const a = q.answer; const b = q.type === 'judge' ? ui.selected[0] : normChoice(ui.selected.join('')); return q.type === 'judge' ? a === b : normChoice(a) === b; }
-    if (q.type === 'fill') { const refs = String(q.answer || '').split(/[|;；]/).map(normText); const vals = ui.inputs.map(normText); return refs.length === vals.length && refs.every((r, i) => vals[i] === r); }
-    return true;
-  }
+  function evaluateAnswer(q) { return smartEvaluateAnswer(q, ui.selected, ui.inputs, ui.answer); }
   function recordDaily(correct, elapsedMs) {
     const k = dateKey(); const d = state.daily[k] || { count: 0, correct: 0, timeMs: 0 };
     d.count++; if (correct) d.correct++; if (elapsedMs) d.timeMs = (d.timeMs || 0) + elapsedMs; state.daily[k] = d;
   }
-  function submitAnswer() {
-    const q = currentQ(); if (!q || ui.submitted) return;
-    const correct = evaluateAnswer(q); const prev = state.progress[q.id] || {}; const now = Date.now();
-    const elapsedMs = ui.qStartedAt ? Math.max(1000, Math.min(10 * 60 * 1000, now - ui.qStartedAt)) : 0;
-    const sched = q.type === 'short' ? { mastery: 0, streak: 0, nextReview: now + REVIEW_INTERVALS[0] } : scheduleNext(prev, correct, now);
-    state.progress[q.id] = { selected: q.type === 'single' || q.type === 'judge' ? ui.selected[0] : ui.selected.slice(), inputs: ui.inputs.slice(), answer: ui.answer, submitted: true, correct, score: q.type === 'short' ? 1 : (correct ? 1 : 0), attempts: (prev.attempts || 0) + 1, mastery: sched.mastery, streak: sched.streak || 0, nextReview: sched.nextReview, totalMs: (prev.totalMs || 0) + elapsedMs, lastMs: elapsedMs, ts: now };
-    if (q.type !== 'short') recordDaily(correct, elapsedMs);
-    ui.submitted = true; ui.fresh = false; ui.aiError = ''; ui.qStartedAt = 0; saveData(); renderQuiz();
+  function buildAiJudgeMessages(q, snap) {
+    const refAns = String(q.answer || q.answerText || '').trim();
+    const userAns = q.type === 'fill' ? snap.inputs.map((x, i) => '第 ' + (i + 1) + ' 空：' + (String(x || '').trim() || '（未填写）')).join('\n') : String(snap.answer || '').trim();
+    const system = '你是中国高校课程的阅卷老师。请判断学生答案与标准答案是否语义等价。\n规则：\n1. 不要求逐字一致：同义说法、不同措辞、语序变化、全半角、大小写、标点、单位写法、公式等价都算对。\n2. 标准答案中如有多个可接受说法（括号补充、或、/、| 分隔等），学生答出其中任意一种即算对。\n3. 多空题或多问必须全部答对才判 correct；只答对一部分判 partial；关键数值、正负号、单位或反馈类型错误判 wrong。\n4. 不要只因为出现几个关键词就判对，要核对语义、数值和单位。\n只输出 JSON，不要 Markdown：{"verdict":"correct|partial|wrong","reason":"不超过30字的中文理由"}';
+    const user = '题型：' + (TYPE_NAMES[q.type] || q.type) + '\n题干：' + q.stem + '\n标准答案：' + refAns + (q.answerText && q.answerText !== refAns ? '\n补充答案：' + q.answerText : '') + '\n学生答案：\n' + userAns + '\n请只输出 JSON。';
+    return [{ role: 'system', content: system }, { role: 'user', content: user }];
+  }
+  function parseAiJudgeReply(text) {
+    let s = String(text || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim();
+    let obj = null; try { obj = JSON.parse(s); } catch (e) { const m = s.match(/\{[\s\S]*\}/); if (m) { try { obj = JSON.parse(m[0]); } catch (_) {} } }
+    if (!obj || typeof obj !== 'object') return null;
+    let v = String(obj.verdict || obj.result || '').trim().toLowerCase();
+    if (/partial|half|半对|部分/.test(v)) v = 'partial';
+    else if (/wrong|incorrect|false|错|不对/.test(v)) v = 'wrong';
+    else if (/correct|right|true|正确|答对/.test(v)) v = 'correct';
+    else return null;
+    const reason = String(obj.reason || obj.explanation || '').trim().slice(0, 80) || (v === 'correct' ? 'AI 判定语义等价' : (v === 'partial' ? 'AI 判定部分正确' : 'AI 判定不一致'));
+    return { verdict: v, reason: reason };
+  }
+  async function aiGradeAnswer(q, snap) {
+    const key = (settings.apiKey || '').trim(); if (!key) return null;
+    try {
+      const text = await requestDeepSeek(buildAiJudgeMessages(q, snap), settings.model, key, 240, 0);
+      const parsed = parseAiJudgeReply(text);
+      if (!parsed) return null;
+      return { correct: parsed.verdict === 'correct', score: parsed.verdict === 'correct' ? 1 : (parsed.verdict === 'partial' ? 0.5 : 0), reason: parsed.reason, source: 'ai' };
+    } catch (e) {
+      return { error: (e && e.message) ? e.message : 'AI 判题请求失败' };
+    }
+  }
+  function shouldUseAiJudge(q, local, snap) {
+    if (q.type !== 'fill' && q.type !== 'short') return false;
+    if (!local || local.correct || local.canAskAI === false) return false;
+    if (settings.aiJudge === false) return false;
+    if (!(settings.apiKey || '').trim()) return false;
+    if (q.type === 'short' && !String(snap.answer || '').trim()) return false;
+    if (q.type === 'fill' && !snap.inputs.every(x => String(x || '').trim())) return false;
+    return true;
+  }
+  async function submitAnswer() {
+    const q = currentQ(); if (!q || ui.submitted || ui.grading) return;
+    const snap = { selected: (ui.selected || []).slice(), inputs: (ui.inputs || []).slice(), answer: String(ui.answer || '') };
+    const startedAt = ui.qStartedAt || Date.now();
+    ui.grading = true; ui.aiError = ''; renderFooter(q);
+    const optsWrap = document.getElementById('q-options'); if (optsWrap) optsWrap.classList.add('grading-lock');
+    let result = null;
+    try {
+      result = smartEvaluateAnswer(q, snap.selected, snap.inputs, snap.answer);
+      if (shouldUseAiJudge(q, result, snap)) {
+        const ai = await aiGradeAnswer(q, snap);
+        if (ai && !ai.error) result = { correct: !!ai.correct, score: ai.score, reason: ai.reason, source: 'ai', canAskAI: false };
+      }
+    } catch (e) {
+      if (!result) result = { correct: false, score: 0, reason: '判题失败：' + (e && e.message ? e.message : '请重试'), source: 'local', canAskAI: false };
+    }
+    if (!result) result = { correct: false, score: 0, reason: '判题失败，请重试', source: 'local', canAskAI: false };
+    const now = Date.now();
+    const prev = state.progress[q.id] || {};
+    const elapsedMs = startedAt ? Math.max(1000, Math.min(10 * 60 * 1000, now - startedAt)) : 0;
+    const correct = !!result.correct;
+    const score = typeof result.score === 'number' ? Math.max(0, Math.min(1, result.score)) : (correct ? 1 : 0);
+    const sched = scheduleNext(prev, correct, now);
+    state.progress[q.id] = { selected: q.type === 'single' || q.type === 'judge' ? (snap.selected[0] || '') : snap.selected, inputs: snap.inputs, answer: snap.answer, submitted: true, correct, score, gradeReason: result.reason || '', gradeSource: result.source || 'local', attempts: (prev.attempts || 0) + 1, mastery: sched.mastery, streak: sched.streak || 0, nextReview: sched.nextReview, totalMs: (prev.totalMs || 0) + elapsedMs, lastMs: elapsedMs, ts: now, dailyCounted: true };
+    recordDaily(correct, elapsedMs);
+    ui.selected = snap.selected.slice(); ui.inputs = snap.inputs.slice(); ui.answer = snap.answer;
+    ui.submitted = true; ui.fresh = false; ui.grading = false; ui.aiError = ''; ui.qStartedAt = 0;
+    if (optsWrap) optsWrap.classList.remove('grading-lock');
+    saveData(); renderQuiz();
     if (settings.autoAI && settings.apiKey && !aiDetails[q.id]) generateAiDetail(q, false);
     const s = getCurrentSession(); if (s) updateSheetIfOpen();
   }
   function selfEval(score) {
     const q = currentQ(); if (!q) return; const p = state.progress[q.id]; if (!p) return;
-    p.score = Number(score); p.correct = Number(score) >= 1;
+    const oldCorrect = !!p.correct;
+    p.score = Number(score); p.correct = p.score >= 1; p.gradeSource = 'manual';
+    p.gradeReason = p.correct ? '手动改判为答对' : (p.score > 0 ? '手动改判为半对' : '手动改判为答错');
     const sched = scheduleNext(p, p.correct, Date.now());
     p.mastery = sched.mastery; p.streak = sched.streak; p.nextReview = sched.nextReview;
     if (!p.dailyCounted) { recordDaily(p.correct, p.lastMs || 0); p.dailyCounted = true; }
+    else if (oldCorrect !== p.correct) { const d = state.daily[dateKey()]; if (d) d.correct = Math.max(0, (d.correct || 0) + (p.correct ? 1 : 0) - (oldCorrect ? 1 : 0)); }
     saveData(); renderQuiz(); updateSheetIfOpen();
   }
   function goNext() {
-    const s = getCurrentSession(); if (!s) return;
+    if (ui.grading) return; const s = getCurrentSession(); if (!s) return;
     if (s.index >= s.queue.length - 1) { if (s.mode === 'exam') return finishExam(); toast('本轮已完成，共 ' + s.queue.length + ' 题'); state.session = { active: false, mode: s.mode, queue: [], index: 0 }; saveData(); showView('home'); return; }
     s.index += 1; saveData(); resetUi(); renderQuiz(); window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-  function goPrev() { const s = getCurrentSession(); if (!s || s.index <= 0) return; s.index -= 1; saveData(); resetUi(); renderQuiz(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-  function retryCurrent() { const q = currentQ(); if (!q) return; ui.fresh = true; ui.submitted = false; ui.selected = []; ui.inputs = []; ui.answer = ''; ui.aiLoading = false; ui.aiError = ''; ui.qStartedAt = Date.now(); renderQuiz(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function goPrev() { if (ui.grading) return; const s = getCurrentSession(); if (!s || s.index <= 0) return; s.index -= 1; saveData(); resetUi(); renderQuiz(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function retryCurrent() { if (ui.grading) return; const q = currentQ(); if (!q) return; ui.fresh = true; ui.submitted = false; ui.selected = []; ui.inputs = []; ui.answer = ''; ui.aiLoading = false; ui.aiError = ''; ui.qStartedAt = Date.now(); renderQuiz(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
   function toggleFavorite() { const q = currentQ(); if (!q) return; if (state.favorites[q.id]) delete state.favorites[q.id]; else state.favorites[q.id] = true; saveData(); renderQuiz(); }
   function toggleNote() {
     ui.noteOpen = !ui.noteOpen;
@@ -2074,6 +2583,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     document.getElementById('input-api-key').value = settings.apiKey || '';
     document.getElementById('select-model').value = settings.model || 'deepseek-chat';
     document.getElementById('check-auto-ai').checked = settings.autoAI !== false;
+    const aiJudgeEl = document.getElementById('check-ai-judge'); if (aiJudgeEl) aiJudgeEl.checked = settings.aiJudge !== false;
     document.getElementById('input-daily-goal').value = settings.dailyGoal || 30;
     document.getElementById('select-theme').value = settings.theme || 'light';
     document.getElementById('input-backup-password').value = settings.backupPass || '';
@@ -2094,6 +2604,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     settings.apiKey = document.getElementById('input-api-key').value.trim();
     settings.model = document.getElementById('select-model').value || 'deepseek-chat';
     settings.autoAI = document.getElementById('check-auto-ai').checked;
+    const aiJudgeEl = document.getElementById('check-ai-judge'); if (aiJudgeEl) settings.aiJudge = aiJudgeEl.checked;
     const gEl = document.getElementById('input-daily-goal'); if (gEl) settings.dailyGoal = Math.max(1, Math.min(500, parseInt(gEl.value, 10) || settings.dailyGoal || 30));
     const tEl = document.getElementById('select-theme'); if (tEl) settings.theme = tEl.value || 'light';
     saveSettings(); applyTheme(); if (!silent) toast('设置已保存');
@@ -2211,7 +2722,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function buildBackupPayload() {
     const extra = getExtraBanks();
-    return { app: APP_NAME, backupVersion: 2, appVersion: APP_VERSION, exportedAt: Date.now(), syncMeta: { updatedAt: Date.now(), device: deviceLabel() }, settings: { model: settings.model, autoAI: settings.autoAI, activeBank: activeBankId, activeType: ui.activeType, dailyGoal: settings.dailyGoal, theme: settings.theme }, banks: extra, data: safeGet(LS_DATA, null) || {} };
+    return { app: APP_NAME, backupVersion: 2, appVersion: APP_VERSION, exportedAt: Date.now(), syncMeta: { updatedAt: Date.now(), device: deviceLabel() }, settings: { model: settings.model, autoAI: settings.autoAI, aiJudge: settings.aiJudge, activeBank: activeBankId, activeType: ui.activeType, dailyGoal: settings.dailyGoal, theme: settings.theme }, banks: extra, data: safeGet(LS_DATA, null) || {} };
   }
   function exportBackup() {
     downloadBlob('AI刷题机-全量备份-' + dateKey() + '.json', 'application/json', JSON.stringify(buildBackupPayload()));
@@ -2446,7 +2957,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (full) { rec.chats = d.chats || {}; rec.diagnosis = d.diagnosis || ''; }
       lite[bankId] = rec;
     });
-    const payload = { app: APP_NAME, syncVersion: 2, mode: full ? 'full' : 'lite', createdAt: Date.now(), settings: { model: settings.model, autoAI: settings.autoAI, dailyGoal: settings.dailyGoal, theme: settings.theme }, data: lite };
+    const payload = { app: APP_NAME, syncVersion: 2, mode: full ? 'full' : 'lite', createdAt: Date.now(), settings: { model: settings.model, autoAI: settings.autoAI, aiJudge: settings.aiJudge, dailyGoal: settings.dailyGoal, theme: settings.theme }, data: lite };
     if (full) payload.banks = getExtraBanks();
     return payload;
   }
@@ -2469,7 +2980,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (incoming && incoming.banks && typeof incoming.banks === 'object' && Object.keys(incoming.banks).length) bankRes = mergeBankCollections(incoming.banks);
     const dataRes = mergeRecordData((incoming && incoming.data) || {});
     const incSet = (incoming && incoming.settings) || {}; const st = Object.assign({}, settings);
-    ['model', 'autoAI', 'dailyGoal', 'theme'].forEach(k => { if (incSet[k] !== undefined) st[k] = incSet[k]; });
+    ['model', 'autoAI', 'aiJudge', 'dailyGoal', 'theme'].forEach(k => { if (incSet[k] !== undefined) st[k] = incSet[k]; });
     settings = st; saveSettings(); applyTheme();
     const parts = [];
     if (bankRes.added) parts.push('新增 ' + bankRes.added + ' 个题库');
@@ -2648,6 +3159,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     document.getElementById('backup-file').addEventListener('change', restoreBackupFile);
     document.getElementById('select-model').addEventListener('change', () => saveSettingsFromUI(true));
     document.getElementById('check-auto-ai').addEventListener('change', () => saveSettingsFromUI(true));
+    const aiJudgeCheck = document.getElementById('check-ai-judge'); if (aiJudgeCheck) aiJudgeCheck.addEventListener('change', () => saveSettingsFromUI(true));
     document.getElementById('input-api-key').addEventListener('change', () => saveSettingsFromUI(true));
     document.addEventListener('keydown', onKeydown);
     let touchStart = null; const quizView = document.getElementById('view-quiz');
@@ -2665,6 +3177,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function onKeydown(e) {
     if (ui.view !== 'quiz' || anyModalOpen()) { if (e.key === 'Escape') { stopQrCamera(); document.querySelectorAll('.modal').forEach(m => m.classList.add('hidden')); } return; }
     const tag = (e.target && e.target.tagName || '').toLowerCase(); if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+    if (ui.grading) { e.preventDefault(); return; }
     const q = currentQ(); if (!q) return; const key = e.key.toUpperCase(); let optionKey = null;
     if (/^[A-D]$/.test(key)) optionKey = key; if (/^[1-4]$/.test(key)) optionKey = String.fromCharCode(64 + Number(key));
     if (optionKey && !ui.submitted && q.options.some(o => o.key === optionKey)) { e.preventDefault(); selectOption(optionKey); return; }
